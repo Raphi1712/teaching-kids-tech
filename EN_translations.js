@@ -5,6 +5,22 @@ const TRANSLATIONS_EN = {
   "Design": "Theme",
   "🌙 Dunkel": "🌙 Dark",
   "☀ Hell": "☀ Light",
+  // Konto
+  "Konto": "Account",
+  "Klassencode": "Class code",
+  "Dein Name": "Your name",
+  "PIN (4 Ziffern)": "PIN (4 digits)",
+  "Anmelden": "Log in",
+  "Abmelden": "Log out",
+  "Angemeldet als": "Logged in as",
+  "Verbinde mit dem Server … das kann beim ersten Mal bis zu einer Minute dauern.": "Connecting to the server … the first time can take up to a minute.",
+  "Bitte Klassencode, Name und eine 4-stellige PIN eingeben.": "Please enter a class code, a name and a 4-digit PIN.",
+  "Diesen Klassencode gibt es nicht.": "This class code does not exist.",
+  "Falsche PIN.": "Wrong PIN.",
+  "Zu viele falsche Versuche. Warte 5 Minuten.": "Too many wrong tries. Wait 5 minutes.",
+  "Server nicht erreichbar. Dein Code wird trotzdem auf diesem Computer gespeichert.": "Server not reachable. Your code is still saved on this computer.",
+  "Neues Konto erstellt. Merke dir deine PIN!": "New account created. Remember your PIN!",
+  "Bitte melde dich neu an.": "Please log in again.",
   // Titelseite
   "Informatikunterricht hängt oft von den finanziellen Möglichkeiten der Familien und der Ausstattung der Schulen ab. Klassischer Unterricht kann zudem nicht immer auf die individuellen Lernbedürfnisse aller Kinder eingehen. Eine altersgerechte Lern-App, die Gamification nutzt, kann einen flexiblen und motivierenden Zugang zur Informatik schaffen und bestehende Bildungsangebote sinnvoll ergänzen.":
     "Computer science education often depends on what families can afford and how well schools are equipped. Traditional lessons also cannot always meet the individual learning needs of every child. An age-appropriate learning app that uses gamification can open up a flexible and motivating way into computer science and be a meaningful addition to existing education.",

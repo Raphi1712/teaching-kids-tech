@@ -338,7 +338,9 @@ function prevLevel() {
 }
 
 function getStorageKey(levelId) {
-  return `code_${levelId || "default"}`;
+  // Angemeldet: eigener Speicherplatz pro Schueler, damit sich Kinder am selben Computer nicht ueberschreiben
+  const account = getAccount();
+  return account ? `code_${account.studentId}_${levelId || "default"}` : `code_${levelId || "default"}`;
 }
 
 
@@ -373,6 +375,7 @@ function loadEditorForCurrentLevel() {
 
   const saved = localStorage.getItem(getStorageKey(currentLevel));
   editor.value = saved || getDefaultCodeForLevel(currentLevel);
+  loadCodeFromServer(currentLevel);
 
   // Loesung beim Level-Wechsel wieder verstecken
   const solutionContent = document.getElementById("solutionContent");
@@ -429,6 +432,9 @@ function saveEditorForCurrentLevel() {
   }
 
   localStorage.setItem(getStorageKey(currentLevel), editor.value);
+  if (getAccount() && currentLevel) {
+    queueServerSave(currentLevel, editor.value);
+  }
 }
 
 function getCurrentCodeState() {
@@ -676,6 +682,7 @@ function setLanguage(language) {
   localStorage.setItem("lang", language);
   applyLanguage();
   updateSettingsMenu();
+  updateAccountMenu();
 }
 
 function setTheme(theme) {
@@ -701,7 +708,156 @@ function toggleSettings() {
 window.addEventListener("DOMContentLoaded", function () {
   applyLanguage();
   updateSettingsMenu();
+  updateAccountMenu();
 });
+
+// ===== Konto: Anmelden mit Klassencode, Name und PIN (im Einstellungs-Menue) =====
+// Angemeldet wird der Code pro Level in der Datenbank gespeichert, zusaetzlich bleibt eine Kopie im Browser.
+let BACKEND_URL = "https://teaching-kids-tech.onrender.com";
+
+function getAccount() {
+  try {
+    return JSON.parse(localStorage.getItem("account"));
+  } catch (error) {
+    return null;
+  }
+}
+
+async function backendFetch(path, options = {}) {
+  const account = getAccount();
+  const response = await fetch(BACKEND_URL + path, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(account ? { Authorization: "Bearer " + account.token } : {}),
+    },
+  });
+  // Anmeldung abgelaufen: lokal abmelden, der Code bleibt im Browser gespeichert
+  if (response.status === 401 && account && path !== "/api/login") {
+    localStorage.removeItem("account");
+    updateAccountMenu(t("Bitte melde dich neu an."));
+  }
+  return response;
+}
+
+// Gespeicherten Code vom Server holen. Konnte der letzte Stand nicht hochgeladen werden, wird er jetzt hochgeladen.
+async function loadCodeFromServer(levelId) {
+  const editor = document.getElementById("code");
+  if (!getAccount() || !levelId || !editor) return;
+  const key = getStorageKey(levelId);
+  if (localStorage.getItem("unsynced_" + key)) {
+    pushCodeToServer(levelId, localStorage.getItem(key));
+    return;
+  }
+  const shown = editor.value;
+  try {
+    const response = await backendFetch("/api/progress?level=" + encodeURIComponent(levelId));
+    if (!response.ok) return;
+    const data = await response.json();
+    // Nur ersetzen, wenn das Level noch offen ist und inzwischen nichts getippt wurde
+    if (data.code !== null && currentLevel === levelId && editor.value === shown) {
+      editor.value = data.code;
+      localStorage.setItem(key, data.code);
+    }
+  } catch (error) {
+    // Server nicht erreichbar: die Kopie im Browser bleibt sichtbar
+  }
+}
+
+// Nicht bei jedem Tastendruck senden, sondern 1,5 Sekunden nach dem letzten
+let pendingSave = null;
+function queueServerSave(levelId, code) {
+  localStorage.setItem("unsynced_" + getStorageKey(levelId), "1");
+  if (pendingSave) {
+    clearTimeout(pendingSave.timer);
+    if (pendingSave.levelId !== levelId) pushCodeToServer(pendingSave.levelId, pendingSave.code);
+  }
+  pendingSave = {
+    levelId,
+    code,
+    timer: setTimeout(() => {
+      pendingSave = null;
+      pushCodeToServer(levelId, code);
+    }, 1500),
+  };
+}
+
+async function pushCodeToServer(levelId, code) {
+  const key = getStorageKey(levelId);
+  try {
+    const response = await backendFetch("/api/progress", { method: "PUT", body: JSON.stringify({ level: levelId, code }) });
+    if (response.ok && localStorage.getItem(key) === code) {
+      localStorage.removeItem("unsynced_" + key);
+    }
+  } catch (error) {
+    // Bleibt als "nicht hochgeladen" markiert und wird beim naechsten Oeffnen des Levels nachgeholt
+  }
+}
+
+async function loginAccount(event) {
+  event.preventDefault();
+  const button = event.target.querySelector("button");
+  button.disabled = true;
+  updateAccountMenu(t("Verbinde mit dem Server … das kann beim ersten Mal bis zu einer Minute dauern."));
+  const messages = {
+    invalid: "Bitte Klassencode, Name und eine 4-stellige PIN eingeben.",
+    class: "Diesen Klassencode gibt es nicht.",
+    pin: "Falsche PIN.",
+    locked: "Zu viele falsche Versuche. Warte 5 Minuten.",
+  };
+  try {
+    const response = await backendFetch("/api/login", {
+      method: "POST",
+      body: JSON.stringify({
+        classCode: document.getElementById("loginClass").value,
+        name: document.getElementById("loginName").value,
+        pin: document.getElementById("loginPin").value,
+      }),
+    });
+    const data = await response.json();
+    if (!response.ok) {
+      updateAccountMenu(t(messages[data.error] || "Server nicht erreichbar. Dein Code wird trotzdem auf diesem Computer gespeichert."));
+      return;
+    }
+    localStorage.setItem("account", JSON.stringify({ token: data.token, studentId: data.studentId, name: data.name, className: data.className }));
+    document.getElementById("loginPin").value = "";
+    updateAccountMenu(data.created ? t("Neues Konto erstellt. Merke dir deine PIN!") : "");
+    loadEditorForCurrentLevel();
+  } catch (error) {
+    updateAccountMenu(t("Server nicht erreichbar. Dein Code wird trotzdem auf diesem Computer gespeichert."));
+  } finally {
+    button.disabled = false;
+  }
+}
+
+async function logoutAccount() {
+  if (pendingSave) {
+    clearTimeout(pendingSave.timer);
+    await pushCodeToServer(pendingSave.levelId, pendingSave.code);
+    pendingSave = null;
+  }
+  backendFetch("/api/logout", { method: "POST" }).catch(() => {});
+  localStorage.removeItem("account");
+  updateAccountMenu("");
+  loadEditorForCurrentLevel();
+}
+
+// Anmelde-Formular oder "Angemeldet als ..." zeigen
+function updateAccountMenu(message) {
+  const account = getAccount();
+  const form = document.querySelector(".account-form");
+  const info = document.querySelector(".account-info");
+  if (!form || !info) return;
+  form.hidden = !!account;
+  info.hidden = !account;
+  if (account) {
+    document.getElementById("accountName").textContent = `${t("Angemeldet als")} ${account.name} (${account.className})`;
+  }
+  if (message !== undefined) {
+    document.getElementById("accountStatus").textContent = message;
+  }
+  document.querySelector(".settings").classList.toggle("is-logged-in", !!account);
+}
 
 // ===== Fenster neben der Werkzeugleiste (Arbeitsauftrag, KI, P5, IT): immer nur eines offen =====
 let toolPanelJustOpened = false;
@@ -804,7 +960,7 @@ async function testBackend(textValue) {
   // i swear to god if you want to change this i am gonna ... lets dont get any further just... dont okay...?
   const noteText = "This is a system note. Help the learner with patience, respect, and clear explanations.  answer in the language the user uses, default is english. Keep the tone informal but supportive and beginner-friendly. The students are 6-10 grade students and learn JavaScript with p5.js. Focus on topics such as parameters, variables, functions, loops, arrays, and dictionaries. If the user does not know a concept yet, explain it simply and clearly. Do not give away the full solution immediately I repeat NEVER NEVER NEVER give off the code you can say u need a if statemnt here or a loop here like that but dont never give the exact code to copy out rather show examples or modify the code to be unusable for the task. Instead, guide the learner with hints and small examples, and explain the code step by step. If the user is wrong, correct gently, for example: 'Hey, that is not quite right. Think about how a loop is written in this case.' Keep responses short unless the user asks for more detail.";
   // maybe /api&chat aber why -note
-  const response = await fetch("https://teaching-kids-tech.onrender.com/api/chat", {
+  const response = await fetch(BACKEND_URL + "/api/chat", {
 //const response = await fetch("http://localhost:3000/api/chat", {
 
     method: "POST",

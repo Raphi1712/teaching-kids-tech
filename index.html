@@ -42,6 +42,19 @@
           <button type="button" class="settings-option" data-theme="dark" onclick="setTheme('dark')">🌙 Dunkel</button>
           <button type="button" class="settings-option" data-theme="light" onclick="setTheme('light')">☀ Hell</button>
         </div>
+        <!-- Konto: angemeldet wird der Code in der Datenbank gespeichert (siehe script.js) -->
+        <div class="settings-label">Konto</div>
+        <form class="account-form" onsubmit="loginAccount(event)">
+          <input id="loginClass" placeholder="Klassencode" autocomplete="off" />
+          <input id="loginName" placeholder="Dein Name" autocomplete="off" />
+          <input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="PIN (4 Ziffern)" autocomplete="off" />
+          <button type="submit" class="settings-option">Anmelden</button>
+        </form>
+        <div class="account-info" hidden>
+          <div id="accountName"></div>
+          <button type="button" class="settings-option" onclick="logoutAccount()">Abmelden</button>
+        </div>
+        <div id="accountStatus" class="account-status"></div>
       </div>
     </div>
     <script src="levelcodecache.js"></script>
