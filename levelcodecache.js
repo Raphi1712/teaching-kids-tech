@@ -711,9 +711,9 @@
   Thema:          4 - Zwei Spieler an einer Tastatur
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Zwei Kreise mit eigenen Variablen: Spieler 1 steuert mit W A S D (x1, y1), Spieler 2 mit den Pfeiltasten (x2, y2). keyIsDown() erkennt mehrere Tasten gleichzeitig, darum können beide zugleich fahren.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Spielt zu zweit: einer mit W A S D, einer mit den Pfeiltasten.
-  Benoetiges Vorwissen: Level m4t4_1 (W A S D)
+  Lernziel:       Zwei Spieler mit eigenen Variablen: Spieler 1 steuert mit W A S D (x1, y1), Spieler 2 mit den Pfeiltasten (x2, y2). keyIsDown() erkennt mehrere Tasten gleichzeitig, darum können beide zugleich fahren. Zwischen den Spielern spannt sich ein Faden. Weil background() nur in setup() steht, bleibt jeder Faden liegen und es entsteht ein Bild.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Malt zu zweit ein Fadenbild und wischt es mit der Leertaste weg.
+  Benoetiges Vorwissen: Level m4t4_1 (W A S D), Thema 1 (keyPressed, key)
   =============================================
  
 `,
@@ -843,9 +843,9 @@
   Thema:          3 - Neue Elemente: Farbwähler
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       createColorPicker("#ff8800") erstellt einen Farbwähler mit Orange als Startfarbe. farbwaehler.color() liefert die gewählte Farbe, damit malt fill() den Fisch. Der Fisch schwimmt hin und her: richtung ist 1 oder -1 und dreht auch Schwanz und Auge um. Bei gedrückter Maus schwimmt er auf die Höhe der Maus.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Wähle eine Farbe für den Fisch und klicke ins Wasser.
-  Benoetiges Vorwissen: Thema 1 und 2 (Knöpfe, Regler), Modul 3 (mouseIsPressed)
+  Lernziel:       createColorPicker("#ff8800") erstellt einen Farbwähler mit Orange als Startfarbe. farbwaehler.color() liefert die gewählte Farbe, damit malt fill() den Fisch. Der Fisch schwimmt nach rechts und kommt links wieder herein.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Wähle danach eine Farbe für den Fisch.
+  Benoetiges Vorwissen: Thema 1 und 2 (Knöpfe, Regler), Modul 2 (Bewegung)
   =============================================
  
 `,
@@ -984,108 +984,108 @@
   "m6t2_1": ` 
   =============================================
   Modul:          6
-  Thema:          2 - Linien-Kunst: Fächer
+  Thema:          2 - Kettenmuster: Zickzack
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       line(x1, y1, x2, y2) zeichnet eine Linie von Punkt 1 nach Punkt 2. Alle 21 Linien enden oben bei x = i * 40, also bei 0, 40, 80, ... 800. Sie starten alle unten bei startX - und startX fährt hin und her wie ein Ball, der an den Rändern abprallt. So schwingt der ganze Fächer.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach das Tempo und die Farben.
-  Benoetiges Vorwissen: Thema 1 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen mit ||)
+  Lernziel:       Eine Perlenkette rutscht nach links: x = i * 80 + verschiebung, und verschiebung wird bei jedem Bild kleiner. Mit i % 2 == 1 erkennst du ungerade i: Diese Perlen liegen unten, die geraden oben, dazwischen spannt sich eine Linie. Die Farbe hängt von x ab, darum wird jede Perle auf ihrem Weg von blau zu pink.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mach den Zickzack danach höher oder flacher.
+  Benoetiges Vorwissen: Thema 1 (for-Schleife, Rechnen mit i)
   =============================================
  
 `,
   "m6t2_2": ` 
   =============================================
   Modul:          6
-  Thema:          2 - Linien-Kunst: zur Maus
+  Thema:          2 - Kettenmuster: zwei Richtungen
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Statt eines festen Punkts benutzt jede Linie mouseX und mouseY als Ende. In einem Durchgang der Schleife werden zwei Linien gezeichnet: eine vom oberen Rand und eine vom unteren Rand. Bewegst du die Maus, drehen sich alle 42 Linien mit.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus über das Bild.
-  Benoetiges Vorwissen: Level m6t2_1 (Fächer), Modul 3 (mouseX, mouseY)
+  Lernziel:       Jede Kette hat ihre eigene Variable: kette1X wird kleiner (nach links), kette2X wird größer (nach rechts). Mit i % 2 wechseln sich in jeder Kette zwei Farben ab. Darum springen die Ketten jetzt um zwei Abstände (160) zurück - sonst würden die Farben beim Sprung tauschen.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Füge danach eine dritte Kette hinzu.
+  Benoetiges Vorwissen: Level m6t2_1 (Kette, i % 2)
   =============================================
  
 `,
   "m6t2_3": ` 
   =============================================
   Modul:          6
-  Thema:          2 - Linien-Kunst: Fadenbild
+  Thema:          2 - Kettenmuster: Steuerung
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Ein Fadenbild aus geraden Linien, das du mit der Maus biegst. t = i / anzahl wächst in kleinen Schritten von 0 bis 1. Damit wandert ein Punkt von jeder Ecke zur Maus (links = mouseX * t) und ein zweiter Punkt von der Maus zur nächsten Ecke. Jede Linie verbindet zwei solche Punkte - zusammen bilden die geraden Linien vier Kurven. m und w ändern anzahl, f wählt neue Farben.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Biege die Kurven mit der Maus und drücke m, w und f.
-  Benoetiges Vorwissen: Level m6t2_1, m6t2_2 (Linien mit i), Modul 4 (keyPressed, key)
+  Lernziel:       Die Maus steuert die Ketten: tempo = (mouseX - 400) / 40 ist links von der Mitte negativ und rechts positiv. Kette 1 fährt mit tempo, Kette 2 andersherum. mouseY bestimmt, wie weit die Ketten auseinander sind. dist() misst für jeden Kreis den Abstand zur Maus: Nahe Kreise werden größer wie unter einer Lupe. Ein Klick wählt neue Farben.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Fahre mit der Maus über das Bild und klicke.
+  Benoetiges Vorwissen: Level m6t2_1, m6t2_2 (Ketten), Modul 3 (dist, mousePressed)
   =============================================
  
 `,
   "m6t3_1": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Zielscheibe: fliegende Ringe
+  Thema:          3 - Linien-Kunst: Fächer
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       Die Schleife zeichnet 10 Kreise übereinander: groesse = 360 - i * 36 macht jeden Kreis 36 Pixel kleiner. Der größte Kreis muss zuerst kommen, sonst verdeckt er alle kleinen. gruen = i * 25 färbt die Ringe von Rot nach Gelb. Alle Kreise haben die Mitte x, y - darum fliegt die ganze Zielscheibe mit und prallt an den Rändern ab.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Was passiert, wenn du groesse = 36 + i * 36 schreibst?
-  Benoetiges Vorwissen: Thema 1 und 2 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen)
+  Lernziel:       line(x1, y1, x2, y2) zeichnet eine Linie von Punkt 1 nach Punkt 2. Alle 21 Linien enden oben bei x = i * 40, also bei 0, 40, 80, ... 800. Sie starten alle unten bei startX - und startX fährt hin und her wie ein Ball, der an den Rändern abprallt. So schwingt der ganze Fächer.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach das Tempo und die Farben.
+  Benoetiges Vorwissen: Thema 1 und 2 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen mit ||)
   =============================================
  
 `,
   "m6t3_2": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Zielscheibe: Maus gedrückt
+  Thema:          3 - Linien-Kunst: zur Maus
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       mouseIsPressed ist wahr, solange eine Maustaste gedrückt ist. Dann wird abstand größer und die Ringe rücken auseinander, beim Loslassen wieder zusammen. i % 2 ist 0 bei geraden i und 1 bei ungeraden - so wechseln sich zwei Farben ab. Beim Drücken wandern die Farben durch die Ringe, weil zeit und i in die Farbe eingerechnet werden.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Halte die Maustaste gedrückt und lass wieder los.
-  Benoetiges Vorwissen: Level m6t3_1 (Ringe), Thema 1 (zeit, %)
+  Lernziel:       Jede Linie benutzt mouseX und mouseY als Ende. In einem Durchgang der Schleife entstehen vier Linien, von jedem Rand eine. Auch die Farben hängen an der Maus: rot = mouseX * 0.3 und blau = mouseY * 0.3. Bewegst du die Maus, drehen sich alle 84 Linien mit und wechseln die Farbe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus in alle Ecken.
+  Benoetiges Vorwissen: Level m6t3_1 (Fächer), Modul 3 (mouseX, mouseY)
   =============================================
  
 `,
   "m6t3_3": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Zielscheibe: Tunnel
+  Thema:          3 - Linien-Kunst: Fadenbild
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Die Ringe wandern nach außen: wachsen wird bei jedem Bild um tempo größer und springt nach 140 wieder zurück. 140 sind genau zwei Ringe, darum sieht man den Sprung nicht. Kleine Ringe rutschen zur Maus, große bleiben in der Mitte - so schaust du in einen Tunnel. Mit gedrückter Maus wird tempo größer, die Leertaste wählt eine neue Farbe.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus, halte sie gedrückt und drücke die Leertaste.
-  Benoetiges Vorwissen: Level m6t3_1, m6t3_2 (Ringe, mouseIsPressed)
+  Lernziel:       Ein Fadenbild aus geraden Linien, das du mit der Maus biegst. t = i / anzahl wächst in kleinen Schritten von 0 bis 1. Damit wandert ein Punkt von jeder Ecke zur Maus (links = mouseX * t) und ein zweiter Punkt von der Maus zur nächsten Ecke. Jede Linie verbindet zwei solche Punkte - zusammen bilden die geraden Linien vier Kurven. m und w ändern anzahl, f wählt neue Farben.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Biege die Kurven mit der Maus und drücke m, w und f.
+  Benoetiges Vorwissen: Level m6t3_1, m6t3_2 (Linien mit i), Modul 4 (keyPressed, key)
   =============================================
  
 `,
   "m6t4_1": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Muster in Bewegung: Kette
+  Thema:          4 - Zielscheibe: fliegende Ringe
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       Eine Kette aus Kreisen rutscht nach links: x = i * 80 + verschiebung, und verschiebung wird bei jedem Bild kleiner. Ist sie kleiner als -80, springt sie um genau einen Abstand (80) zurück. Weil alle Kreise gleich aussehen, merkt man den Sprung nicht - die Kette läuft endlos.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mach die Kette danach schneller.
-  Benoetiges Vorwissen: Thema 1 (for-Schleife, Rechnen mit i)
+  Lernziel:       Die Schleife zeichnet 10 Kreise übereinander: groesse = 360 - i * 36 macht jeden Kreis 36 Pixel kleiner. Der größte Kreis muss zuerst kommen, sonst verdeckt er alle kleinen. gruen = i * 25 färbt die Ringe von Rot nach Gelb. Alle Kreise haben die Mitte x, y - darum fliegt die ganze Zielscheibe mit und prallt an den Rändern ab.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Was passiert, wenn du groesse = 36 + i * 36 schreibst?
+  Benoetiges Vorwissen: Thema 1 bis 3 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen)
   =============================================
  
 `,
   "m6t4_2": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Muster in Bewegung: zwei Richtungen
+  Thema:          4 - Zielscheibe: Maus gedrückt
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Jede Kette hat ihre eigene Variable: kette1X wird kleiner (nach links), kette2X wird größer (nach rechts). Mit i % 2 wechseln sich in jeder Kette zwei Farben ab. Darum springen die Ketten jetzt um zwei Abstände (160) zurück - sonst würden die Farben beim Sprung tauschen.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Füge danach eine dritte Kette hinzu.
-  Benoetiges Vorwissen: Level m6t4_1 (Kette), Thema 3 (i % 2)
+  Lernziel:       mouseIsPressed ist wahr, solange eine Maustaste gedrückt ist. Dann wird abstand größer und die Ringe rücken auseinander, beim Loslassen wieder zusammen. i % 2 ist 0 bei geraden i und 1 bei ungeraden - so wechseln sich zwei Farben ab. Beim Drücken wandern die Farben durch die Ringe, weil zeit und i in die Farbe eingerechnet werden.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Halte die Maustaste gedrückt und lass wieder los.
+  Benoetiges Vorwissen: Level m6t4_1 (Ringe), Thema 1 (zeit, %), Thema 2 (i % 2)
   =============================================
  
 `,
   "m6t4_3": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Muster in Bewegung: Steuerung
+  Thema:          4 - Zielscheibe: Tunnel
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Die Maus steuert die Ketten: tempo = (mouseX - 400) / 40 ist links von der Mitte negativ und rechts positiv. Kette 1 fährt mit tempo, Kette 2 andersherum. mouseY bestimmt, wie weit die Ketten auseinander sind. dist() misst für jeden Kreis den Abstand zur Maus: Nahe Kreise werden größer wie unter einer Lupe. Ein Klick wählt neue Farben.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Fahre mit der Maus über das Bild und klicke.
-  Benoetiges Vorwissen: Level m6t4_1, m6t4_2 (Ketten), Modul 3 (dist, mousePressed)
+  Lernziel:       Die Ringe wandern nach außen: wachsen wird bei jedem Bild um tempo größer und springt nach 140 wieder zurück. 140 sind genau zwei Ringe, darum sieht man den Sprung nicht. Kleine Ringe rutschen zur Maus, große bleiben in der Mitte - so schaust du in einen Tunnel. Mit gedrückter Maus wird tempo größer, die Leertaste wählt eine neue Farbe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus, halte sie gedrückt und drücke die Leertaste.
+  Benoetiges Vorwissen: Level m6t4_1, m6t4_2 (Ringe, mouseIsPressed)
   =============================================
  
 `,
@@ -1518,9 +1518,9 @@ Prior knowledge: Topic 1 (keyIsDown, edges)`,
 Topic: 4 - Two players on one keyboard
 Level: 2
 Boss level: No
-Learning goal: Two circles with their own variables: player 1 steers with W A S D (x1, y1), player 2 with the arrow keys (x2, y2). keyIsDown() detects several keys at the same time, so both can move at once.
-Task: Recreate what you see in the preview. Play together: one with W A S D, one with the arrow keys.
-Prior knowledge: Level m4t4_1 (W A S D)`,
+Learning goal: Two players with their own variables: player 1 steers with W A S D (x1, y1), player 2 with the arrow keys (x2, y2). keyIsDown() detects several keys at the same time, so both can move at once. A thread is stretched between the players. Because background() is only in setup(), every thread stays and a picture appears.
+Task: Recreate what you see in the preview. Paint a thread picture together and wipe it away with the space bar.
+Prior knowledge: Level m4t4_1 (W A S D), topic 1 (keyPressed, key)`,
   "m4t4_3": `Module: 4
 Topic: 4 - Two players: tag
 Level: 3
@@ -1595,9 +1595,9 @@ Prior knowledge: Levels m5t2_1, m5t2_2 (sliders), module 4 (rocket launch, true 
 Topic: 3 - New elements: color picker
 Level: 1
 Boss level: No
-Learning goal: createColorPicker("#ff8800") creates a color picker with orange as the start color. farbwaehler.color() gives the chosen color, and fill() paints the fish with it (farbwaehler = "color picker"). The fish swims back and forth: richtung ("direction") is 1 or -1 and also turns the tail and the eye around. While the mouse is pressed, it swims to the height of the mouse.
-Task: Recreate what you see in the preview. Choose a color for the fish and click into the water.
-Prior knowledge: Topics 1 and 2 (buttons, sliders), module 3 (mouseIsPressed)`,
+Learning goal: createColorPicker("#ff8800") creates a color picker with orange as the start color. farbwaehler.color() gives the chosen color, and fill() paints the fish with it (farbwaehler = "color picker"). The fish swims to the right and comes back in on the left.
+Task: Recreate what you see in the preview. Then choose a color for the fish.
+Prior knowledge: Topics 1 and 2 (buttons, sliders), module 2 (movement)`,
   "m5t3_2": `Module: 5
 Topic: 3 - New elements: checkboxes
 Level: 2
@@ -1676,68 +1676,68 @@ Learning goal: Color gradient: blau = 30 + i * 25 (blau = "blue") makes the circ
 Task: Recreate what you see in the preview. Then make the running light faster or slower.
 Prior knowledge: Levels m6t1_1, m6t1_2 (loop, zeit, %)`,
   "m6t2_1": `Module: 6
-Topic: 2 - Line art: fan
+Topic: 2 - Chain patterns: zigzag
 Level: 1
 Boss level: No
-Learning goal: line(x1, y1, x2, y2) draws a line from point 1 to point 2. All 21 lines end at the top at x = i * 40, so at 0, 40, 80, ... 800. They all start at the bottom at startX - and startX moves back and forth like a ball that bounces off the edges. That is how the whole fan swings.
-Task: Recreate what you see in the preview. Then change the speed and the colors.
-Prior knowledge: Topic 1 (for loop, calculating with i), modules 2 and 3 (bouncing with ||)`,
-  "m6t2_2": `Module: 6
-Topic: 2 - Line art: to the mouse
-Level: 2
-Boss level: No
-Learning goal: Instead of a fixed point, every line uses mouseX and mouseY as its end. In one round of the loop two lines are drawn: one from the top edge and one from the bottom edge. When you move the mouse, all 42 lines turn with it.
-Task: Recreate what you see in the preview. Move the mouse over the picture.
-Prior knowledge: Level m6t2_1 (fan), module 3 (mouseX, mouseY)`,
-  "m6t2_3": `Module: 6
-Topic: 2 - Line art: string art
-Level: 3
-Boss level: No
-Learning goal: String art made of straight lines that you bend with the mouse. t = i / anzahl (anzahl = "number") grows in small steps from 0 to 1. With it, one point moves from every corner to the mouse (links = mouseX * t, links = "left") and a second point moves from the mouse to the next corner. Every line connects two of these points - together the straight lines form four curves. m and w change anzahl, f picks new colors.
-Task: Recreate what you see in the preview. Bend the curves with the mouse and press m, w and f.
-Prior knowledge: Levels m6t2_1, m6t2_2 (lines with i), module 4 (keyPressed, key)`,
-  "m6t3_1": `Module: 6
-Topic: 3 - Target: flying rings
-Level: 1
-Boss level: No
-Learning goal: The loop draws 10 circles on top of each other: groesse = 360 - i * 36 (groesse = "size") makes every circle 36 pixels smaller. The biggest circle has to come first, otherwise it covers all the small ones. gruen = i * 25 (gruen = "green") colors the rings from red to yellow. All circles have the center x, y - that is why the whole target flies along and bounces off the edges.
-Task: Recreate what you see in the preview. What happens if you write groesse = 36 + i * 36?
-Prior knowledge: Topics 1 and 2 (for loop, calculating with i), modules 2 and 3 (bouncing)`,
-  "m6t3_2": `Module: 6
-Topic: 3 - Target: mouse pressed
-Level: 2
-Boss level: No
-Learning goal: mouseIsPressed is true as long as a mouse button is held down. Then abstand ("distance") gets bigger and the rings move apart, and when you let go they move together again. i % 2 is 0 for even i and 1 for odd i - so two colors take turns. While you press, the colors move through the rings, because zeit and i are part of the color calculation.
-Task: Recreate what you see in the preview. Hold the mouse button down and let go again.
-Prior knowledge: Level m6t3_1 (rings), topic 1 (zeit, %)`,
-  "m6t3_3": `Module: 6
-Topic: 3 - Target: tunnel
-Level: 3
-Boss level: No
-Learning goal: The rings move outwards: wachsen ("grow") gets bigger by tempo in every frame and jumps back after 140. 140 is exactly two rings, so you do not see the jump. Small rings slide towards the mouse, big ones stay in the middle - so you look into a tunnel. With the mouse pressed tempo gets bigger, and the space bar picks a new color.
-Task: Recreate what you see in the preview. Move the mouse, hold it down and press the space bar.
-Prior knowledge: Levels m6t3_1, m6t3_2 (rings, mouseIsPressed)`,
-  "m6t4_1": `Module: 6
-Topic: 4 - Moving patterns: chain
-Level: 1
-Boss level: No
-Learning goal: A chain of circles slides to the left: x = i * 80 + verschiebung (verschiebung = "shift"), and verschiebung gets smaller in every frame. When it is smaller than -80, it jumps back by exactly one gap (80). Because all circles look the same, you do not notice the jump - the chain runs forever.
-Task: Recreate what you see in the preview. Then make the chain faster.
+Learning goal: A pearl necklace slides to the left: x = i * 80 + verschiebung (verschiebung = "shift"), and verschiebung gets smaller in every frame. With i % 2 == 1 you find the odd i: these pearls sit at the bottom, the even ones at the top, with a line between them. The color depends on x, so every pearl turns from blue to pink on its way.
+Task: Recreate what you see in the preview. Then make the zigzag taller or flatter.
 Prior knowledge: Topic 1 (for loop, calculating with i)`,
-  "m6t4_2": `Module: 6
-Topic: 4 - Moving patterns: two directions
+  "m6t2_2": `Module: 6
+Topic: 2 - Chain patterns: two directions
 Level: 2
 Boss level: No
 Learning goal: Every chain has its own variable: kette1X ("chain 1 x") gets smaller (to the left), kette2X gets bigger (to the right). With i % 2 two colors take turns in every chain. That is why the chains now jump back by two gaps (160) - otherwise the colors would swap at the jump.
 Task: Recreate what you see in the preview. Then add a third chain.
-Prior knowledge: Level m6t4_1 (chain), topic 3 (i % 2)`,
-  "m6t4_3": `Module: 6
-Topic: 4 - Moving patterns: control
+Prior knowledge: Level m6t2_1 (chain, i % 2)`,
+  "m6t2_3": `Module: 6
+Topic: 2 - Chain patterns: control
 Level: 3
 Boss level: No
 Learning goal: The mouse controls the chains: tempo = (mouseX - 400) / 40 is negative left of the middle and positive on the right. Chain 1 moves with tempo, chain 2 the other way. mouseY decides how far apart the chains are. dist() measures the distance to the mouse for every circle: circles close to it get bigger, like under a magnifying glass. A click picks new colors.
 Task: Recreate what you see in the preview. Move the mouse over the picture and click.
-Prior knowledge: Levels m6t4_1, m6t4_2 (chains), module 3 (dist, mousePressed)`,
+Prior knowledge: Levels m6t2_1, m6t2_2 (chains), module 3 (dist, mousePressed)`,
+  "m6t3_1": `Module: 6
+Topic: 3 - Line art: fan
+Level: 1
+Boss level: No
+Learning goal: line(x1, y1, x2, y2) draws a line from point 1 to point 2. All 21 lines end at the top at x = i * 40, so at 0, 40, 80, ... 800. They all start at the bottom at startX - and startX moves back and forth like a ball that bounces off the edges. That is how the whole fan swings.
+Task: Recreate what you see in the preview. Then change the speed and the colors.
+Prior knowledge: Topics 1 and 2 (for loop, calculating with i), modules 2 and 3 (bouncing with ||)`,
+  "m6t3_2": `Module: 6
+Topic: 3 - Line art: to the mouse
+Level: 2
+Boss level: No
+Learning goal: Every line uses mouseX and mouseY as its end. In one round of the loop four lines are drawn, one from each edge. The colors depend on the mouse too: rot = mouseX * 0.3 and blau = mouseY * 0.3 (rot = "red", blau = "blue"). When you move the mouse, all 84 lines turn with it and change color.
+Task: Recreate what you see in the preview. Move the mouse into every corner.
+Prior knowledge: Level m6t3_1 (fan), module 3 (mouseX, mouseY)`,
+  "m6t3_3": `Module: 6
+Topic: 3 - Line art: string art
+Level: 3
+Boss level: No
+Learning goal: String art made of straight lines that you bend with the mouse. t = i / anzahl (anzahl = "number") grows in small steps from 0 to 1. With it, one point moves from every corner to the mouse (links = mouseX * t, links = "left") and a second point moves from the mouse to the next corner. Every line connects two of these points - together the straight lines form four curves. m and w change anzahl, f picks new colors.
+Task: Recreate what you see in the preview. Bend the curves with the mouse and press m, w and f.
+Prior knowledge: Levels m6t3_1, m6t3_2 (lines with i), module 4 (keyPressed, key)`,
+  "m6t4_1": `Module: 6
+Topic: 4 - Target: flying rings
+Level: 1
+Boss level: No
+Learning goal: The loop draws 10 circles on top of each other: groesse = 360 - i * 36 (groesse = "size") makes every circle 36 pixels smaller. The biggest circle has to come first, otherwise it covers all the small ones. gruen = i * 25 (gruen = "green") colors the rings from red to yellow. All circles have the center x, y - that is why the whole target flies along and bounces off the edges.
+Task: Recreate what you see in the preview. What happens if you write groesse = 36 + i * 36?
+Prior knowledge: Topics 1 to 3 (for loop, calculating with i), modules 2 and 3 (bouncing)`,
+  "m6t4_2": `Module: 6
+Topic: 4 - Target: mouse pressed
+Level: 2
+Boss level: No
+Learning goal: mouseIsPressed is true as long as a mouse button is held down. Then abstand ("distance") gets bigger and the rings move apart, and when you let go they move together again. i % 2 is 0 for even i and 1 for odd i - so two colors take turns. While you press, the colors move through the rings, because zeit and i are part of the color calculation.
+Task: Recreate what you see in the preview. Hold the mouse button down and let go again.
+Prior knowledge: Level m6t4_1 (rings), topic 1 (zeit, %), topic 2 (i % 2)`,
+  "m6t4_3": `Module: 6
+Topic: 4 - Target: tunnel
+Level: 3
+Boss level: No
+Learning goal: The rings move outwards: wachsen ("grow") gets bigger by tempo in every frame and jumps back after 140. 140 is exactly two rings, so you do not see the jump. Small rings slide towards the mouse, big ones stay in the middle - so you look into a tunnel. With the mouse pressed tempo gets bigger, and the space bar picks a new color.
+Task: Recreate what you see in the preview. Move the mouse, hold it down and press the space bar.
+Prior knowledge: Levels m6t4_1, m6t4_2 (rings, mouseIsPressed)`,
   "m6t5_1": `Module: 6
 Topic: 5 - Grid (boss warm-up 1)
 Level: 1

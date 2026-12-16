@@ -377,4 +377,8 @@ const TRANSLATIONS_EN = {
   "muster": "patterns",
   "und mehr": "and more",
   "Knöpfe, Regler und mehr": "Buttons, sliders and more",
+  // Modul 5/6 (ueberarbeitet)
+  "Im Zickzack": "Zigzag",
+  "Alle Ränder": "All edges",
+  "Faden spannen": "Stretch a thread",
 };

@@ -1711,44 +1711,61 @@ let x2 = 600;
 let y2 = 400;
 function setup() {
   createCanvas(800, 800);
+  // Hintergrund nur einmal: jeder Faden bleibt liegen
+  background(25, 30, 45);
 }
 function draw() {
-  background(25, 30, 45);
   // Spieler 1: W A S D
-  if (keyIsDown(87) && y1 > 40) {
-    y1 = y1 - 5;
+  if (keyIsDown(87) && y1 > 80) {
+    y1 = y1 - 4;
   }
-  if (keyIsDown(83) && y1 < 760) {
-    y1 = y1 + 5;
+  if (keyIsDown(83) && y1 < 780) {
+    y1 = y1 + 4;
   }
-  if (keyIsDown(65) && x1 > 40) {
-    x1 = x1 - 5;
+  if (keyIsDown(65) && x1 > 20) {
+    x1 = x1 - 4;
   }
-  if (keyIsDown(68) && x1 < 760) {
-    x1 = x1 + 5;
+  if (keyIsDown(68) && x1 < 780) {
+    x1 = x1 + 4;
   }
   // Spieler 2: Pfeiltasten
-  if (keyIsDown(UP_ARROW) && y2 > 40) {
-    y2 = y2 - 5;
+  if (keyIsDown(UP_ARROW) && y2 > 80) {
+    y2 = y2 - 4;
   }
-  if (keyIsDown(DOWN_ARROW) && y2 < 760) {
-    y2 = y2 + 5;
+  if (keyIsDown(DOWN_ARROW) && y2 < 780) {
+    y2 = y2 + 4;
   }
-  if (keyIsDown(LEFT_ARROW) && x2 > 40) {
-    x2 = x2 - 5;
+  if (keyIsDown(LEFT_ARROW) && x2 > 20) {
+    x2 = x2 - 4;
   }
-  if (keyIsDown(RIGHT_ARROW) && x2 < 760) {
-    x2 = x2 + 5;
+  if (keyIsDown(RIGHT_ARROW) && x2 < 780) {
+    x2 = x2 + 4;
   }
+  // Die Farbe haengt davon ab, wo die Spieler gerade sind
+  let rot = x1 * 0.3;
+  let gruen = y2 * 0.3;
+  let blau = 255 - y1 * 0.3;
+  // Ein Faden zwischen den beiden Spielern
+  stroke(rot, gruen, blau);
+  strokeWeight(2);
+  line(x1, y1, x2, y2);
   noStroke();
   fill(80, 200, 255);
-  ellipse(x1, y1, 80, 80);
+  ellipse(x1, y1, 8, 8);
   fill(255, 160, 60);
-  ellipse(x2, y2, 80, 80);
+  ellipse(x2, y2, 8, 8);
+  // Nur die Leiste oben wird jedes Bild neu gemalt
+  fill(25, 30, 45);
+  rect(0, 0, 800, 60);
   fill(255);
   textSize(24);
-  text("Spieler 1: W A S D", 20, 40);
-  text("Spieler 2: Pfeiltasten", 520, 40);
+  text("Spieler 1: W A S D    Spieler 2: Pfeiltasten    Leertaste: neu", 20, 40);
+}
+function keyPressed() {
+  // Leertaste: alles wegwischen und neu anfangen
+  if (key == " ") {
+    background(25, 30, 45);
+  }
 }
 `,
   "m4t4_3": `let x1 = 150;
@@ -2401,58 +2418,37 @@ function starten() {
 }
 `,
   "m5t3_1": `let fischX = 400;
-let fischY = 420;
-let richtung = 1;
-let blaseX = 300;
-let blaseY = 720;
 let farbwaehler;
 function setup() {
   createCanvas(800, 800);
-  // Farbwaehler mit Orange als Startfarbe
+  // Farbwaehler oben links, Startfarbe Orange
   farbwaehler = createColorPicker("#ff8800");
   farbwaehler.position(30, 25);
 }
 function draw() {
   background(30, 110, 190);
   noStroke();
-  // Sand und Pflanzen
+  // Sand
   fill(230, 200, 130);
-  rect(0, 720, 800, 80);
-  fill(40, 160, 80);
-  triangle(90, 720, 130, 540, 170, 720);
-  triangle(610, 720, 650, 590, 690, 720);
-  // Der Fisch schwimmt hin und her
-  fischX = fischX + richtung * 3;
-  if (fischX > 680) {
-    richtung = -1;
+  rect(0, 700, 800, 100);
+  // Der Fisch schwimmt nach rechts und kommt links wieder herein
+  fischX = fischX + 3;
+  if (fischX > 950) {
+    fischX = -150;
   }
-  if (fischX < 120) {
-    richtung = 1;
-  }
-  // Maus gedrueckt: der Fisch schwimmt auf die Hoehe der Maus
-  if (mouseIsPressed && mouseY > 100) {
-    fischY = mouseY;
-  }
-  // Eine Luftblase steigt auf und startet dann beim Fisch neu
-  blaseY = blaseY - 2;
-  if (blaseY < 100) {
-    blaseY = fischY;
-    blaseX = fischX;
-  }
-  fill(200, 230, 255);
-  ellipse(blaseX, blaseY, 20, 20);
-  // Der Fisch hat die Farbe aus dem Farbwaehler
+  // Die Farbe aus dem Farbwaehler holen und damit den Fisch malen
   let farbe = farbwaehler.color();
   fill(farbe);
-  ellipse(fischX, fischY, 160, 90);
-  triangle(fischX - richtung * 70, fischY, fischX - richtung * 130, fischY - 50, fischX - richtung * 130, fischY + 50);
+  ellipse(fischX, 400, 160, 90);
+  triangle(fischX - 70, 400, fischX - 130, 350, fischX - 130, 450);
+  // Auge
   fill(255);
-  ellipse(fischX + richtung * 45, fischY - 12, 26, 26);
+  ellipse(fischX + 45, 388, 26, 26);
   fill(0);
-  ellipse(fischX + richtung * 48, fischY - 12, 12, 12);
+  ellipse(fischX + 48, 388, 12, 12);
   fill(255);
   textSize(24);
-  text("Farbe waehlen    Klicke ins Wasser", 150, 52);
+  text("Farbe waehlen", 150, 52);
 }
 `,
   "m5t3_2": `let x = 200;
@@ -3062,226 +3058,7 @@ function draw() {
   }
 }
 `,
-  "m6t2_1": `let startX = 400;
-let tempo = 4;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(20, 20, 40);
-  // Der gemeinsame Startpunkt unten faehrt hin und her
-  startX = startX + tempo;
-  if (startX < 100 || startX > 700) {
-    tempo = -tempo;
-  }
-  strokeWeight(4);
-  // 21 Linien: alle starten bei startX und enden oben bei x = 0, 40, 80, ... 800
-  for (let i = 0; i < 21; i = i + 1) {
-    let x = i * 40;
-    let rot = 255 - i * 12;
-    let blau = i * 12;
-    stroke(rot, 80, blau);
-    line(startX, 760, x, 40);
-  }
-}
-`,
-  "m6t2_2": `function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(20, 20, 40);
-  strokeWeight(3);
-  for (let i = 0; i < 21; i = i + 1) {
-    let x = i * 40;
-    let gruen = i * 12;
-    // Von oben und von unten zeigen alle Linien zur Maus
-    stroke(255, gruen, 120);
-    line(x, 0, mouseX, mouseY);
-    stroke(80, gruen, 255);
-    line(x, 800, mouseX, mouseY);
-  }
-  noStroke();
-  fill(255, 230, 0);
-  ellipse(mouseX, mouseY, 30, 30);
-  fill(255);
-  textSize(26);
-  text("Bewege die Maus", 20, 40);
-}
-`,
-  "m6t2_3": `let anzahl = 20;
-let rot = 255;
-let gruen = 80;
-let blau = 160;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(10, 10, 30);
-  strokeWeight(2);
-  for (let i = 0; i < anzahl + 1; i = i + 1) {
-    // t waechst in kleinen Schritten von 0 bis 1
-    let t = i / anzahl;
-    // Vier Punkte wandern von den Ecken zur Maus ...
-    let links = mouseX * t;
-    let rechts = 800 - (800 - mouseX) * t;
-    let oben = mouseY * t;
-    let unten = 800 - (800 - mouseY) * t;
-    // ... und vier Punkte von der Maus zu den Ecken
-    let links2 = mouseX - mouseX * t;
-    let rechts2 = mouseX + (800 - mouseX) * t;
-    let oben2 = mouseY - mouseY * t;
-    let unten2 = mouseY + (800 - mouseY) * t;
-    // Jede Linie verbindet einen Punkt "Ecke zur Maus" mit einem Punkt "Maus zur naechsten Ecke"
-    stroke(rot, gruen, blau);
-    line(links, oben, rechts2, oben2);
-    line(rechts, unten, links2, unten2);
-    stroke(255 - rot, 255 - gruen, 255 - blau);
-    line(rechts, oben, rechts2, unten2);
-    line(links, unten, links2, oben2);
-  }
-  noStroke();
-  fill(255);
-  textSize(22);
-  text("Maus: biegen    m / w: mehr / weniger Faeden    f: Farbe", 20, 30);
-}
-function keyPressed() {
-  if (key == "m" && anzahl < 60) {
-    anzahl = anzahl + 5;
-  } else if (key == "w" && anzahl > 5) {
-    anzahl = anzahl - 5;
-  } else if (key == "f") {
-    rot = random(0, 255);
-    gruen = random(0, 255);
-    blau = random(0, 255);
-  }
-}
-`,
-  "m6t3_1": `let x = 300;
-let y = 350;
-let speedX = 4;
-let speedY = 3;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(20, 20, 40);
-  // Die Zielscheibe fliegt und prallt an den Raendern ab
-  x = x + speedX;
-  y = y + speedY;
-  if (x < 180 || x > 620) {
-    speedX = -speedX;
-  }
-  if (y < 180 || y > 620) {
-    speedY = -speedY;
-  }
-  stroke(20, 20, 40);
-  strokeWeight(3);
-  // Zuerst den groessten Ring, dann immer kleiner - sonst wuerde er alle anderen verdecken
-  for (let i = 0; i < 10; i = i + 1) {
-    let groesse = 360 - i * 36;
-    let gruen = i * 25;
-    fill(255, gruen, 60);
-    ellipse(x, y, groesse, groesse);
-  }
-}
-`,
-  "m6t3_2": `let x = 300;
-let y = 350;
-let speedX = 4;
-let speedY = 3;
-let abstand = 36;
-let zeit = 0;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(20, 20, 40);
-  zeit = zeit + 1;
-  x = x + speedX;
-  y = y + speedY;
-  if (x < 180 || x > 620) {
-    speedX = -speedX;
-  }
-  if (y < 180 || y > 620) {
-    speedY = -speedY;
-  }
-  // Maus gedrueckt: die Ringe ruecken auseinander, losgelassen: wieder zusammen
-  if (mouseIsPressed && abstand < 90) {
-    abstand = abstand + 3;
-  } else if (mouseIsPressed == false && abstand > 36) {
-    abstand = abstand - 3;
-  }
-  noStroke();
-  for (let i = 0; i < 10; i = i + 1) {
-    let groesse = (10 - i) * abstand;
-    if (mouseIsPressed) {
-      // Die Farbe wandert durch die Ringe, weil zeit und i mitgerechnet werden
-      let rot = (zeit * 8 + i * 25) % 255;
-      if (i % 2 == 0) {
-        fill(rot, 80, 255 - rot);
-      } else {
-        fill(255 - rot, 255, rot);
-      }
-    } else if (i % 2 == 0) {
-      fill(220, 30, 40);
-    } else {
-      fill(255);
-    }
-    ellipse(x, y, groesse, groesse);
-  }
-  fill(255);
-  textSize(24);
-  text("Maus gedrueckt halten", 20, 40);
-}
-`,
-  "m6t3_3": `let wachsen = 0;
-let rot = 220;
-let gruen = 30;
-let blau = 40;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(20, 20, 40);
-  noStroke();
-  // Maus gedrueckt: die Ringe wandern schneller
-  let tempo = 2;
-  if (mouseIsPressed) {
-    tempo = 7;
-  }
-  // wachsen zaehlt hoch und springt nach 140 wieder zurueck
-  wachsen = wachsen + tempo;
-  if (wachsen > 140) {
-    wachsen = wachsen - 140;
-  }
-  for (let i = 0; i < 11; i = i + 1) {
-    let groesse = 700 - i * 70 + wachsen;
-    // Kleine Ringe rutschen zur Maus, grosse bleiben in der Mitte - wie ein Tunnel
-    let x = 400 + (mouseX - 400) * (1 - groesse / 800);
-    let y = 400 + (mouseY - 400) * (1 - groesse / 800);
-    if (i % 2 == 0) {
-      fill(rot, gruen, blau);
-    } else {
-      fill(255);
-    }
-    ellipse(x, y, groesse, groesse);
-  }
-  // Dunkler Rand um die Schrift: so bleibt sie auf jedem Ring lesbar
-  stroke(20, 20, 40);
-  strokeWeight(5);
-  fill(255);
-  textSize(24);
-  text("Maus bewegen und druecken    Leertaste: Farbe", 20, 40);
-}
-function keyPressed() {
-  if (key == " ") {
-    rot = random(0, 255);
-    gruen = random(0, 255);
-    blau = random(0, 255);
-  }
-}
-`,
-  "m6t4_1": `let verschiebung = 0;
+  "m6t2_1": `let verschiebung = 0;
 function setup() {
   createCanvas(800, 800);
 }
@@ -3289,24 +3066,35 @@ function draw() {
   background(20, 20, 40);
   // Die ganze Kette rutscht nach links
   verschiebung = verschiebung - 2;
-  // Nach genau einem Abstand springt sie zurueck - weil alle Kreise gleich aussehen, merkt man das nicht
-  if (verschiebung < -80) {
-    verschiebung = verschiebung + 80;
+  // Nach zwei Abstaenden springt sie zurueck - dann sieht alles wieder gleich aus
+  if (verschiebung < -160) {
+    verschiebung = verschiebung + 160;
   }
-  stroke(255);
-  strokeWeight(4);
-  line(0, 400, 800, 400);
-  noStroke();
-  for (let i = 0; i < 12; i = i + 1) {
+  for (let i = 0; i < 13; i = i + 1) {
     let x = i * 80 + verschiebung;
-    fill(255, 180, 0);
-    ellipse(x, 400, 60, 60);
-    fill(255, 90, 0);
-    ellipse(x, 400, 26, 26);
+    // Gerade i oben, ungerade i unten: so entsteht ein Zickzack
+    let y = 340;
+    let naechstesY = 460;
+    if (i % 2 == 1) {
+      y = 460;
+      naechstesY = 340;
+    }
+    // Die Farbe haengt davon ab, wo die Perle gerade ist: links pink, rechts blau
+    let rot = 255 - x * 0.25;
+    let gruen = 60;
+    let blau = 55 + x * 0.25;
+    stroke(255);
+    strokeWeight(3);
+    line(x, y, x + 80, naechstesY);
+    noStroke();
+    fill(rot, gruen, blau);
+    ellipse(x, y, 60, 60);
+    fill(255);
+    ellipse(x - 12, y - 12, 12, 12);
   }
 }
 `,
-  "m6t4_2": `let kette1X = 0;
+  "m6t2_2": `let kette1X = 0;
 let kette2X = 0;
 function setup() {
   createCanvas(800, 800);
@@ -3346,7 +3134,7 @@ function draw() {
   }
 }
 `,
-  "m6t4_3": `let kette1X = 0;
+  "m6t2_3": `let kette1X = 0;
 let kette2X = 0;
 let rot = 255;
 let gruen = 180;
@@ -3415,6 +3203,231 @@ function mousePressed() {
   rot = random(0, 255);
   gruen = random(0, 255);
   blau = random(0, 255);
+}
+`,
+  "m6t3_1": `let startX = 400;
+let tempo = 4;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  // Der gemeinsame Startpunkt unten faehrt hin und her
+  startX = startX + tempo;
+  if (startX < 100 || startX > 700) {
+    tempo = -tempo;
+  }
+  strokeWeight(4);
+  // 21 Linien: alle starten bei startX und enden oben bei x = 0, 40, 80, ... 800
+  for (let i = 0; i < 21; i = i + 1) {
+    let x = i * 40;
+    let rot = 255 - i * 12;
+    let blau = i * 12;
+    stroke(rot, 80, blau);
+    line(startX, 760, x, 40);
+  }
+}
+`,
+  "m6t3_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  // Die Maus mischt die Farben: links und rechts aendert rot, oben und unten aendert blau
+  let rot = mouseX * 0.3;
+  let blau = mouseY * 0.3;
+  strokeWeight(2);
+  for (let i = 0; i < 21; i = i + 1) {
+    let x = i * 40;
+    let gruen = i * 12;
+    // Von oben und unten zeigen Linien zur Maus ...
+    stroke(rot, gruen, 255 - blau);
+    line(x, 0, mouseX, mouseY);
+    line(x, 800, mouseX, mouseY);
+    // ... und von links und rechts auch
+    stroke(255 - rot, gruen, blau);
+    line(0, x, mouseX, mouseY);
+    line(800, x, mouseX, mouseY);
+  }
+  noStroke();
+  fill(255, 230, 0);
+  ellipse(mouseX, mouseY, 30, 30);
+  fill(255);
+  textSize(26);
+  text("Bewege die Maus", 20, 40);
+}
+`,
+  "m6t3_3": `let anzahl = 20;
+let rot = 255;
+let gruen = 80;
+let blau = 160;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 30);
+  strokeWeight(2);
+  for (let i = 0; i < anzahl + 1; i = i + 1) {
+    // t waechst in kleinen Schritten von 0 bis 1
+    let t = i / anzahl;
+    // Vier Punkte wandern von den Ecken zur Maus ...
+    let links = mouseX * t;
+    let rechts = 800 - (800 - mouseX) * t;
+    let oben = mouseY * t;
+    let unten = 800 - (800 - mouseY) * t;
+    // ... und vier Punkte von der Maus zu den Ecken
+    let links2 = mouseX - mouseX * t;
+    let rechts2 = mouseX + (800 - mouseX) * t;
+    let oben2 = mouseY - mouseY * t;
+    let unten2 = mouseY + (800 - mouseY) * t;
+    // Jede Linie verbindet einen Punkt "Ecke zur Maus" mit einem Punkt "Maus zur naechsten Ecke"
+    stroke(rot, gruen, blau);
+    line(links, oben, rechts2, oben2);
+    line(rechts, unten, links2, unten2);
+    stroke(255 - rot, 255 - gruen, 255 - blau);
+    line(rechts, oben, rechts2, unten2);
+    line(links, unten, links2, oben2);
+  }
+  noStroke();
+  fill(255);
+  textSize(22);
+  text("Maus: biegen    m / w: mehr / weniger Faeden    f: Farbe", 20, 30);
+}
+function keyPressed() {
+  if (key == "m" && anzahl < 60) {
+    anzahl = anzahl + 5;
+  } else if (key == "w" && anzahl > 5) {
+    anzahl = anzahl - 5;
+  } else if (key == "f") {
+    rot = random(0, 255);
+    gruen = random(0, 255);
+    blau = random(0, 255);
+  }
+}
+`,
+  "m6t4_1": `let x = 300;
+let y = 350;
+let speedX = 4;
+let speedY = 3;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  // Die Zielscheibe fliegt und prallt an den Raendern ab
+  x = x + speedX;
+  y = y + speedY;
+  if (x < 180 || x > 620) {
+    speedX = -speedX;
+  }
+  if (y < 180 || y > 620) {
+    speedY = -speedY;
+  }
+  stroke(20, 20, 40);
+  strokeWeight(3);
+  // Zuerst den groessten Ring, dann immer kleiner - sonst wuerde er alle anderen verdecken
+  for (let i = 0; i < 10; i = i + 1) {
+    let groesse = 360 - i * 36;
+    let gruen = i * 25;
+    fill(255, gruen, 60);
+    ellipse(x, y, groesse, groesse);
+  }
+}
+`,
+  "m6t4_2": `let x = 300;
+let y = 350;
+let speedX = 4;
+let speedY = 3;
+let abstand = 36;
+let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  zeit = zeit + 1;
+  x = x + speedX;
+  y = y + speedY;
+  if (x < 180 || x > 620) {
+    speedX = -speedX;
+  }
+  if (y < 180 || y > 620) {
+    speedY = -speedY;
+  }
+  // Maus gedrueckt: die Ringe ruecken auseinander, losgelassen: wieder zusammen
+  if (mouseIsPressed && abstand < 90) {
+    abstand = abstand + 3;
+  } else if (mouseIsPressed == false && abstand > 36) {
+    abstand = abstand - 3;
+  }
+  noStroke();
+  for (let i = 0; i < 10; i = i + 1) {
+    let groesse = (10 - i) * abstand;
+    if (mouseIsPressed) {
+      // Die Farbe wandert durch die Ringe, weil zeit und i mitgerechnet werden
+      let rot = (zeit * 8 + i * 25) % 255;
+      if (i % 2 == 0) {
+        fill(rot, 80, 255 - rot);
+      } else {
+        fill(255 - rot, 255, rot);
+      }
+    } else if (i % 2 == 0) {
+      fill(220, 30, 40);
+    } else {
+      fill(255);
+    }
+    ellipse(x, y, groesse, groesse);
+  }
+  fill(255);
+  textSize(24);
+  text("Maus gedrueckt halten", 20, 40);
+}
+`,
+  "m6t4_3": `let wachsen = 0;
+let rot = 220;
+let gruen = 30;
+let blau = 40;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  noStroke();
+  // Maus gedrueckt: die Ringe wandern schneller
+  let tempo = 2;
+  if (mouseIsPressed) {
+    tempo = 7;
+  }
+  // wachsen zaehlt hoch und springt nach 140 wieder zurueck
+  wachsen = wachsen + tempo;
+  if (wachsen > 140) {
+    wachsen = wachsen - 140;
+  }
+  for (let i = 0; i < 11; i = i + 1) {
+    let groesse = 700 - i * 70 + wachsen;
+    // Kleine Ringe rutschen zur Maus, grosse bleiben in der Mitte - wie ein Tunnel
+    let x = 400 + (mouseX - 400) * (1 - groesse / 800);
+    let y = 400 + (mouseY - 400) * (1 - groesse / 800);
+    if (i % 2 == 0) {
+      fill(rot, gruen, blau);
+    } else {
+      fill(255);
+    }
+    ellipse(x, y, groesse, groesse);
+  }
+  // Dunkler Rand um die Schrift: so bleibt sie auf jedem Ring lesbar
+  stroke(20, 20, 40);
+  strokeWeight(5);
+  fill(255);
+  textSize(24);
+  text("Maus bewegen und druecken    Leertaste: Farbe", 20, 40);
+}
+function keyPressed() {
+  if (key == " ") {
+    rot = random(0, 255);
+    gruen = random(0, 255);
+    blau = random(0, 255);
+  }
 }
 `,
   "m6t5_1": `function setup() {
