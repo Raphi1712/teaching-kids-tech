@@ -2106,5 +2106,1374 @@ function keyPressed() {
     schussY = 570;
   }
 }
+`,
+  // === MODUL 5 ===
+  "m5t1_1": `let rot = 40;
+let gruen = 120;
+let blau = 200;
+let klicks = 0;
+let knopf;
+function setup() {
+  createCanvas(800, 800);
+  // Der Knopf wird nur einmal erstellt - darum steht er in setup()
+  knopf = createButton("Neue Farbe");
+  knopf.position(340, 420);
+  knopf.mousePressed(neueFarbe);
+}
+function draw() {
+  background(rot, gruen, blau);
+  // Weisse Schrift mit schwarzem Rand ist auf jeder Farbe lesbar
+  stroke(0);
+  strokeWeight(4);
+  fill(255);
+  textSize(32);
+  text("Klicke auf den Knopf", 250, 360);
+  text("Klicks: " + klicks, 20, 50);
+}
+// Diese Funktion ruft der Knopf bei jedem Klick auf
+function neueFarbe() {
+  rot = random(0, 255);
+  gruen = random(0, 255);
+  blau = random(0, 255);
+  klicks = klicks + 1;
+}
+`,
+  "m5t1_2": `let form = "ellipse";
+let rot = 255;
+let gruen = 200;
+let blau = 0;
+let knopfKreis;
+let knopfRechteck;
+let knopfDreieck;
+function setup() {
+  createCanvas(800, 800);
+  knopfKreis = createButton("Kreis");
+  knopfKreis.position(150, 30);
+  knopfKreis.mousePressed(kreisWaehlen);
+  knopfRechteck = createButton("Rechteck");
+  knopfRechteck.position(330, 30);
+  knopfRechteck.mousePressed(rechteckWaehlen);
+  knopfDreieck = createButton("Dreieck");
+  knopfDreieck.position(550, 30);
+  knopfDreieck.mousePressed(dreieckWaehlen);
+}
+function draw() {
+  background(30, 30, 50);
+  noStroke();
+  fill(rot, gruen, blau);
+  // Die Form folgt der Maus
+  if (form == "ellipse") {
+    ellipse(mouseX, mouseY, 160, 160);
+  } else if (form == "rechteck") {
+    rect(mouseX - 80, mouseY - 80, 160, 160);
+  } else {
+    triangle(mouseX - 90, mouseY + 80, mouseX + 90, mouseY + 80, mouseX, mouseY - 90);
+  }
+  fill(255);
+  textSize(26);
+  text("Form: " + form, 20, 770);
+}
+function kreisWaehlen() {
+  form = "ellipse";
+  rot = random(0, 255);
+  gruen = random(0, 255);
+  blau = random(0, 255);
+}
+function rechteckWaehlen() {
+  form = "rechteck";
+  rot = random(0, 255);
+  gruen = random(0, 255);
+  blau = random(0, 255);
+}
+function dreieckWaehlen() {
+  form = "dreieck";
+  rot = random(0, 255);
+  gruen = random(0, 255);
+  blau = random(0, 255);
+}
+`,
+  "m5t1_3": `let stimmung = "froh";
+let traeneY = 440;
+let knopfFroh;
+let knopfTraurig;
+let knopfWuetend;
+function setup() {
+  createCanvas(800, 800);
+  knopfFroh = createButton("Froh");
+  knopfFroh.position(160, 30);
+  knopfFroh.mousePressed(froh);
+  knopfTraurig = createButton("Traurig");
+  knopfTraurig.position(350, 30);
+  knopfTraurig.mousePressed(traurig);
+  knopfWuetend = createButton("Wuetend");
+  knopfWuetend.position(550, 30);
+  knopfWuetend.mousePressed(wuetend);
+}
+function draw() {
+  background(150, 210, 255);
+  noStroke();
+  let x = 400;
+  let y = 450;
+  let rot = 255;
+  let gruen = 210;
+  let blau = 60;
+  // Die Stimmung bestimmt die Farbe des Gesichts
+  if (stimmung == "traurig") {
+    rot = 120;
+    gruen = 170;
+    blau = 230;
+  } else if (stimmung == "wuetend") {
+    rot = 230;
+    gruen = 70;
+    blau = 50;
+    x = 400 + random(-6, 6);
+  }
+  fill(rot, gruen, blau);
+  ellipse(x, y, 400, 400);
+  fill(255);
+  ellipse(x - 80, y - 50, 90, 60);
+  ellipse(x + 80, y - 50, 90, 60);
+  fill(30);
+  ellipse(x - 80, y - 50, 30, 30);
+  ellipse(x + 80, y - 50, 30, 30);
+  traeneY = traeneY + 4;
+  if (traeneY > 650) {
+    traeneY = 440;
+  }
+  stroke(60, 40, 20);
+  strokeWeight(12);
+  // Mund und Augenbrauen passend zur Stimmung
+  if (stimmung == "froh") {
+    line(x - 120, y - 120, x - 40, y - 130);
+    line(x + 40, y - 130, x + 120, y - 120);
+    noStroke();
+    fill(200, 40, 60);
+    ellipse(x, y + 90, 200, 110);
+    fill(rot, gruen, blau);
+    ellipse(x, y + 60, 220, 90);
+  } else if (stimmung == "traurig") {
+    line(x - 120, y - 100, x - 40, y - 125);
+    line(x + 40, y - 125, x + 120, y - 100);
+    noStroke();
+    fill(200, 40, 60);
+    ellipse(x, y + 110, 200, 110);
+    fill(rot, gruen, blau);
+    ellipse(x, y + 140, 220, 90);
+    fill(80, 140, 255);
+    ellipse(x - 90, traeneY, 20, 30);
+  } else {
+    line(x - 120, y - 130, x - 40, y - 95);
+    line(x + 40, y - 95, x + 120, y - 130);
+    noStroke();
+    fill(90, 20, 20);
+    rect(x - 80, y + 90, 160, 25);
+  }
+}
+function froh() {
+  stimmung = "froh";
+}
+function traurig() {
+  stimmung = "traurig";
+}
+function wuetend() {
+  stimmung = "wuetend";
+}
+`,
+  "m5t2_1": `let regler;
+function setup() {
+  createCanvas(800, 800);
+  // Regler von 20 bis 600, am Anfang auf 200
+  regler = createSlider(20, 600, 200);
+  regler.position(300, 740);
+}
+function draw() {
+  background(25, 25, 45);
+  // value() liest die Zahl, auf der der Regler gerade steht
+  let groesse = regler.value();
+  let blau = 255 - groesse / 3;
+  noStroke();
+  fill(255, 120, blau);
+  ellipse(400, 380, groesse, groesse);
+  fill(255);
+  textSize(28);
+  text("Groesse: " + groesse, 20, 50);
+  text("Regler:", 180, 762);
+}
+`,
+  "m5t2_2": `let reglerRot;
+let reglerGruen;
+let reglerBlau;
+function setup() {
+  createCanvas(800, 800);
+  // Drei Regler von 0 bis 255
+  reglerRot = createSlider(0, 255, 255);
+  reglerRot.position(250, 620);
+  reglerGruen = createSlider(0, 255, 120);
+  reglerGruen.position(250, 680);
+  reglerBlau = createSlider(0, 255, 40);
+  reglerBlau.position(250, 740);
+}
+function draw() {
+  background(30);
+  let rot = reglerRot.value();
+  let gruen = reglerGruen.value();
+  let blau = reglerBlau.value();
+  // Die gemischte Farbe
+  noStroke();
+  fill(rot, gruen, blau);
+  ellipse(400, 290, 420, 420);
+  // Kleine Kreise zeigen die einzelnen Farbanteile
+  fill(rot, 0, 0);
+  ellipse(200, 640, 40, 40);
+  fill(0, gruen, 0);
+  ellipse(200, 700, 40, 40);
+  fill(0, 0, blau);
+  ellipse(200, 760, 40, 40);
+  fill(255);
+  textSize(26);
+  text("Rot: " + rot, 20, 650);
+  text("Gruen: " + gruen, 20, 710);
+  text("Blau: " + blau, 20, 770);
+}
+`,
+  "m5t2_3": `let raketeY = 600;
+let gestartet = false;
+let reglerTempo;
+let reglerFlamme;
+let knopf;
+function setup() {
+  createCanvas(800, 800);
+  reglerTempo = createSlider(1, 20, 5);
+  reglerTempo.position(210, 30);
+  reglerFlamme = createSlider(20, 200, 80);
+  reglerFlamme.position(210, 90);
+  knopf = createButton("Start");
+  knopf.position(620, 40);
+  knopf.mousePressed(starten);
+}
+function draw() {
+  background(10, 10, 40);
+  let tempo = reglerTempo.value();
+  let flamme = reglerFlamme.value();
+  noStroke();
+  // Sterne
+  fill(255);
+  ellipse(100, 300, 6, 6);
+  ellipse(650, 220, 6, 6);
+  ellipse(300, 480, 6, 6);
+  ellipse(560, 420, 6, 6);
+  // Startrampe
+  fill(90, 90, 110);
+  rect(300, 660, 200, 30);
+  if (gestartet) {
+    raketeY = raketeY - tempo;
+    // Die Flamme ist so lang, wie der Regler sagt - und flackert
+    let gruen = random(80, 220);
+    fill(255, gruen, 0);
+    ellipse(400, raketeY + 50 + flamme / 2, 34, flamme + random(-15, 15));
+  }
+  // Oben raus: zurueck auf die Startrampe
+  if (raketeY < -150) {
+    raketeY = 600;
+    gestartet = false;
+  }
+  fill(230, 230, 240);
+  rect(380, raketeY - 40, 40, 100);
+  fill(220, 40, 40);
+  triangle(380, raketeY - 40, 420, raketeY - 40, 400, raketeY - 90);
+  triangle(380, raketeY + 60, 380, raketeY + 20, 355, raketeY + 60);
+  triangle(420, raketeY + 60, 420, raketeY + 20, 445, raketeY + 60);
+  fill(255);
+  textSize(26);
+  text("Tempo: " + tempo, 20, 50);
+  text("Flamme: " + flamme, 20, 110);
+  if (gestartet == false) {
+    text("Regler einstellen, dann Start klicken", 180, 760);
+  }
+}
+function starten() {
+  gestartet = true;
+}
+`,
+  "m5t3_1": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  noStroke();
+  // frameCount zaehlt die Bilder: 1, 2, 3, ... (etwa 60 pro Sekunde)
+  // % 60 ist der Rest beim Teilen durch 60: 0, 1, 2, ... 59, dann wieder 0
+  let rest = frameCount % 60;
+  // Gehaeuse
+  fill(70, 70, 90);
+  rect(200, 250, 400, 220);
+  rect(380, 470, 40, 280);
+  // Gelbes Licht: 30 Bilder an, 30 Bilder aus
+  if (rest < 30) {
+    fill(255, 220, 0);
+    ellipse(300, 360, 220, 220);
+    fill(255, 240, 120);
+  } else {
+    fill(80, 70, 20);
+  }
+  ellipse(300, 360, 140, 140);
+  // Rotes Licht blinkt schneller: 10 an, 10 aus
+  if (frameCount % 20 < 10) {
+    fill(255, 40, 60);
+  } else {
+    fill(80, 20, 30);
+  }
+  ellipse(500, 360, 140, 140);
+  fill(255);
+  textSize(28);
+  text("frameCount: " + frameCount, 20, 50);
+  text("frameCount % 60: " + rest, 20, 90);
+}
+`,
+  "m5t3_2": `let autoX = -200;
+let rot = 50;
+let gruen = 120;
+let blau = 255;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(150, 210, 255);
+  noStroke();
+  // zeit laeuft von 0 bis 299 und faengt dann wieder bei 0 an
+  let zeit = frameCount % 300;
+  let licht = "rot";
+  if (zeit < 120) {
+    licht = "rot";
+  } else if (zeit < 150) {
+    licht = "gelb";
+  } else if (zeit < 270) {
+    licht = "gruen";
+  } else {
+    licht = "gelb";
+  }
+  // Strasse mit Haltelinie
+  fill(80, 180, 90);
+  rect(0, 500, 800, 300);
+  fill(70);
+  rect(0, 560, 800, 160);
+  fill(255);
+  rect(370, 560, 12, 160);
+  // Ampel: alle Lichter dunkel, dann das aktuelle hell
+  fill(50);
+  rect(470, 340, 20, 220);
+  rect(420, 100, 120, 260);
+  fill(90, 20, 20);
+  ellipse(480, 150, 70, 70);
+  fill(90, 80, 20);
+  ellipse(480, 230, 70, 70);
+  fill(20, 80, 30);
+  ellipse(480, 310, 70, 70);
+  if (licht == "rot") {
+    fill(255, 40, 40);
+    ellipse(480, 150, 70, 70);
+  } else if (licht == "gelb") {
+    fill(255, 210, 0);
+    ellipse(480, 230, 70, 70);
+  } else {
+    fill(40, 230, 80);
+    ellipse(480, 310, 70, 70);
+  }
+  // Das Auto faehrt bei Gruen - oder wenn es nicht direkt vor der Haltelinie steht
+  if (licht == "gruen" || autoX < 200 || autoX > 260) {
+    autoX = autoX + 4;
+  }
+  if (autoX > 850) {
+    autoX = -200;
+    rot = random(0, 255);
+    gruen = random(0, 255);
+    blau = random(0, 255);
+  }
+  fill(rot, gruen, blau);
+  rect(autoX, 600, 160, 50);
+  rect(autoX + 30, 570, 90, 40);
+  fill(30);
+  ellipse(autoX + 35, 655, 40, 40);
+  ellipse(autoX + 125, 655, 40, 40);
+  fill(0);
+  textSize(28);
+  text("zeit: " + zeit, 20, 50);
+  text("Licht: " + licht, 20, 90);
+}
+`,
+  "m5t3_3": `let zahl = 10;
+let raketeY = 600;
+let rot = 255;
+let gruen = 255;
+let blau = 255;
+let knopf;
+function setup() {
+  createCanvas(800, 800);
+  knopf = createButton("Neustart");
+  knopf.position(620, 30);
+  knopf.mousePressed(neustart);
+}
+function draw() {
+  background(10, 10, 40);
+  noStroke();
+  // Jede Sekunde (alle 60 Bilder) wird zahl um 1 kleiner - aber nicht unter 0
+  if (frameCount % 60 == 0 && zahl > 0) {
+    zahl = zahl - 1;
+    rot = random(100, 255);
+    gruen = random(100, 255);
+    blau = random(100, 255);
+  }
+  // Sterne blinken abwechselnd
+  if (frameCount % 40 < 20) {
+    fill(255);
+  } else {
+    fill(90);
+  }
+  ellipse(120, 200, 8, 8);
+  ellipse(650, 330, 8, 8);
+  ellipse(250, 520, 8, 8);
+  ellipse(700, 600, 8, 8);
+  fill(90, 90, 110);
+  rect(300, 660, 200, 30);
+  // Grosse Zahl in der Mitte oben
+  fill(rot, gruen, blau);
+  textAlign(CENTER, CENTER);
+  textSize(160);
+  if (zahl > 0) {
+    text(zahl, 400, 250);
+  } else {
+    textSize(80);
+    text("Abflug", 400, 250);
+  }
+  textAlign(LEFT, BASELINE);
+  // Bei 0 startet die Rakete
+  if (zahl == 0) {
+    raketeY = raketeY - 6;
+    let flammeGruen = random(80, 220);
+    fill(255, flammeGruen, 0);
+    ellipse(400, raketeY + 100, 36, random(70, 120));
+  }
+  fill(230, 230, 240);
+  rect(380, raketeY - 40, 40, 100);
+  fill(220, 40, 40);
+  triangle(380, raketeY - 40, 420, raketeY - 40, 400, raketeY - 90);
+  triangle(380, raketeY + 60, 380, raketeY + 20, 355, raketeY + 60);
+  triangle(420, raketeY + 60, 420, raketeY + 20, 445, raketeY + 60);
+}
+function neustart() {
+  zahl = 10;
+  raketeY = 600;
+}
+`,
+  "m5t4_1": `let regler;
+function setup() {
+  createCanvas(800, 800);
+  // Hintergrund nur einmal: alles Gemalte bleibt liegen
+  background(255, 250, 235);
+  regler = createSlider(5, 80, 30);
+  regler.position(230, 35);
+}
+function draw() {
+  let groesse = regler.value();
+  // Malen nur bei gedrueckter Maus und nicht oben in der Leiste
+  if (mouseIsPressed && mouseY > 100) {
+    let rot = mouseX / 3;
+    let blau = mouseY / 3;
+    noStroke();
+    fill(rot, 150, blau);
+    ellipse(mouseX, mouseY, groesse, groesse);
+  }
+  // Leiste oben: wird jedes Bild neu gezeichnet
+  noStroke();
+  fill(50, 50, 70);
+  rect(0, 0, 800, 100);
+  fill(255);
+  textSize(26);
+  text("Pinsel: " + groesse, 20, 60);
+  fill(255, 250, 235);
+  ellipse(700, 50, groesse, groesse);
+}
+`,
+  "m5t4_2": `let rot = 230;
+let gruen = 40;
+let blau = 60;
+let regler;
+let knopfRot;
+let knopfGelb;
+let knopfBlau;
+let knopfZufall;
+let knopfLoeschen;
+function setup() {
+  createCanvas(800, 800);
+  background(255, 250, 235);
+  regler = createSlider(5, 80, 30);
+  regler.position(200, 90);
+  knopfRot = createButton("Rot");
+  knopfRot.position(20, 20);
+  knopfRot.mousePressed(rotWaehlen);
+  knopfGelb = createButton("Gelb");
+  knopfGelb.position(140, 20);
+  knopfGelb.mousePressed(gelbWaehlen);
+  knopfBlau = createButton("Blau");
+  knopfBlau.position(260, 20);
+  knopfBlau.mousePressed(blauWaehlen);
+  knopfZufall = createButton("Zufall");
+  knopfZufall.position(380, 20);
+  knopfZufall.mousePressed(zufallWaehlen);
+  knopfLoeschen = createButton("Loeschen");
+  knopfLoeschen.position(620, 20);
+  knopfLoeschen.mousePressed(loeschen);
+}
+function draw() {
+  let groesse = regler.value();
+  if (mouseIsPressed && mouseY > 140) {
+    noStroke();
+    fill(rot, gruen, blau);
+    ellipse(mouseX, mouseY, groesse, groesse);
+  }
+  noStroke();
+  fill(50, 50, 70);
+  rect(0, 0, 800, 140);
+  fill(255);
+  textSize(26);
+  text("Pinsel: " + groesse, 20, 112);
+  // Vorschau: so sieht der Pinsel gerade aus
+  fill(rot, gruen, blau);
+  ellipse(560, 100, groesse, groesse);
+}
+function rotWaehlen() {
+  rot = 230;
+  gruen = 40;
+  blau = 60;
+}
+function gelbWaehlen() {
+  rot = 255;
+  gruen = 210;
+  blau = 0;
+}
+function blauWaehlen() {
+  rot = 40;
+  gruen = 110;
+  blau = 255;
+}
+function zufallWaehlen() {
+  rot = random(0, 255);
+  gruen = random(0, 255);
+  blau = random(0, 255);
+}
+// background() malt alles zu - das Bild ist leer
+function loeschen() {
+  background(255, 250, 235);
+}
+`,
+  "m5t4_3": `let vierfach = false;
+let regler;
+let knopfLoeschen;
+let knopfVierfach;
+function setup() {
+  createCanvas(800, 800);
+  background(15, 15, 30);
+  regler = createSlider(5, 60, 25);
+  regler.position(200, 75);
+  knopfVierfach = createButton("Vierfach an/aus");
+  knopfVierfach.position(20, 20);
+  knopfVierfach.mousePressed(vierfachUmschalten);
+  knopfLoeschen = createButton("Loeschen");
+  knopfLoeschen.position(620, 20);
+  knopfLoeschen.mousePressed(loeschen);
+}
+function draw() {
+  let groesse = regler.value();
+  // Die Farbe wechselt mit der Zeit: frameCount % 255 laeuft von 0 bis 254
+  let rot = frameCount % 255;
+  let gruen = 255 - frameCount % 255;
+  let blau = 220;
+  noStroke();
+  fill(rot, gruen, blau);
+  if (mouseIsPressed && mouseY > 120) {
+    ellipse(mouseX, mouseY, groesse, groesse);
+    // Spiegelbild: gleich weit vom rechten Rand weg wie die Maus vom linken
+    ellipse(800 - mouseX, mouseY, groesse, groesse);
+  }
+  if (mouseIsPressed && mouseY > 120 && vierfach) {
+    ellipse(mouseX, 920 - mouseY, groesse, groesse);
+    ellipse(800 - mouseX, 920 - mouseY, groesse, groesse);
+  }
+  // Spiegel-Linie in der Mitte
+  stroke(255, 255, 255, 60);
+  strokeWeight(2);
+  line(400, 120, 400, 800);
+  noStroke();
+  fill(50, 50, 70);
+  rect(0, 0, 800, 120);
+  fill(255);
+  textSize(24);
+  text("Pinsel: " + groesse, 20, 97);
+  fill(rot, gruen, blau);
+  ellipse(560, 80, groesse, groesse);
+}
+function vierfachUmschalten() {
+  if (vierfach) {
+    vierfach = false;
+  } else {
+    vierfach = true;
+  }
+}
+function loeschen() {
+  background(15, 15, 30);
+}
+`,
+  "m5t5_1": `let x1 = 200;
+let y1 = 300;
+let richtungX1 = 1;
+let richtungY1 = 0.7;
+let x2 = 550;
+let y2 = 550;
+let richtungX2 = -0.6;
+let richtungY2 = 1;
+let regler;
+function setup() {
+  createCanvas(800, 800);
+  regler = createSlider(0, 20, 6);
+  regler.position(180, 735);
+}
+function draw() {
+  background(20, 15, 40);
+  let tempo = regler.value();
+  // Richtung mal Tempo: der Regler macht beide Kreise schneller oder langsamer
+  x1 = x1 + richtungX1 * tempo;
+  y1 = y1 + richtungY1 * tempo;
+  x2 = x2 + richtungX2 * tempo;
+  y2 = y2 + richtungY2 * tempo;
+  // Am Rand zeigt die Richtung wieder ins Bild
+  if (x1 > 740) {
+    richtungX1 = -1;
+  }
+  if (x1 < 60) {
+    richtungX1 = 1;
+  }
+  if (y1 > 640) {
+    richtungY1 = -0.7;
+  }
+  if (y1 < 60) {
+    richtungY1 = 0.7;
+  }
+  if (x2 > 740) {
+    richtungX2 = -0.6;
+  }
+  if (x2 < 60) {
+    richtungX2 = 0.6;
+  }
+  if (y2 > 640) {
+    richtungY2 = -1;
+  }
+  if (y2 < 60) {
+    richtungY2 = 1;
+  }
+  noStroke();
+  fill(255, 80, 160);
+  ellipse(x1, y1, 120, 120);
+  fill(60, 200, 255);
+  ellipse(x2, y2, 120, 120);
+  // Boden-Leiste fuer den Regler
+  fill(50, 50, 70);
+  rect(0, 700, 800, 100);
+  fill(255);
+  textSize(26);
+  text("Tempo: " + tempo, 20, 760);
+}
+`,
+  "m5t5_2": `let x1 = 200;
+let y1 = 300;
+let richtungX1 = 1;
+let richtungY1 = 0.7;
+let x2 = 550;
+let y2 = 550;
+let richtungX2 = -0.6;
+let richtungY2 = 1;
+let party = false;
+let hintergrundRot = 20;
+let hintergrundGruen = 15;
+let hintergrundBlau = 40;
+let regler;
+let knopf;
+function setup() {
+  createCanvas(800, 800);
+  regler = createSlider(0, 20, 6);
+  regler.position(180, 735);
+  knopf = createButton("Party");
+  knopf.position(620, 735);
+  knopf.mousePressed(partyUmschalten);
+}
+function draw() {
+  // Party: alle 20 Bilder ein neuer Zufalls-Hintergrund
+  if (party && frameCount % 20 == 0) {
+    hintergrundRot = random(0, 255);
+    hintergrundGruen = random(0, 255);
+    hintergrundBlau = random(0, 255);
+  }
+  if (party) {
+    background(hintergrundRot, hintergrundGruen, hintergrundBlau);
+  } else {
+    background(20, 15, 40);
+  }
+  let tempo = regler.value();
+  x1 = x1 + richtungX1 * tempo;
+  y1 = y1 + richtungY1 * tempo;
+  x2 = x2 + richtungX2 * tempo;
+  y2 = y2 + richtungY2 * tempo;
+  if (x1 > 740) {
+    richtungX1 = -1;
+  }
+  if (x1 < 60) {
+    richtungX1 = 1;
+  }
+  if (y1 > 640) {
+    richtungY1 = -0.7;
+  }
+  if (y1 < 60) {
+    richtungY1 = 0.7;
+  }
+  if (x2 > 740) {
+    richtungX2 = -0.6;
+  }
+  if (x2 < 60) {
+    richtungX2 = 0.6;
+  }
+  if (y2 > 640) {
+    richtungY2 = -1;
+  }
+  if (y2 < 60) {
+    richtungY2 = 1;
+  }
+  noStroke();
+  if (party) {
+    // Jeder Kreis bekommt jedes Bild neue Zufallsfarben
+    let rot = random(0, 255);
+    let gruen = random(0, 255);
+    let blau = random(0, 255);
+    fill(rot, gruen, blau);
+    ellipse(x1, y1, 120, 120);
+    rot = random(0, 255);
+    gruen = random(0, 255);
+    blau = random(0, 255);
+    fill(rot, gruen, blau);
+    ellipse(x2, y2, 120, 120);
+  } else {
+    fill(255, 80, 160);
+    ellipse(x1, y1, 120, 120);
+    fill(60, 200, 255);
+    ellipse(x2, y2, 120, 120);
+  }
+  fill(50, 50, 70);
+  rect(0, 700, 800, 100);
+  fill(255);
+  textSize(26);
+  text("Tempo: " + tempo, 20, 760);
+}
+// Ein Klick schaltet die Party an - der naechste wieder aus
+function partyUmschalten() {
+  if (party) {
+    party = false;
+  } else {
+    party = true;
+  }
+}
+`,
+  "m5t5_3": `let x1 = 200;
+let y1 = 200;
+let richtungX1 = 1;
+let richtungY1 = 0.7;
+let x2 = 550;
+let y2 = 450;
+let richtungX2 = -0.6;
+let richtungY2 = 1;
+let party = false;
+let reglerTempo;
+let reglerGroesse;
+let knopf;
+function setup() {
+  createCanvas(800, 800);
+  reglerTempo = createSlider(0, 20, 6);
+  reglerTempo.position(190, 690);
+  reglerGroesse = createSlider(40, 300, 120);
+  reglerGroesse.position(190, 745);
+  knopf = createButton("Party");
+  knopf.position(620, 690);
+  knopf.mousePressed(partyUmschalten);
+}
+function draw() {
+  let tempo = reglerTempo.value();
+  let groesse = reglerGroesse.value();
+  let radius = groesse / 2;
+  let rot = random(0, 255);
+  let gruen = random(0, 255);
+  let blau = random(0, 255);
+  // Party: nur alle 20 Bilder ein neuer Hintergrund - dazwischen ziehen die Kreise bunte Spuren
+  if (party && frameCount % 20 == 0) {
+    background(rot, gruen, blau);
+  } else if (party == false) {
+    background(20, 15, 40);
+  }
+  x1 = x1 + richtungX1 * tempo;
+  y1 = y1 + richtungY1 * tempo;
+  x2 = x2 + richtungX2 * tempo;
+  y2 = y2 + richtungY2 * tempo;
+  // Am Rand eine zufaellige neue Richtung zurueck ins Bild
+  if (x1 > 800 - radius) {
+    richtungX1 = random(-1.5, -0.5);
+  }
+  if (x1 < radius) {
+    richtungX1 = random(0.5, 1.5);
+  }
+  if (y1 > 670 - radius) {
+    richtungY1 = random(-1.5, -0.5);
+  }
+  if (y1 < radius) {
+    richtungY1 = random(0.5, 1.5);
+  }
+  if (x2 > 800 - radius) {
+    richtungX2 = random(-1.5, -0.5);
+  }
+  if (x2 < radius) {
+    richtungX2 = random(0.5, 1.5);
+  }
+  if (y2 > 670 - radius) {
+    richtungY2 = random(-1.5, -0.5);
+  }
+  if (y2 < radius) {
+    richtungY2 = random(0.5, 1.5);
+  }
+  noStroke();
+  if (party) {
+    fill(rot, gruen, blau);
+  } else {
+    fill(255, 80, 160);
+  }
+  ellipse(x1, y1, groesse, groesse);
+  // Farben vertauscht: der zweite Kreis bekommt eine andere Zufallsfarbe
+  if (party) {
+    fill(blau, rot, gruen);
+  } else {
+    fill(60, 200, 255);
+  }
+  ellipse(x2, y2, groesse, groesse);
+  fill(50, 50, 70);
+  rect(0, 670, 800, 130);
+  fill(255);
+  textSize(24);
+  text("Tempo: " + tempo, 20, 712);
+  text("Groesse: " + groesse, 20, 767);
+  textSize(20);
+  text("Leertaste: neue Richtungen", 500, 785);
+}
+function partyUmschalten() {
+  if (party) {
+    party = false;
+  } else {
+    party = true;
+  }
+}
+function keyPressed() {
+  if (key == " ") {
+    richtungX1 = random(-1.5, 1.5);
+    richtungY1 = random(-1.5, 1.5);
+    richtungX2 = random(-1.5, 1.5);
+    richtungY2 = random(-1.5, 1.5);
+  }
+}
+`,
+  // === MODUL 6 ===
+  "m6t1_1": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(30, 30, 60);
+  noStroke();
+  textSize(24);
+  // Die Schleife laeuft 10 Mal: i ist nacheinander 0, 1, 2, ... 9
+  for (let i = 0; i < 10; i = i + 1) {
+    let x = 40 + i * 80;
+    fill(255, 200, 0);
+    ellipse(x, 400, 60, 60);
+    // Unter jeden Kreis schreiben wir, welchen Wert i gerade hat
+    fill(255);
+    text(i, x - 7, 470);
+  }
+  textSize(26);
+  text("Zehn Kreise mit einer Schleife", 20, 40);
+}
+`,
+  "m6t1_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(30, 30, 60);
+  noStroke();
+  textSize(24);
+  for (let i = 0; i < 10; i = i + 1) {
+    let x = 40 + i * 80;
+    // Mit jedem Durchgang wird der Kreis groesser und rutscht nach oben
+    let groesse = 20 + i * 6;
+    let y = 600 - i * 45;
+    fill(255, 120, 60);
+    ellipse(x, y, groesse, groesse);
+    fill(255);
+    text(i, x - 7, y + groesse / 2 + 35);
+  }
+  textSize(26);
+  text("Groesse = 20 + i * 6", 20, 40);
+}
+`,
+  "m6t1_3": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(30, 30, 60);
+  // Alle 10 Bilder wandert das Licht einen Kreis weiter: 0, 1, 2, ... 9, 0, 1, ...
+  let aktiv = int(frameCount / 10) % 10;
+  for (let i = 0; i < 10; i = i + 1) {
+    let x = 40 + i * 80;
+    // Farbverlauf: kleines i = dunkel, grosses i = hell
+    let rot = i * 20;
+    let gruen = i * 20;
+    let blau = 30 + i * 25;
+    let groesse = 60;
+    if (i == aktiv) {
+      groesse = 78;
+      rot = 255;
+      gruen = 230;
+      blau = 80;
+    }
+    stroke(255);
+    strokeWeight(3);
+    fill(rot, gruen, blau);
+    ellipse(x, 400, groesse, groesse);
+  }
+  noStroke();
+  fill(255);
+  textSize(26);
+  text("Lauflicht: aktiv = " + aktiv, 20, 40);
+}
+`,
+  "m6t2_1": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  stroke(20, 20, 40);
+  strokeWeight(4);
+  // Zuerst den groessten Ring, dann immer kleiner - sonst wuerde er alle anderen verdecken
+  for (let i = 0; i < 10; i = i + 1) {
+    let groesse = 700 - i * 70;
+    let gruen = i * 25;
+    fill(255, gruen, 60);
+    ellipse(400, 400, groesse, groesse);
+  }
+  noStroke();
+  fill(255);
+  textSize(26);
+  text("Zielscheibe aus 10 Ringen", 20, 40);
+}
+`,
+  "m6t2_2": `let rot = 220;
+let gruen = 30;
+let blau = 40;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  noStroke();
+  for (let i = 0; i < 10; i = i + 1) {
+    let groesse = 700 - i * 70;
+    // i % 2 ist 0 bei geraden Zahlen: 0, 2, 4, ... Dann Farbe, sonst Weiss
+    if (i % 2 == 0) {
+      fill(rot, gruen, blau);
+    } else {
+      fill(255);
+    }
+    ellipse(400, 400, groesse, groesse);
+  }
+  fill(255);
+  textSize(26);
+  text("Klicke: neue Farbe", 20, 40);
+}
+function mousePressed() {
+  rot = random(0, 255);
+  gruen = random(0, 255);
+  blau = random(0, 255);
+}
+`,
+  "m6t2_3": `let rot = 220;
+let gruen = 30;
+let blau = 40;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  noStroke();
+  // wachsen zaehlt 0, 2, 4, ... 138 und beginnt dann wieder bei 0
+  let wachsen = frameCount * 2 % 140;
+  for (let i = 0; i < 11; i = i + 1) {
+    let groesse = 700 - i * 70 + wachsen;
+    if (i % 2 == 0) {
+      fill(rot, gruen, blau);
+    } else {
+      fill(255);
+    }
+    ellipse(400, 400, groesse, groesse);
+  }
+  // Ein fester Punkt in der Mitte
+  fill(255, 220, 0);
+  ellipse(400, 400, 40, 40);
+  // Dunkler Rand um die Schrift: so bleibt sie auf jedem Ring lesbar
+  stroke(20, 20, 40);
+  strokeWeight(5);
+  fill(255);
+  textSize(26);
+  text("Klicke: neue Farbe    wachsen = " + wachsen, 20, 40);
+}
+function mousePressed() {
+  rot = random(0, 255);
+  gruen = random(0, 255);
+  blau = random(0, 255);
+}
+`,
+  "m6t3_1": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 40);
+  // Gleicher Startwert = jedes Bild dieselben Zufallszahlen. So bleiben die Sterne stehen.
+  randomSeed(42);
+  noStroke();
+  for (let i = 0; i < 100; i = i + 1) {
+    let x = random(0, 800);
+    let y = random(0, 800);
+    let gelb = random(150, 255);
+    // i % 4 ist 0, 1, 2 oder 3 - so gibt es vier Sterngroessen: 3, 5, 7 und 9
+    let groesse = 3 + i % 4 * 2;
+    fill(255, 255, gelb);
+    ellipse(x, y, groesse, groesse);
+  }
+  fill(255);
+  textSize(26);
+  text("100 Sterne", 20, 40);
+}
+`,
+  "m6t3_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 40);
+  randomSeed(42);
+  noStroke();
+  for (let i = 0; i < 100; i = i + 1) {
+    let x = random(0, 800);
+    let y = random(0, 800);
+    let groesse = random(2, 6);
+    let blau = random(150, 255);
+    // Jeder Stern funkelt zu einer anderen Zeit, weil i mitgerechnet wird
+    let funkeln = (frameCount + i * 7) % 60;
+    if (funkeln < 8) {
+      groesse = groesse + 10;
+      blau = 80;
+    }
+    fill(255, 255, blau);
+    ellipse(x, y, groesse, groesse);
+  }
+  fill(255);
+  textSize(26);
+  text("Die Sterne funkeln", 20, 40);
+}
+`,
+  "m6t3_3": `let raketeX = 400;
+let raketeY = 600;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 40);
+  randomSeed(42);
+  noStroke();
+  for (let i = 0; i < 100; i = i + 1) {
+    // tempo ist 1, 2 oder 3: nahe Sterne sind groesser und ziehen schneller vorbei
+    let tempo = 1 + i % 3;
+    let x = random(0, 800);
+    // % 800 bringt den Stern unten raus wieder oben rein
+    let y = (random(0, 800) + frameCount * tempo) % 800;
+    let blau = random(150, 255);
+    fill(255, 255, blau);
+    ellipse(x, y, tempo * 2, tempo * 2);
+  }
+  if (keyIsDown(LEFT_ARROW) && raketeX > 50) {
+    raketeX = raketeX - 6;
+  }
+  if (keyIsDown(RIGHT_ARROW) && raketeX < 750) {
+    raketeX = raketeX + 6;
+  }
+  if (keyIsDown(UP_ARROW) && raketeY > 150) {
+    raketeY = raketeY - 6;
+  }
+  if (keyIsDown(DOWN_ARROW) && raketeY < 680) {
+    raketeY = raketeY + 6;
+  }
+  // Flamme: ihre Laenge springt mit frameCount hin und her
+  fill(255, 160, 0);
+  ellipse(raketeX, raketeY + 75, 30, 40 + frameCount % 4 * 8);
+  fill(230, 230, 240);
+  rect(raketeX - 20, raketeY - 40, 40, 100);
+  fill(220, 40, 40);
+  triangle(raketeX - 20, raketeY - 40, raketeX + 20, raketeY - 40, raketeX, raketeY - 90);
+  triangle(raketeX - 20, raketeY + 60, raketeX - 20, raketeY + 20, raketeX - 45, raketeY + 60);
+  triangle(raketeX + 20, raketeY + 60, raketeX + 20, raketeY + 20, raketeX + 45, raketeY + 60);
+  fill(255);
+  textSize(26);
+  text("Pfeiltasten: Rakete steuern", 20, 40);
+}
+`,
+  "m6t4_1": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  strokeWeight(4);
+  // 21 Linien: alle starten unten in der Mitte und enden oben bei x = 0, 40, 80, ... 800
+  for (let i = 0; i < 21; i = i + 1) {
+    let x = i * 40;
+    let rot = 255 - i * 12;
+    let blau = i * 12;
+    stroke(rot, 80, blau);
+    line(400, 760, x, 80);
+  }
+  noStroke();
+  fill(255);
+  textSize(26);
+  text("Ein Faecher aus 21 Linien", 20, 40);
+}
+`,
+  "m6t4_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  strokeWeight(3);
+  for (let i = 0; i < 21; i = i + 1) {
+    let x = i * 40;
+    let gruen = i * 12;
+    // Von oben und von unten zeigen alle Linien zur Maus
+    stroke(255, gruen, 120);
+    line(x, 0, mouseX, mouseY);
+    stroke(80, gruen, 255);
+    line(x, 800, mouseX, mouseY);
+  }
+  noStroke();
+  fill(255, 230, 0);
+  ellipse(mouseX, mouseY, 30, 30);
+  fill(255);
+  textSize(26);
+  text("Bewege die Maus", 20, 40);
+}
+`,
+  "m6t4_3": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 30);
+  strokeWeight(2);
+  for (let i = 0; i < 21; i = i + 1) {
+    let a = i * 40;
+    // Die Farben wandern mit frameCount weiter
+    let rot = (i * 12 + frameCount * 2) % 255;
+    let blau = 255 - rot;
+    // Jede Linie verbindet einen Punkt auf einem Rand mit einem Punkt auf dem naechsten Rand
+    stroke(rot, 100, blau);
+    line(0, a, a, 800);
+    line(a, 0, 800, a);
+    stroke(blau, 220, rot);
+    line(800, a, 800 - a, 800);
+    line(0, 800 - a, a, 0);
+  }
+  noStroke();
+  fill(255);
+  textSize(26);
+  text("Fadenbild", 345, 410);
+}
+`,
+  "m6t5_1": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 25, 60);
+  randomSeed(7);
+  noStroke();
+  // Strasse
+  fill(50, 50, 55);
+  rect(0, 680, 800, 120);
+  for (let i = 0; i < 8; i = i + 1) {
+    let x = 5 + i * 100;
+    let hoehe = random(200, 420);
+    let y = 680 - hoehe;
+    let rot = random(60, 180);
+    let gruen = random(60, 140);
+    let blau = random(80, 200);
+    fill(rot, gruen, blau);
+    rect(x, y, 90, hoehe);
+    // Vier Fenster, immer oben im Haus
+    fill(255, 220, 90);
+    rect(x + 15, y + 30, 20, 30);
+    rect(x + 55, y + 30, 20, 30);
+    rect(x + 15, y + 90, 20, 30);
+    rect(x + 55, y + 90, 20, 30);
+  }
+  fill(255);
+  textSize(26);
+  text("Haeuserreihe", 20, 40);
+}
+`,
+  "m6t5_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 25, 60);
+  noStroke();
+  // Sterne
+  randomSeed(3);
+  for (let i = 0; i < 80; i = i + 1) {
+    let x = random(0, 800);
+    let y = random(0, 500);
+    let groesse = 2 + i % 3;
+    fill(255, 255, 200);
+    ellipse(x, y, groesse, groesse);
+  }
+  // Mond: ein gelber Kreis, ein Kreis in Himmelfarbe macht daraus eine Sichel
+  fill(255, 240, 170);
+  ellipse(650, 130, 110, 110);
+  fill(20, 25, 60);
+  ellipse(680, 110, 100, 100);
+  fill(50, 50, 55);
+  rect(0, 680, 800, 120);
+  // Eigener Startwert fuer die Haeuser: Sie sehen genauso aus wie in Level 1
+  randomSeed(7);
+  // Licht an oder aus: alle 60 Bilder springt licht um eins weiter
+  let licht = int(frameCount / 60);
+  for (let i = 0; i < 8; i = i + 1) {
+    let x = 5 + i * 100;
+    let hoehe = random(200, 420);
+    let y = 680 - hoehe;
+    let rot = random(60, 180);
+    let gruen = random(60, 140);
+    let blau = random(80, 200);
+    fill(rot, gruen, blau);
+    rect(x, y, 90, hoehe);
+    if ((i + licht) % 3 == 0) {
+      fill(40, 40, 60);
+    } else {
+      fill(255, 220, 90);
+    }
+    rect(x + 15, y + 30, 20, 30);
+    rect(x + 55, y + 30, 20, 30);
+    rect(x + 15, y + 90, 20, 30);
+    rect(x + 55, y + 90, 20, 30);
+  }
+  fill(255);
+  textSize(26);
+  text("Stadt bei Nacht", 20, 40);
+}
+`,
+  "m6t5_3": `let regler;
+function setup() {
+  createCanvas(800, 800);
+  regler = createSlider(0, 255, 30);
+  regler.position(20, 60);
+}
+function draw() {
+  // hell: 0 = tiefe Nacht, 255 = heller Tag
+  let hell = regler.value();
+  let himmelRot = hell * 0.4;
+  let himmelGruen = hell * 0.7;
+  let himmelBlau = 60 + hell * 0.75;
+  background(himmelRot, himmelGruen, himmelBlau);
+  noStroke();
+  if (hell < 120) {
+    randomSeed(3);
+    for (let i = 0; i < 80; i = i + 1) {
+      let x = random(0, 800);
+      let y = random(0, 500);
+      let groesse = 2 + i % 3;
+      fill(255, 255, 200);
+      ellipse(x, y, groesse, groesse);
+    }
+    fill(255, 240, 170);
+    ellipse(650, 130, 110, 110);
+    fill(himmelRot, himmelGruen, himmelBlau);
+    ellipse(680, 110, 100, 100);
+  } else {
+    fill(255, 220, 0);
+    ellipse(650, 130, 120, 120);
+  }
+  // Eigener Startwert fuer die Haeuser: Sie bleiben gleich, egal ob Sterne gezeichnet wurden
+  randomSeed(7);
+  let licht = int(frameCount / 60);
+  for (let i = 0; i < 8; i = i + 1) {
+    let x = 5 + i * 100;
+    let hoehe = random(200, 420);
+    let y = 680 - hoehe;
+    let rot = random(60, 180);
+    let gruen = random(60, 140);
+    let blau = random(80, 200);
+    fill(rot, gruen, blau);
+    rect(x, y, 90, hoehe);
+    if (hell >= 120) {
+      fill(160, 210, 240);
+    } else if ((i + licht) % 3 == 0) {
+      fill(40, 40, 60);
+    } else {
+      fill(255, 220, 90);
+    }
+    rect(x + 15, y + 30, 20, 30);
+    rect(x + 55, y + 30, 20, 30);
+    rect(x + 15, y + 90, 20, 30);
+    rect(x + 55, y + 90, 20, 30);
+  }
+  fill(50, 50, 55);
+  rect(0, 680, 800, 120);
+  fill(230);
+  for (let i = 0; i < 10; i = i + 1) {
+    rect(i * 80 + 20, 737, 40, 6);
+  }
+  // Vier Autos: gerade i fahren unten nach rechts, ungerade i oben nach links
+  for (let i = 0; i < 4; i = i + 1) {
+    let x = (frameCount * 3 + i * 250) % 1000 - 100;
+    let y = 770;
+    let richtung = 1;
+    if (i % 2 == 1) {
+      x = 900 - (frameCount * 4 + i * 250) % 1000;
+      y = 712;
+      richtung = -1;
+    }
+    let vorne = x + 50 * richtung;
+    if (hell < 120) {
+      fill(255, 240, 150, 110);
+      triangle(vorne, y - 8, vorne + 170 * richtung, y - 35, vorne + 170 * richtung, y + 20);
+    }
+    // Die Farbe kommt aus i: Auto 0 ist rot, Auto 3 ist blau
+    let rot = 255 - i * 70;
+    let blau = 50 + i * 65;
+    fill(rot, 60, blau);
+    rect(x - 50, y - 20, 100, 28);
+    rect(x - 25, y - 40, 50, 22);
+    fill(20);
+    ellipse(x - 30, y + 8, 22, 22);
+    ellipse(x + 30, y + 8, 22, 22);
+    fill(255, 250, 200);
+    ellipse(vorne, y - 8, 10, 10);
+  }
+  fill(255);
+  textSize(26);
+  text("Regler: Tag oder Nacht", 20, 40);
+}
 `
 };
