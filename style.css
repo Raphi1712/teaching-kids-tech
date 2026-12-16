@@ -301,8 +301,8 @@ a:hover > .hover-sketch ~ .label .theme-number {
 }
 
 .overview-module[href="#modul5"] .circle {
-  fill: #f5c400;
-  stroke: #9c7a00;
+  fill: #a9d98d;
+  stroke: #5ea15a;
 }
 
 .overview-module[href="#modul6"] .circle {
@@ -376,8 +376,8 @@ a:hover > .hover-sketch ~ .label .theme-number {
 }
 
 #modul5 {
-  --module-fill: #f5c400;
-  --module-stroke: #9c7a00;
+  --module-fill: #a9d98d;
+  --module-stroke: #5ea15a;
 }
 
 #modul6 {
@@ -430,15 +430,15 @@ a:hover > .hover-sketch ~ .label .theme-number {
   --module-stroke: #9c7a00;
 }
 
-/* Ab Modul 5 sind die Module kraeftig gelb: dunkle Schrift, damit sie auf Gelb lesbar bleibt.
+/* Ab Modul 6 (zweite Reihe) sind die Module kraeftig gelb: dunkle Schrift, damit sie auf Gelb lesbar bleibt.
    Beim Hovern erscheint das Bild dahinter, dann bleibt die Schrift weiss. */
-.overview-module:is([href="#modul5"], [href="#modul6"], [href="#modul7"], [href="#modul8"], [href="#modul9"], [href="#modul10"], [href="#modul11"], [href="#modul12"], [href="#modul13"], [href="#modul14"], [href="#modul15"]) .label,
-.page:is(#modul5, #modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) a > .circle-sub ~ .label,
-.page:is(#modul5, #modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) .mini-group .label {
+.overview-module:is([href="#modul6"], [href="#modul7"], [href="#modul8"], [href="#modul9"], [href="#modul10"], [href="#modul11"], [href="#modul12"], [href="#modul13"], [href="#modul14"], [href="#modul15"]) .label,
+.page:is(#modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) a > .circle-sub ~ .label,
+.page:is(#modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) .mini-group .label {
   fill: #2b2300;
 }
-.overview-module:is([href="#modul5"], [href="#modul6"], [href="#modul7"], [href="#modul8"], [href="#modul9"], [href="#modul10"], [href="#modul11"], [href="#modul12"], [href="#modul13"], [href="#modul14"], [href="#modul15"]):hover > .hover-sketch ~ .label,
-.page:is(#modul5, #modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) a:hover > .hover-sketch ~ .label {
+.overview-module:is([href="#modul6"], [href="#modul7"], [href="#modul8"], [href="#modul9"], [href="#modul10"], [href="#modul11"], [href="#modul12"], [href="#modul13"], [href="#modul14"], [href="#modul15"]):hover > .hover-sketch ~ .label,
+.page:is(#modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) a:hover > .hover-sketch ~ .label {
   fill: white;
 }
 
@@ -1716,9 +1716,9 @@ html.light .start-feature { border-color: #e3e5ee; background: #ffffff; }
 html.light .start-feature p { color: #2a4867; }
 html.light .start-grade { background: #3f7ecf; }
 
-/* Modul-Uebersicht: nur die drei Module, mittig und so gross wie vorher */
+/* Modul-Uebersicht: Reihen mit je fuenf Modulen, Kreise so gross wie vorher */
 #overview svg {
-  width: 660px;
+  width: 1100px;
   max-width: 95vw;
   height: auto;
 }
