@@ -301,58 +301,58 @@ a:hover > .hover-sketch ~ .label .theme-number {
 }
 
 .overview-module[href="#modul5"] .circle {
-  fill: #a9d98d;
-  stroke: #5ea15a;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul6"] .circle {
-  fill: #c4e097;
-  stroke: #6e9f5a;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul7"] .circle {
-  fill: #d8e8a8;
-  stroke: #7aa15a;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul8"] .circle {
-  fill: #e5e8a1;
-  stroke: #8fa35d;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul9"] .circle {
-  fill: #e7df8b;
-  stroke: #9d8d46;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul10"] .circle {
-  fill: #e0d67f;
-  stroke: #9a8a42;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul11"] .circle {
-  fill: #d9ca74;
-  stroke: #8e7d3a;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul12"] .circle {
-  fill: #d2be69;
-  stroke: #7d6a35;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul13"] .circle {
-  fill: #c7b35d;
-  stroke: #6a572d;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul14"] .circle {
-  fill: #bca451;
-  stroke: #5f4d29;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 .overview-module[href="#modul15"] .circle {
-  fill: #af9a49;
-  stroke: #5a4927;
+  fill: #f5c400;
+  stroke: #9c7a00;
 }
 
 #modul1 {
@@ -376,58 +376,70 @@ a:hover > .hover-sketch ~ .label .theme-number {
 }
 
 #modul5 {
-  --module-fill: #a9d98d;
-  --module-stroke: #5ea15a;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul6 {
-  --module-fill: #c4e097;
-  --module-stroke: #6e9f5a;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul7 {
-  --module-fill: #d8e8a8;
-  --module-stroke: #7aa15a;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul8 {
-  --module-fill: #e5e8a1;
-  --module-stroke: #8fa35d;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul9 {
-  --module-fill: #e7df8b;
-  --module-stroke: #9d8d46;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul10 {
-  --module-fill: #e0d67f;
-  --module-stroke: #9a8a42;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul11 {
-  --module-fill: #d9ca74;
-  --module-stroke: #8e7d3a;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul12 {
-  --module-fill: #d2be69;
-  --module-stroke: #7d6a35;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul13 {
-  --module-fill: #c7b35d;
-  --module-stroke: #6a572d;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul14 {
-  --module-fill: #bca451;
-  --module-stroke: #5f4d29;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
 }
 
 #modul15 {
-  --module-fill: #af9a49;
-  --module-stroke: #5a4927;
+  --module-fill: #f5c400;
+  --module-stroke: #9c7a00;
+}
+
+/* Ab Modul 5 sind die Module kraeftig gelb: dunkle Schrift, damit sie auf Gelb lesbar bleibt.
+   Beim Hovern erscheint das Bild dahinter, dann bleibt die Schrift weiss. */
+.overview-module:is([href="#modul5"], [href="#modul6"], [href="#modul7"], [href="#modul8"], [href="#modul9"], [href="#modul10"], [href="#modul11"], [href="#modul12"], [href="#modul13"], [href="#modul14"], [href="#modul15"]) .label,
+.page:is(#modul5, #modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) a > .circle-sub ~ .label,
+.page:is(#modul5, #modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) .mini-group .label {
+  fill: #2b2300;
+}
+.overview-module:is([href="#modul5"], [href="#modul6"], [href="#modul7"], [href="#modul8"], [href="#modul9"], [href="#modul10"], [href="#modul11"], [href="#modul12"], [href="#modul13"], [href="#modul14"], [href="#modul15"]):hover > .hover-sketch ~ .label,
+.page:is(#modul5, #modul6, #modul7, #modul8, #modul9, #modul10, #modul11, #modul12, #modul13, #modul14, #modul15) a:hover > .hover-sketch ~ .label {
+  fill: white;
 }
 
 .page[id^="modul"] .circle-sub,
