@@ -2356,6 +2356,10 @@ function draw() {
   text("Rot", 20, 650);
   text("Gruen", 20, 710);
   text("Blau", 20, 770);
+  // Rechts neben jedem Regler steht seine Zahl
+  text(rot, 600, 650);
+  text(gruen, 600, 710);
+  text(blau, 600, 770);
 }
 `,
   "m5t2_3": `let raketeY = 600;
@@ -3009,31 +3013,6 @@ function setup() {
   createCanvas(800, 800);
 }
 function draw() {
-  background(40, 120, 60);
-  zeit = zeit + 1;
-  textSize(24);
-  for (let i = 0; i < 10; i = i + 1) {
-    let y = 85 + i * 70;
-    // Jede Bahn hat ihr eigenes Tempo: Kreis 0 ist am langsamsten, Kreis 9 am schnellsten
-    let tempo = 1 + i * 0.5;
-    // % 900 laesst x immer wieder bei 0 anfangen - der Kreis kommt links wieder herein
-    let x = (zeit * tempo) % 900 - 50;
-    stroke(255);
-    strokeWeight(2);
-    line(0, y + 35, 800, y + 35);
-    noStroke();
-    fill(255, 150, 0);
-    ellipse(x, y, 50, 50);
-    fill(0);
-    text(i, x - 7, y + 9);
-  }
-}
-`,
-  "m6t1_3": `let zeit = 0;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
   background(30, 30, 60);
   zeit = zeit + 1;
   // Alle 10 Bilder wandert das Licht einen Kreis weiter: 0, 1, 2, ... 9, 0, 1, ...
@@ -3055,6 +3034,31 @@ function draw() {
     strokeWeight(3);
     fill(rot, gruen, blau);
     ellipse(x, 400, groesse, groesse);
+  }
+}
+`,
+  "m6t1_3": `let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(40, 120, 60);
+  zeit = zeit + 1;
+  textSize(24);
+  for (let i = 0; i < 10; i = i + 1) {
+    let y = 85 + i * 70;
+    // Jede Bahn hat ihr eigenes Tempo: Kreis 0 ist am langsamsten, Kreis 9 am schnellsten
+    let tempo = 1 + i * 0.5;
+    // % 900 laesst x immer wieder bei 0 anfangen - der Kreis kommt links wieder herein
+    let x = (zeit * tempo) % 900 - 50;
+    stroke(255);
+    strokeWeight(2);
+    line(0, y + 35, 800, y + 35);
+    noStroke();
+    fill(255, 150, 0);
+    ellipse(x, y, 50, 50);
+    fill(0);
+    text(i, x - 7, y + 9);
   }
 }
 `,
@@ -3205,107 +3209,7 @@ function mousePressed() {
   blau = random(0, 255);
 }
 `,
-  "m6t3_1": `let startX = 400;
-let tempo = 4;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(20, 20, 40);
-  // Der gemeinsame Startpunkt unten faehrt hin und her
-  startX = startX + tempo;
-  if (startX < 100 || startX > 700) {
-    tempo = -tempo;
-  }
-  strokeWeight(4);
-  // 21 Linien: alle starten bei startX und enden oben bei x = 0, 40, 80, ... 800
-  for (let i = 0; i < 21; i = i + 1) {
-    let x = i * 40;
-    let rot = 255 - i * 12;
-    let blau = i * 12;
-    stroke(rot, 80, blau);
-    line(startX, 760, x, 40);
-  }
-}
-`,
-  "m6t3_2": `function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(20, 20, 40);
-  // Die Maus mischt die Farben: links und rechts aendert rot, oben und unten aendert blau
-  let rot = mouseX * 0.3;
-  let blau = mouseY * 0.3;
-  strokeWeight(2);
-  for (let i = 0; i < 21; i = i + 1) {
-    let x = i * 40;
-    let gruen = i * 12;
-    // Von oben und unten zeigen Linien zur Maus ...
-    stroke(rot, gruen, 255 - blau);
-    line(x, 0, mouseX, mouseY);
-    line(x, 800, mouseX, mouseY);
-    // ... und von links und rechts auch
-    stroke(255 - rot, gruen, blau);
-    line(0, x, mouseX, mouseY);
-    line(800, x, mouseX, mouseY);
-  }
-  noStroke();
-  fill(255, 230, 0);
-  ellipse(mouseX, mouseY, 30, 30);
-  fill(255);
-  textSize(26);
-  text("Bewege die Maus", 20, 40);
-}
-`,
-  "m6t3_3": `let anzahl = 20;
-let rot = 255;
-let gruen = 80;
-let blau = 160;
-function setup() {
-  createCanvas(800, 800);
-}
-function draw() {
-  background(10, 10, 30);
-  strokeWeight(2);
-  for (let i = 0; i < anzahl + 1; i = i + 1) {
-    // t waechst in kleinen Schritten von 0 bis 1
-    let t = i / anzahl;
-    // Vier Punkte wandern von den Ecken zur Maus ...
-    let links = mouseX * t;
-    let rechts = 800 - (800 - mouseX) * t;
-    let oben = mouseY * t;
-    let unten = 800 - (800 - mouseY) * t;
-    // ... und vier Punkte von der Maus zu den Ecken
-    let links2 = mouseX - mouseX * t;
-    let rechts2 = mouseX + (800 - mouseX) * t;
-    let oben2 = mouseY - mouseY * t;
-    let unten2 = mouseY + (800 - mouseY) * t;
-    // Jede Linie verbindet einen Punkt "Ecke zur Maus" mit einem Punkt "Maus zur naechsten Ecke"
-    stroke(rot, gruen, blau);
-    line(links, oben, rechts2, oben2);
-    line(rechts, unten, links2, unten2);
-    stroke(255 - rot, 255 - gruen, 255 - blau);
-    line(rechts, oben, rechts2, unten2);
-    line(links, unten, links2, oben2);
-  }
-  noStroke();
-  fill(255);
-  textSize(22);
-  text("Maus: biegen    m / w: mehr / weniger Faeden    f: Farbe", 20, 30);
-}
-function keyPressed() {
-  if (key == "m" && anzahl < 60) {
-    anzahl = anzahl + 5;
-  } else if (key == "w" && anzahl > 5) {
-    anzahl = anzahl - 5;
-  } else if (key == "f") {
-    rot = random(0, 255);
-    gruen = random(0, 255);
-    blau = random(0, 255);
-  }
-}
-`,
-  "m6t4_1": `let x = 300;
+  "m6t3_1": `let x = 300;
 let y = 350;
 let speedX = 4;
 let speedY = 3;
@@ -3334,7 +3238,7 @@ function draw() {
   }
 }
 `,
-  "m6t4_2": `let x = 300;
+  "m6t3_2": `let x = 300;
 let y = 350;
 let speedX = 4;
 let speedY = 3;
@@ -3383,7 +3287,7 @@ function draw() {
   text("Maus gedrueckt halten", 20, 40);
 }
 `,
-  "m6t4_3": `let wachsen = 0;
+  "m6t3_3": `let wachsen = 0;
 let rot = 220;
 let gruen = 30;
 let blau = 40;
@@ -3424,6 +3328,106 @@ function draw() {
 }
 function keyPressed() {
   if (key == " ") {
+    rot = random(0, 255);
+    gruen = random(0, 255);
+    blau = random(0, 255);
+  }
+}
+`,
+  "m6t4_1": `let startX = 400;
+let tempo = 4;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  // Der gemeinsame Startpunkt unten faehrt hin und her
+  startX = startX + tempo;
+  if (startX < 100 || startX > 700) {
+    tempo = -tempo;
+  }
+  strokeWeight(4);
+  // 21 Linien: alle starten bei startX und enden oben bei x = 0, 40, 80, ... 800
+  for (let i = 0; i < 21; i = i + 1) {
+    let x = i * 40;
+    let rot = 255 - i * 12;
+    let blau = i * 12;
+    stroke(rot, 80, blau);
+    line(startX, 760, x, 40);
+  }
+}
+`,
+  "m6t4_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  // Die Maus mischt die Farben: links und rechts aendert rot, oben und unten aendert blau
+  let rot = mouseX * 0.3;
+  let blau = mouseY * 0.3;
+  strokeWeight(2);
+  for (let i = 0; i < 21; i = i + 1) {
+    let x = i * 40;
+    let gruen = i * 12;
+    // Von oben und unten zeigen Linien zur Maus ...
+    stroke(rot, gruen, 255 - blau);
+    line(x, 0, mouseX, mouseY);
+    line(x, 800, mouseX, mouseY);
+    // ... und von links und rechts auch
+    stroke(255 - rot, gruen, blau);
+    line(0, x, mouseX, mouseY);
+    line(800, x, mouseX, mouseY);
+  }
+  noStroke();
+  fill(255, 230, 0);
+  ellipse(mouseX, mouseY, 30, 30);
+  fill(255);
+  textSize(26);
+  text("Bewege die Maus", 20, 40);
+}
+`,
+  "m6t4_3": `let anzahl = 20;
+let rot = 255;
+let gruen = 80;
+let blau = 160;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 30);
+  strokeWeight(2);
+  for (let i = 0; i < anzahl + 1; i = i + 1) {
+    // t waechst in kleinen Schritten von 0 bis 1
+    let t = i / anzahl;
+    // Vier Punkte wandern von den Ecken zur Maus ...
+    let links = mouseX * t;
+    let rechts = 800 - (800 - mouseX) * t;
+    let oben = mouseY * t;
+    let unten = 800 - (800 - mouseY) * t;
+    // ... und vier Punkte von der Maus zu den Ecken
+    let links2 = mouseX - mouseX * t;
+    let rechts2 = mouseX + (800 - mouseX) * t;
+    let oben2 = mouseY - mouseY * t;
+    let unten2 = mouseY + (800 - mouseY) * t;
+    // Jede Linie verbindet einen Punkt "Ecke zur Maus" mit einem Punkt "Maus zur naechsten Ecke"
+    stroke(rot, gruen, blau);
+    line(links, oben, rechts2, oben2);
+    line(rechts, unten, links2, unten2);
+    stroke(255 - rot, 255 - gruen, 255 - blau);
+    line(rechts, oben, rechts2, unten2);
+    line(links, unten, links2, oben2);
+  }
+  noStroke();
+  fill(255);
+  textSize(22);
+  text("Maus: biegen    m / w: mehr / weniger Faeden    f: Farbe", 20, 30);
+}
+function keyPressed() {
+  if (key == "m" && anzahl < 60) {
+    anzahl = anzahl + 5;
+  } else if (key == "w" && anzahl > 5) {
+    anzahl = anzahl - 5;
+  } else if (key == "f") {
     rot = random(0, 255);
     gruen = random(0, 255);
     blau = random(0, 255);

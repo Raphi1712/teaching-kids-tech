@@ -819,7 +819,7 @@
   Thema:          2 - Regler: Farbmischer
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Drei Regler von 0 bis 255 liefern rot, gruen und blau. fill(rot, gruen, blau) mischt daraus die Farbe des großen Kreises. Neben jedem Regler steht sein Name, und ein kleiner Kreis zeigt den einzelnen Farbanteil.
+  Lernziel:       Drei Regler von 0 bis 255 liefern rot, gruen und blau. fill(rot, gruen, blau) mischt daraus die Farbe des großen Kreises. Neben jedem Regler steht sein Name, ein kleiner Kreis zeigt den einzelnen Farbanteil, und rechts steht die Zahl, die der Regler gerade liefert.
   Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mische Gelb, Lila und Weiß.
   Benoetiges Vorwissen: Level m5t2_1 (createSlider, value), Modul 1 (RGB-Farben)
   =============================================
@@ -960,11 +960,11 @@
   "m6t1_2": ` 
   =============================================
   Modul:          6
-  Thema:          1 - Kreisreihe: Wettrennen
+  Thema:          1 - Kreisreihe: Lauflicht
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Zehn Kreise fahren ein Rennen. zeit = zeit + 1 zählt bei jedem Bild eins hoch. tempo = 1 + i * 0.5 gibt jedem Kreis ein eigenes Tempo: Kreis 0 fährt langsam, Kreis 9 schnell. Neu ist %, der Rest beim Teilen: (zeit * tempo) % 900 wächst bis kurz vor 900 und fängt dann wieder bei 0 an - so kommt jeder Kreis links wieder herein.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Welcher Kreis ist am schnellsten? Ändere danach die 0.5 in tempo = 1 + i * 0.5.
+  Lernziel:       Farbverlauf: blau = 30 + i * 25 macht die Kreise von links nach rechts heller. Neu ist ein Zähler: zeit = zeit + 1 zählt bei jedem Bild eins hoch. Neu ist auch %, der Rest beim Teilen: aktiv = int(zeit / 10) % 10 zählt alle 10 Bilder eins weiter und beginnt nach 9 wieder bei 0. Ein if in der Schleife prüft i == aktiv - nur dieser Kreis wird groß und gelb.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mach das Lauflicht danach schneller oder langsamer.
   Benoetiges Vorwissen: Level m6t1_1 (for-Schleife, Rechnen mit i)
   =============================================
  
@@ -972,11 +972,11 @@
   "m6t1_3": ` 
   =============================================
   Modul:          6
-  Thema:          1 - Kreisreihe: Lauflicht
+  Thema:          1 - Kreisreihe: Wettrennen
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Farbverlauf: blau = 30 + i * 25 macht die Kreise von links nach rechts heller. aktiv = int(zeit / 10) % 10 zählt alle 10 Bilder eins weiter und beginnt nach 9 wieder bei 0. Ein if in der Schleife prüft i == aktiv - nur dieser Kreis wird groß und gelb.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mach das Lauflicht danach schneller oder langsamer.
+  Lernziel:       Zehn Kreise fahren ein Rennen. zeit zählt wie beim Lauflicht bei jedem Bild eins hoch. tempo = 1 + i * 0.5 gibt jedem Kreis ein eigenes Tempo: Kreis 0 fährt langsam, Kreis 9 schnell. (zeit * tempo) % 900 wächst bis kurz vor 900 und fängt dann wieder bei 0 an - so kommt jeder Kreis links wieder herein.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Welcher Kreis ist am schnellsten? Ändere danach die 0.5 in tempo = 1 + i * 0.5.
   Benoetiges Vorwissen: Level m6t1_1, m6t1_2 (Schleife, zeit, %)
   =============================================
  
@@ -1020,72 +1020,72 @@
   "m6t3_1": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Linien-Kunst: Fächer
+  Thema:          3 - Zielscheibe: fliegende Ringe
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       line(x1, y1, x2, y2) zeichnet eine Linie von Punkt 1 nach Punkt 2. Alle 21 Linien enden oben bei x = i * 40, also bei 0, 40, 80, ... 800. Sie starten alle unten bei startX - und startX fährt hin und her wie ein Ball, der an den Rändern abprallt. So schwingt der ganze Fächer.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach das Tempo und die Farben.
-  Benoetiges Vorwissen: Thema 1 und 2 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen mit ||)
+  Lernziel:       Die Schleife zeichnet 10 Kreise übereinander: groesse = 360 - i * 36 macht jeden Kreis 36 Pixel kleiner. Der größte Kreis muss zuerst kommen, sonst verdeckt er alle kleinen. gruen = i * 25 färbt die Ringe von Rot nach Gelb. Alle Kreise haben die Mitte x, y - darum fliegt die ganze Zielscheibe mit und prallt an den Rändern ab.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Was passiert, wenn du groesse = 36 + i * 36 schreibst?
+  Benoetiges Vorwissen: Thema 1 und 2 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen)
   =============================================
  
 `,
   "m6t3_2": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Linien-Kunst: zur Maus
+  Thema:          3 - Zielscheibe: Maus gedrückt
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Jede Linie benutzt mouseX und mouseY als Ende. In einem Durchgang der Schleife entstehen vier Linien, von jedem Rand eine. Auch die Farben hängen an der Maus: rot = mouseX * 0.3 und blau = mouseY * 0.3. Bewegst du die Maus, drehen sich alle 84 Linien mit und wechseln die Farbe.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus in alle Ecken.
-  Benoetiges Vorwissen: Level m6t3_1 (Fächer), Modul 3 (mouseX, mouseY)
+  Lernziel:       mouseIsPressed ist wahr, solange eine Maustaste gedrückt ist. Dann wird abstand größer und die Ringe rücken auseinander, beim Loslassen wieder zusammen. i % 2 ist 0 bei geraden i und 1 bei ungeraden - so wechseln sich zwei Farben ab. Beim Drücken wandern die Farben durch die Ringe, weil zeit und i in die Farbe eingerechnet werden.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Halte die Maustaste gedrückt und lass wieder los.
+  Benoetiges Vorwissen: Level m6t3_1 (Ringe), Thema 1 (zeit, %), Thema 2 (i % 2)
   =============================================
  
 `,
   "m6t3_3": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Linien-Kunst: Fadenbild
+  Thema:          3 - Zielscheibe: Tunnel
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Ein Fadenbild aus geraden Linien, das du mit der Maus biegst. t = i / anzahl wächst in kleinen Schritten von 0 bis 1. Damit wandert ein Punkt von jeder Ecke zur Maus (links = mouseX * t) und ein zweiter Punkt von der Maus zur nächsten Ecke. Jede Linie verbindet zwei solche Punkte - zusammen bilden die geraden Linien vier Kurven. m und w ändern anzahl, f wählt neue Farben.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Biege die Kurven mit der Maus und drücke m, w und f.
-  Benoetiges Vorwissen: Level m6t3_1, m6t3_2 (Linien mit i), Modul 4 (keyPressed, key)
+  Lernziel:       Die Ringe wandern nach außen: wachsen wird bei jedem Bild um tempo größer und springt nach 140 wieder zurück. 140 sind genau zwei Ringe, darum sieht man den Sprung nicht. Kleine Ringe rutschen zur Maus, große bleiben in der Mitte - so schaust du in einen Tunnel. Mit gedrückter Maus wird tempo größer, die Leertaste wählt eine neue Farbe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus, halte sie gedrückt und drücke die Leertaste.
+  Benoetiges Vorwissen: Level m6t3_1, m6t3_2 (Ringe, mouseIsPressed)
   =============================================
  
 `,
   "m6t4_1": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Zielscheibe: fliegende Ringe
+  Thema:          4 - Linien-Kunst: Fächer
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       Die Schleife zeichnet 10 Kreise übereinander: groesse = 360 - i * 36 macht jeden Kreis 36 Pixel kleiner. Der größte Kreis muss zuerst kommen, sonst verdeckt er alle kleinen. gruen = i * 25 färbt die Ringe von Rot nach Gelb. Alle Kreise haben die Mitte x, y - darum fliegt die ganze Zielscheibe mit und prallt an den Rändern ab.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Was passiert, wenn du groesse = 36 + i * 36 schreibst?
-  Benoetiges Vorwissen: Thema 1 bis 3 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen)
+  Lernziel:       line(x1, y1, x2, y2) zeichnet eine Linie von Punkt 1 nach Punkt 2. Alle 21 Linien enden oben bei x = i * 40, also bei 0, 40, 80, ... 800. Sie starten alle unten bei startX - und startX fährt hin und her wie ein Ball, der an den Rändern abprallt. So schwingt der ganze Fächer.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach das Tempo und die Farben.
+  Benoetiges Vorwissen: Thema 1 bis 3 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen mit ||)
   =============================================
  
 `,
   "m6t4_2": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Zielscheibe: Maus gedrückt
+  Thema:          4 - Linien-Kunst: zur Maus
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       mouseIsPressed ist wahr, solange eine Maustaste gedrückt ist. Dann wird abstand größer und die Ringe rücken auseinander, beim Loslassen wieder zusammen. i % 2 ist 0 bei geraden i und 1 bei ungeraden - so wechseln sich zwei Farben ab. Beim Drücken wandern die Farben durch die Ringe, weil zeit und i in die Farbe eingerechnet werden.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Halte die Maustaste gedrückt und lass wieder los.
-  Benoetiges Vorwissen: Level m6t4_1 (Ringe), Thema 1 (zeit, %), Thema 2 (i % 2)
+  Lernziel:       Jede Linie benutzt mouseX und mouseY als Ende. In einem Durchgang der Schleife entstehen vier Linien, von jedem Rand eine. Auch die Farben hängen an der Maus: rot = mouseX * 0.3 und blau = mouseY * 0.3. Bewegst du die Maus, drehen sich alle 84 Linien mit und wechseln die Farbe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus in alle Ecken.
+  Benoetiges Vorwissen: Level m6t4_1 (Fächer), Modul 3 (mouseX, mouseY)
   =============================================
  
 `,
   "m6t4_3": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Zielscheibe: Tunnel
+  Thema:          4 - Linien-Kunst: Fadenbild
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Die Ringe wandern nach außen: wachsen wird bei jedem Bild um tempo größer und springt nach 140 wieder zurück. 140 sind genau zwei Ringe, darum sieht man den Sprung nicht. Kleine Ringe rutschen zur Maus, große bleiben in der Mitte - so schaust du in einen Tunnel. Mit gedrückter Maus wird tempo größer, die Leertaste wählt eine neue Farbe.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus, halte sie gedrückt und drücke die Leertaste.
-  Benoetiges Vorwissen: Level m6t4_1, m6t4_2 (Ringe, mouseIsPressed)
+  Lernziel:       Ein Fadenbild aus geraden Linien, das du mit der Maus biegst. t = i / anzahl wächst in kleinen Schritten von 0 bis 1. Damit wandert ein Punkt von jeder Ecke zur Maus (links = mouseX * t) und ein zweiter Punkt von der Maus zur nächsten Ecke. Jede Linie verbindet zwei solche Punkte - zusammen bilden die geraden Linien vier Kurven. m und w ändern anzahl, f wählt neue Farben.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Biege die Kurven mit der Maus und drücke m, w und f.
+  Benoetiges Vorwissen: Level m6t4_1, m6t4_2 (Linien mit i), Modul 4 (keyPressed, key)
   =============================================
  
 `,
@@ -1581,7 +1581,7 @@ Prior knowledge: Topic 1 (createButton, position)`,
 Topic: 2 - Sliders: color mixer
 Level: 2
 Boss level: No
-Learning goal: Three sliders from 0 to 255 give rot, gruen and blau ("red", "green", "blue"). fill(rot, gruen, blau) mixes the color of the big circle from them. Next to each slider its name is shown, and a small circle shows that single part of the color.
+Learning goal: Three sliders from 0 to 255 give rot, gruen and blau ("red", "green", "blue"). fill(rot, gruen, blau) mixes the color of the big circle from them. Next to each slider its name is shown, a small circle shows that single part of the color, and on the right you see the number the slider gives right now.
 Task: Recreate what you see in the preview. Mix yellow, purple and white.
 Prior knowledge: Level m5t2_1 (createSlider, value), module 1 (RGB colors)`,
   "m5t2_3": `Module: 5
@@ -1662,18 +1662,18 @@ Learning goal: A for loop repeats code. for (let i = 0; i < 10; i = i + 1) { ...
 Task: Recreate what you see in the preview. Then change the 10 in i < 10 and the 80 in x = 40 + i * 80.
 Prior knowledge: Everything from modules 1 to 5 (variables, ellipse, text)`,
   "m6t1_2": `Module: 6
-Topic: 1 - Row of circles: race
+Topic: 1 - Row of circles: running light
 Level: 2
 Boss level: No
-Learning goal: Ten circles run a race. zeit = zeit + 1 (zeit = "time") counts up by one in every frame. tempo = 1 + i * 0.5 (tempo = "speed") gives every circle its own speed: circle 0 is slow, circle 9 is fast. New is %, the remainder of a division: (zeit * tempo) % 900 grows to just below 900 and then starts at 0 again - so every circle comes back in on the left.
-Task: Recreate what you see in the preview. Which circle is the fastest? Then change the 0.5 in tempo = 1 + i * 0.5.
+Learning goal: Color gradient: blau = 30 + i * 25 (blau = "blue") makes the circles lighter from left to right. New is a counter: zeit = zeit + 1 (zeit = "time") counts up by one in every frame. Also new is %, the remainder of a division: aktiv = int(zeit / 10) % 10 (aktiv = "active") counts up by one every 10 frames and starts at 0 again after 9. An if inside the loop checks i == aktiv - only this circle becomes big and yellow.
+Task: Recreate what you see in the preview. Then make the running light faster or slower.
 Prior knowledge: Level m6t1_1 (for loop, calculating with i)`,
   "m6t1_3": `Module: 6
-Topic: 1 - Row of circles: running light
+Topic: 1 - Row of circles: race
 Level: 3
 Boss level: No
-Learning goal: Color gradient: blau = 30 + i * 25 (blau = "blue") makes the circles lighter from left to right. aktiv = int(zeit / 10) % 10 (aktiv = "active") counts up by one every 10 frames and starts at 0 again after 9. An if inside the loop checks i == aktiv - only this circle becomes big and yellow.
-Task: Recreate what you see in the preview. Then make the running light faster or slower.
+Learning goal: Ten circles run a race. Like in the running light, zeit counts up by one in every frame. tempo = 1 + i * 0.5 (tempo = "speed") gives every circle its own speed: circle 0 is slow, circle 9 is fast. (zeit * tempo) % 900 grows to just below 900 and then starts at 0 again - so every circle comes back in on the left.
+Task: Recreate what you see in the preview. Which circle is the fastest? Then change the 0.5 in tempo = 1 + i * 0.5.
 Prior knowledge: Levels m6t1_1, m6t1_2 (loop, zeit, %)`,
   "m6t2_1": `Module: 6
 Topic: 2 - Chain patterns: zigzag
@@ -1697,47 +1697,47 @@ Learning goal: The mouse controls the chains: tempo = (mouseX - 400) / 40 is neg
 Task: Recreate what you see in the preview. Move the mouse over the picture and click.
 Prior knowledge: Levels m6t2_1, m6t2_2 (chains), module 3 (dist, mousePressed)`,
   "m6t3_1": `Module: 6
-Topic: 3 - Line art: fan
-Level: 1
-Boss level: No
-Learning goal: line(x1, y1, x2, y2) draws a line from point 1 to point 2. All 21 lines end at the top at x = i * 40, so at 0, 40, 80, ... 800. They all start at the bottom at startX - and startX moves back and forth like a ball that bounces off the edges. That is how the whole fan swings.
-Task: Recreate what you see in the preview. Then change the speed and the colors.
-Prior knowledge: Topics 1 and 2 (for loop, calculating with i), modules 2 and 3 (bouncing with ||)`,
-  "m6t3_2": `Module: 6
-Topic: 3 - Line art: to the mouse
-Level: 2
-Boss level: No
-Learning goal: Every line uses mouseX and mouseY as its end. In one round of the loop four lines are drawn, one from each edge. The colors depend on the mouse too: rot = mouseX * 0.3 and blau = mouseY * 0.3 (rot = "red", blau = "blue"). When you move the mouse, all 84 lines turn with it and change color.
-Task: Recreate what you see in the preview. Move the mouse into every corner.
-Prior knowledge: Level m6t3_1 (fan), module 3 (mouseX, mouseY)`,
-  "m6t3_3": `Module: 6
-Topic: 3 - Line art: string art
-Level: 3
-Boss level: No
-Learning goal: String art made of straight lines that you bend with the mouse. t = i / anzahl (anzahl = "number") grows in small steps from 0 to 1. With it, one point moves from every corner to the mouse (links = mouseX * t, links = "left") and a second point moves from the mouse to the next corner. Every line connects two of these points - together the straight lines form four curves. m and w change anzahl, f picks new colors.
-Task: Recreate what you see in the preview. Bend the curves with the mouse and press m, w and f.
-Prior knowledge: Levels m6t3_1, m6t3_2 (lines with i), module 4 (keyPressed, key)`,
-  "m6t4_1": `Module: 6
-Topic: 4 - Target: flying rings
+Topic: 3 - Target: flying rings
 Level: 1
 Boss level: No
 Learning goal: The loop draws 10 circles on top of each other: groesse = 360 - i * 36 (groesse = "size") makes every circle 36 pixels smaller. The biggest circle has to come first, otherwise it covers all the small ones. gruen = i * 25 (gruen = "green") colors the rings from red to yellow. All circles have the center x, y - that is why the whole target flies along and bounces off the edges.
 Task: Recreate what you see in the preview. What happens if you write groesse = 36 + i * 36?
-Prior knowledge: Topics 1 to 3 (for loop, calculating with i), modules 2 and 3 (bouncing)`,
-  "m6t4_2": `Module: 6
-Topic: 4 - Target: mouse pressed
+Prior knowledge: Topics 1 and 2 (for loop, calculating with i), modules 2 and 3 (bouncing)`,
+  "m6t3_2": `Module: 6
+Topic: 3 - Target: mouse pressed
 Level: 2
 Boss level: No
 Learning goal: mouseIsPressed is true as long as a mouse button is held down. Then abstand ("distance") gets bigger and the rings move apart, and when you let go they move together again. i % 2 is 0 for even i and 1 for odd i - so two colors take turns. While you press, the colors move through the rings, because zeit and i are part of the color calculation.
 Task: Recreate what you see in the preview. Hold the mouse button down and let go again.
-Prior knowledge: Level m6t4_1 (rings), topic 1 (zeit, %), topic 2 (i % 2)`,
-  "m6t4_3": `Module: 6
-Topic: 4 - Target: tunnel
+Prior knowledge: Level m6t3_1 (rings), topic 1 (zeit, %), topic 2 (i % 2)`,
+  "m6t3_3": `Module: 6
+Topic: 3 - Target: tunnel
 Level: 3
 Boss level: No
 Learning goal: The rings move outwards: wachsen ("grow") gets bigger by tempo in every frame and jumps back after 140. 140 is exactly two rings, so you do not see the jump. Small rings slide towards the mouse, big ones stay in the middle - so you look into a tunnel. With the mouse pressed tempo gets bigger, and the space bar picks a new color.
 Task: Recreate what you see in the preview. Move the mouse, hold it down and press the space bar.
-Prior knowledge: Levels m6t4_1, m6t4_2 (rings, mouseIsPressed)`,
+Prior knowledge: Levels m6t3_1, m6t3_2 (rings, mouseIsPressed)`,
+  "m6t4_1": `Module: 6
+Topic: 4 - Line art: fan
+Level: 1
+Boss level: No
+Learning goal: line(x1, y1, x2, y2) draws a line from point 1 to point 2. All 21 lines end at the top at x = i * 40, so at 0, 40, 80, ... 800. They all start at the bottom at startX - and startX moves back and forth like a ball that bounces off the edges. That is how the whole fan swings.
+Task: Recreate what you see in the preview. Then change the speed and the colors.
+Prior knowledge: Topics 1 to 3 (for loop, calculating with i), modules 2 and 3 (bouncing with ||)`,
+  "m6t4_2": `Module: 6
+Topic: 4 - Line art: to the mouse
+Level: 2
+Boss level: No
+Learning goal: Every line uses mouseX and mouseY as its end. In one round of the loop four lines are drawn, one from each edge. The colors depend on the mouse too: rot = mouseX * 0.3 and blau = mouseY * 0.3 (rot = "red", blau = "blue"). When you move the mouse, all 84 lines turn with it and change color.
+Task: Recreate what you see in the preview. Move the mouse into every corner.
+Prior knowledge: Level m6t4_1 (fan), module 3 (mouseX, mouseY)`,
+  "m6t4_3": `Module: 6
+Topic: 4 - Line art: string art
+Level: 3
+Boss level: No
+Learning goal: String art made of straight lines that you bend with the mouse. t = i / anzahl (anzahl = "number") grows in small steps from 0 to 1. With it, one point moves from every corner to the mouse (links = mouseX * t, links = "left") and a second point moves from the mouse to the next corner. Every line connects two of these points - together the straight lines form four curves. m and w change anzahl, f picks new colors.
+Task: Recreate what you see in the preview. Bend the curves with the mouse and press m, w and f.
+Prior knowledge: Levels m6t4_1, m6t4_2 (lines with i), module 4 (keyPressed, key)`,
   "m6t5_1": `Module: 6
 Topic: 5 - Grid (boss warm-up 1)
 Level: 1

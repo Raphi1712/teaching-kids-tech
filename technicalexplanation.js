@@ -385,8 +385,8 @@ Wichtige Tipps: value() muss in draw() stehen, sonst wird die Zahl nur einmal ge
 `,
   "5.2.2": `
 Werkzeuge: In diesem Auftrag verwenden wir Funktionen, lokale Variablen, drei Regler, Text und Formen.
-Verwendung: Drei Regler von 0 bis 255: reglerRot = createSlider(0, 255, 255);. In draw() liest du die Werte mit let rot = reglerRot.value(); und mischst sie mit fill(rot, gruen, blau);. Den Namen schreibst du mit text("Rot", 20, 650); neben den Regler.
-Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Außerdem erstellt setup() die drei Regler untereinander. draw() liest bei jedem Bild alle drei Werte, malt den großen Kreis in der gemischten Farbe und daneben drei kleine Kreise, die nur Rot, nur Grün oder nur Blau zeigen. Links stehen die Namen der Regler.
+Verwendung: Drei Regler von 0 bis 255: reglerRot = createSlider(0, 255, 255);. In draw() liest du die Werte mit let rot = reglerRot.value(); und mischst sie mit fill(rot, gruen, blau);. Den Namen schreibst du mit text("Rot", 20, 650); neben den Regler. Die Zahl rechts daneben schreibst du mit text(rot, 600, 650);.
+Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Außerdem erstellt setup() die drei Regler untereinander. draw() liest bei jedem Bild alle drei Werte, malt den großen Kreis in der gemischten Farbe und daneben drei kleine Kreise, die nur Rot, nur Grün oder nur Blau zeigen. Links stehen die Namen der Regler, rechts ihre Zahlen.
 Wichtige Tipps: Alle drei auf 255 ergibt Weiß, alle auf 0 Schwarz. Rot und Grün zusammen ergeben Gelb - Licht mischt sich anders als Malfarbe. Knöpfe und Regler werden nicht mitverkleinert: In einem kleinen Fenster bedecken sie mehr von der Zeichenfläche. Darum stehen die Namen links und die Regler rechts.
 `,
   "5.2.3": `
@@ -456,16 +456,16 @@ Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Z
 Wichtige Tipps: i zählt von 0 bis 9 - das sind 10 Durchgänge, denn bei i = 10 ist i < 10 falsch und die Schleife hört auf. Die Variable i gibt es nur innerhalb der Schleife. Mit text(i, x - 7, 470); siehst du, welchen Wert i bei jedem Kreis hat.
 `,
   "6.1.2": `
+Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, eine Bedingung und den Rest-Operator %.
+Verwendung: Den Farbverlauf rechnest du mit let blau = 30 + i * 25; aus. Für das Lauflicht schreibst du let aktiv = int(zeit / 10) % 10; und in der Schleife if (i == aktiv) { groesse = 78; }.
+Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Das Programm zählt zeit hoch und berechnet daraus aktiv. In der Schleife bekommt jeder Kreis Farbe und Größe aus i. Ist i gleich aktiv, werden Größe und Farbe überschrieben: Der Kreis wird groß und gelb. Alle Kreise bekommen einen weißen Rand, damit man auch den dunkelsten sieht.
+Wichtige Tipps: % gibt den Rest beim Teilen: 23 % 10 ist 3. int() schneidet die Nachkommastellen ab: zeit / 10 wächst so nur alle 10 Bilder um 1. % 10 ergibt immer 0 bis 9 - genau die Werte von i. Mit / 5 statt / 10 läuft das Licht doppelt so schnell. Achte auf == im Vergleich, ein einzelnes = würde i verändern.
+`,
+  "6.1.3": `
 Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Linien, Text und den Rest-Operator %.
 Verwendung: Einen Zähler baust du mit let zeit = 0; ganz oben und zeit = zeit + 1; in draw(). In der Schleife rechnest du let tempo = 1 + i * 0.5; und let x = (zeit * tempo) % 900 - 50; aus.
 Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Bei jedem Bild zählt zeit um 1 hoch. Die Schleife läuft 10 Mal: Für jede Bahn rechnet sie y, tempo und x aus i aus, zeichnet die weiße Bahnlinie, den orangen Kreis und die Startnummer i auf den Kreis.
 Wichtige Tipps: % gibt den Rest beim Teilen: 905 % 900 ist 5. Darum fängt x nach 900 wieder vorne an. Mit - 50 startet der Kreis links außerhalb des Bildes, so taucht er sanft auf. Kreis 9 hat tempo 5.5 und überholt alle anderen.
-`,
-  "6.1.3": `
-Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, eine Bedingung und den Rest-Operator %.
-Verwendung: Den Farbverlauf rechnest du mit let blau = 30 + i * 25; aus. Für das Lauflicht schreibst du let aktiv = int(zeit / 10) % 10; und in der Schleife if (i == aktiv) { groesse = 78; }.
-Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Das Programm zählt zeit hoch und berechnet daraus aktiv. In der Schleife bekommt jeder Kreis Farbe und Größe aus i. Ist i gleich aktiv, werden Größe und Farbe überschrieben: Der Kreis wird groß und gelb. Alle Kreise bekommen einen weißen Rand, damit man auch den dunkelsten sieht.
-Wichtige Tipps: int() schneidet die Nachkommastellen ab: zeit / 10 wächst so nur alle 10 Bilder um 1. % 10 ergibt immer 0 bis 9 - genau die Werte von i. Mit / 5 statt / 10 läuft das Licht doppelt so schnell. Achte auf == im Vergleich, ein einzelnes = würde i verändern.
 `,
   "6.2.1": `
 Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Bedingungen, Linien und Formen.
@@ -486,40 +486,40 @@ Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Z
 Wichtige Tipps: Steht die Maus genau in der Mitte, ist tempo 0 und die Ketten stehen still. Weil die Ketten jetzt in beide Richtungen fahren können, braucht jede zwei ifs zum Zurücksetzen. y2 = 800 - y1 spiegelt die zweite Kette: Geht die eine hoch, geht die andere runter.
 `,
   "6.3.1": `
-Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Bedingungen mit || und Linien.
-Verwendung: Eine Linie zeichnest du mit line(x1, y1, x2, y2);. Im Fächer wandert nur der Start: line(startX, 760, x, 40); mit let x = i * 40;. Den Start bewegst du mit startX = startX + tempo; und drehst ihn am Rand um: tempo = -tempo;.
-Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Das Programm bewegt startX und dreht die Richtung um, wenn startX kleiner als 100 oder größer als 700 ist. Dann läuft die Schleife 21 Mal: Sie rechnet das Ende x und die Farbe aus i aus und zeichnet eine Linie von startX unten nach oben.
-Wichtige Tipps: Linien bekommen ihre Farbe mit stroke(), nicht mit fill(). 21 Linien brauchst du, damit die letzte genau bei x = 800 endet: 20 * 40 = 800. startX steht in allen Linien - darum bewegen sich alle zusammen.
-`,
-  "6.3.2": `
-Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Linien und die Maus.
-Verwendung: Das Ende jeder Linie ist die Maus: line(x, 0, mouseX, mouseY); für oben, line(0, x, mouseX, mouseY); für links. Die Farbe aus der Maus: let rot = mouseX * 0.3;.
-Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Zuerst berechnet das Programm rot und blau aus der Position der Maus. In jedem der 21 Durchgänge zeichnet die Schleife vier Linien: von oben und unten in der einen Farbe, von links und rechts in der anderen. Danach kommt ein gelber Punkt an die Stelle der Maus.
-Wichtige Tipps: Bevor du die Maus bewegst, sind mouseX und mouseY 0 - dann zeigen alle Linien in die Ecke oben links. Bei line(0, x, ...) ist x eigentlich die Höhe am linken Rand: dieselbe Zahl kann x oder y sein. 0.3 sorgt dafür, dass die Farbe bei 800 Pixeln nur bis 240 geht.
-`,
-  "6.3.3": `
-Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Linien, die Maus und ein Tastaturereignis.
-Verwendung: Der Schritt von 0 bis 1 ist let t = i / anzahl;. Ein Punkt von der Ecke oben links zur Maus: let links = mouseX * t; und let oben = mouseY * t;. Ein Punkt von der Maus zur Ecke oben rechts: let rechts2 = mouseX + (800 - mouseX) * t; und let oben2 = mouseY - mouseY * t;. Die Linie dazwischen: line(links, oben, rechts2, oben2);.
-Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Die Schleife läuft anzahl + 1 Mal. Bei jedem Durchgang rechnet sie aus t acht Zahlen aus: vier Punkte auf dem Weg von den Ecken zur Maus und vier auf dem Weg von der Maus zur nächsten Ecke. Dann zeichnet sie vier Linien, zwei in der einen und zwei in der Gegenfarbe. Bei jedem Tastendruck läuft keyPressed(): m und w ändern anzahl, f wählt neue Farben.
-Wichtige Tipps: Keine Linie ist krumm - die Kurve entsteht nur dadurch, wie die geraden Linien übereinanderliegen. Bei t = 0 liegt der erste Punkt in der Ecke, bei t = 1 bei der Maus. 255 - rot ergibt die Gegenfarbe. anzahl bleibt zwischen 5 und 60, damit es nicht zu wenige oder zu viele Fäden werden.
-`,
-  "6.4.1": `
 Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Bedingungen mit || und Umrisse.
 Verwendung: Die Größe rechnest du mit let groesse = 360 - i * 36; aus. Alle Kreise haben dieselbe Mitte: ellipse(x, y, groesse, groesse);. Die Farbe kommt aus let gruen = i * 25;.
 Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Das Programm bewegt x und y und lässt die Zielscheibe an den Rändern abprallen. Dann zeichnet die Schleife 10 Kreise von groß nach klein um x und y, jeden etwas gelber als den davor. Weil jeder kleinere Kreis auf dem größeren liegt, sieht man Ringe.
 Wichtige Tipps: Was später gezeichnet wird, liegt oben. Darum muss der größte Kreis zuerst kommen. Der größte Kreis hat den Radius 180 - darum prallt die Scheibe schon bei 180 und 620 ab. Der dunkle Rand mit stroke() trennt die Ringe sichtbar voneinander.
 `,
-  "6.4.2": `
+  "6.3.2": `
 Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, verschachtelte Bedingungen, den Rest-Operator % und die Maus.
 Verwendung: Gedrückt halten prüfst du mit if (mouseIsPressed && abstand < 90) { abstand = abstand + 3; }. Die Größe: let groesse = (10 - i) * abstand;. Die wandernde Farbe: let rot = (zeit * 8 + i * 25) % 255;.
 Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Die Zielscheibe fliegt wie in Level 1. Ist die Maus gedrückt, wächst abstand bis 90, sonst schrumpft er zurück auf 36. In der Schleife bekommt jeder Ring seine Größe aus i und abstand. Bei gedrückter Maus färbt ein if mit i % 2 die Ringe abwechselnd in zwei wandernden Farben, sonst rot und weiß.
 Wichtige Tipps: mouseIsPressed ist wahr, solange die Taste unten ist - anders als mousePressed(), das nur einmal pro Klick läuft. Weil abstand in kleinen Schritten wächst und schrumpft, gehen die Ringe weich auseinander und zusammen. Ein if in einem if ist erlaubt: Erst wird die Maus geprüft, dann gerade oder ungerade.
 `,
-  "6.4.3": `
+  "6.3.3": `
 Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Bedingungen, die Maus und ein Tastaturereignis.
 Verwendung: Das Wachsen: wachsen = wachsen + tempo; und if (wachsen > 140) { wachsen = wachsen - 140; }. Die Größe: let groesse = 700 - i * 70 + wachsen;. Die Mitte jedes Rings: let x = 400 + (mouseX - 400) * (1 - groesse / 800);.
 Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Das Programm setzt tempo auf 2, bei gedrückter Maus auf 7, und lässt wachsen um tempo wachsen. Die Schleife zeichnet 11 Ringe, abwechselnd farbig und weiß. Jeder Ring rechnet aus seiner Größe aus, wie weit er zur Maus rutscht. Zum Schluss kommt der Hinweistext mit dunklem Rand. Die Leertaste wählt in keyPressed() eine neue Farbe.
 Wichtige Tipps: 140 ist genau zwei Ringbreiten: Beim Sprung liegt jeder Ring dort, wo vorher ein Ring mit derselben Farbe war. 1 - groesse / 800 ist bei kleinen Ringen fast 1 - sie sitzen fast bei der Maus. Bei großen Ringen ist es fast 0 - sie bleiben in der Mitte.
+`,
+  "6.4.1": `
+Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Bedingungen mit || und Linien.
+Verwendung: Eine Linie zeichnest du mit line(x1, y1, x2, y2);. Im Fächer wandert nur der Start: line(startX, 760, x, 40); mit let x = i * 40;. Den Start bewegst du mit startX = startX + tempo; und drehst ihn am Rand um: tempo = -tempo;.
+Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Das Programm bewegt startX und dreht die Richtung um, wenn startX kleiner als 100 oder größer als 700 ist. Dann läuft die Schleife 21 Mal: Sie rechnet das Ende x und die Farbe aus i aus und zeichnet eine Linie von startX unten nach oben.
+Wichtige Tipps: Linien bekommen ihre Farbe mit stroke(), nicht mit fill(). 21 Linien brauchst du, damit die letzte genau bei x = 800 endet: 20 * 40 = 800. startX steht in allen Linien - darum bewegen sich alle zusammen.
+`,
+  "6.4.2": `
+Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Linien und die Maus.
+Verwendung: Das Ende jeder Linie ist die Maus: line(x, 0, mouseX, mouseY); für oben, line(0, x, mouseX, mouseY); für links. Die Farbe aus der Maus: let rot = mouseX * 0.3;.
+Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Zuerst berechnet das Programm rot und blau aus der Position der Maus. In jedem der 21 Durchgänge zeichnet die Schleife vier Linien: von oben und unten in der einen Farbe, von links und rechts in der anderen. Danach kommt ein gelber Punkt an die Stelle der Maus.
+Wichtige Tipps: Bevor du die Maus bewegst, sind mouseX und mouseY 0 - dann zeigen alle Linien in die Ecke oben links. Bei line(0, x, ...) ist x eigentlich die Höhe am linken Rand: dieselbe Zahl kann x oder y sein. 0.3 sorgt dafür, dass die Farbe bei 800 Pixeln nur bis 240 geht.
+`,
+  "6.4.3": `
+Werkzeuge: In diesem Auftrag verwenden wir Funktionen, eine Schleife, Variablen, Linien, die Maus und ein Tastaturereignis.
+Verwendung: Der Schritt von 0 bis 1 ist let t = i / anzahl;. Ein Punkt von der Ecke oben links zur Maus: let links = mouseX * t; und let oben = mouseY * t;. Ein Punkt von der Maus zur Ecke oben rechts: let rechts2 = mouseX + (800 - mouseX) * t; und let oben2 = mouseY - mouseY * t;. Die Linie dazwischen: line(links, oben, rechts2, oben2);.
+Zusammenspiel: Beim Start erstellt setup() einmal eine 800 × 800 Pixel große Zeichenfläche. Danach wird draw() fortlaufend wiederholt. Die Schleife läuft anzahl + 1 Mal. Bei jedem Durchgang rechnet sie aus t acht Zahlen aus: vier Punkte auf dem Weg von den Ecken zur Maus und vier auf dem Weg von der Maus zur nächsten Ecke. Dann zeichnet sie vier Linien, zwei in der einen und zwei in der Gegenfarbe. Bei jedem Tastendruck läuft keyPressed(): m und w ändern anzahl, f wählt neue Farben.
+Wichtige Tipps: Keine Linie ist krumm - die Kurve entsteht nur dadurch, wie die geraden Linien übereinanderliegen. Bei t = 0 liegt der erste Punkt in der Ecke, bei t = 1 bei der Maus. 255 - rot ergibt die Gegenfarbe. anzahl bleibt zwischen 5 und 60, damit es nicht zu wenige oder zu viele Fäden werden.
 `,
   "6.5.1": `
 Werkzeuge: In diesem Auftrag verwenden wir Funktionen, zwei verschachtelte Schleifen, Variablen, Text und die Maus.
@@ -929,8 +929,8 @@ Important tips: value() has to be in draw(), otherwise the number is only read o
 `,
   "5.2.2": `
 Tools: In this task we use functions, local variables, three sliders, text and shapes.
-Usage: Three sliders from 0 to 255: reglerRot = createSlider(0, 255, 255);. In draw() you read the values with let rot = reglerRot.value(); and mix them with fill(rot, gruen, blau);. You write the name next to the slider with text("Rot", 20, 650);.
-How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. setup() also creates the three sliders one below the other. In every frame, draw() reads all three values, paints the big circle in the mixed color and next to them three small circles that only show red, only green or only blue. The names of the sliders are on the left.
+Usage: Three sliders from 0 to 255: reglerRot = createSlider(0, 255, 255);. In draw() you read the values with let rot = reglerRot.value(); and mix them with fill(rot, gruen, blau);. You write the name next to the slider with text("Rot", 20, 650);. You write the number on the right with text(rot, 600, 650);.
+How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. setup() also creates the three sliders one below the other. In every frame, draw() reads all three values, paints the big circle in the mixed color and next to them three small circles that only show red, only green or only blue. The names of the sliders are on the left, their numbers on the right.
 Important tips: All three at 255 gives white, all at 0 gives black. Red and green together give yellow - light mixes differently from paint. Buttons and sliders are not scaled down: in a small window they cover more of the canvas. That is why the names are on the left and the sliders on the right.
 `,
   "5.2.3": `
@@ -1000,16 +1000,16 @@ How it works together: At the start, setup() creates an 800 × 800 pixel canvas 
 Important tips: i counts from 0 to 9 - that is 10 rounds, because at i = 10 the condition i < 10 is false and the loop stops. The variable i only exists inside the loop. With text(i, x - 7, 470); you can see which value i has at each circle.
 `,
   "6.1.2": `
+Tools: In this task we use functions, a loop, variables, a condition and the remainder operator %.
+Usage: You calculate the color gradient with let blau = 30 + i * 25;. For the running light you write let aktiv = int(zeit / 10) % 10; and inside the loop if (i == aktiv) { groesse = 78; }.
+How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The program counts zeit up and calculates aktiv from it. In the loop every circle gets its color and size from i. If i is equal to aktiv, size and color are overwritten: the circle becomes big and yellow. All circles get a white outline so that you can see even the darkest one.
+Important tips: % gives the remainder of a division: 23 % 10 is 3. int() cuts off the decimals: that way zeit / 10 only grows by 1 every 10 frames. % 10 always gives 0 to 9 - exactly the values of i. With / 5 instead of / 10 the light runs twice as fast. Use == for comparing, a single = would change i.
+`,
+  "6.1.3": `
 Tools: In this task we use functions, a loop, variables, lines, text and the remainder operator %.
 Usage: You build a counter with let zeit = 0; at the very top and zeit = zeit + 1; in draw(). Inside the loop you calculate let tempo = 1 + i * 0.5; and let x = (zeit * tempo) % 900 - 50;.
 How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. In every frame zeit counts up by 1. The loop runs 10 times: for every lane it calculates y, tempo and x from i, draws the white lane line, the orange circle and the start number i on the circle.
 Important tips: % gives the remainder of a division: 905 % 900 is 5. That is why x starts over after 900. With - 50 the circle starts outside the picture on the left, so it appears smoothly. Circle 9 has tempo 5.5 and overtakes all the others.
-`,
-  "6.1.3": `
-Tools: In this task we use functions, a loop, variables, a condition and the remainder operator %.
-Usage: You calculate the color gradient with let blau = 30 + i * 25;. For the running light you write let aktiv = int(zeit / 10) % 10; and inside the loop if (i == aktiv) { groesse = 78; }.
-How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The program counts zeit up and calculates aktiv from it. In the loop every circle gets its color and size from i. If i is equal to aktiv, size and color are overwritten: the circle becomes big and yellow. All circles get a white outline so that you can see even the darkest one.
-Important tips: int() cuts off the decimals: that way zeit / 10 only grows by 1 every 10 frames. % 10 always gives 0 to 9 - exactly the values of i. With / 5 instead of / 10 the light runs twice as fast. Use == for comparing, a single = would change i.
 `,
   "6.2.1": `
 Tools: In this task we use functions, a loop, variables, conditions, lines and shapes.
@@ -1030,40 +1030,40 @@ How it works together: At the start, setup() creates an 800 × 800 pixel canvas 
 Important tips: When the mouse is exactly in the middle, tempo is 0 and the chains stand still. Because the chains can now move in both directions, each one needs two ifs for resetting. y2 = 800 - y1 mirrors the second chain: when one goes up, the other goes down.
 `,
   "6.3.1": `
-Tools: In this task we use functions, a loop, variables, conditions with || and lines.
-Usage: You draw a line with line(x1, y1, x2, y2);. In the fan only the start moves: line(startX, 760, x, 40); with let x = i * 40;. You move the start with startX = startX + tempo; and turn it around at the edge: tempo = -tempo;.
-How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The program moves startX and turns the direction around when startX is smaller than 100 or bigger than 700. Then the loop runs 21 times: it calculates the end x and the color from i and draws a line from startX at the bottom to the top.
-Important tips: Lines get their color with stroke(), not with fill(). You need 21 lines so that the last one ends exactly at x = 800: 20 * 40 = 800. startX is used in all lines - that is why they all move together.
-`,
-  "6.3.2": `
-Tools: In this task we use functions, a loop, variables, lines and the mouse.
-Usage: The end of every line is the mouse: line(x, 0, mouseX, mouseY); for the top, line(0, x, mouseX, mouseY); for the left. The color from the mouse: let rot = mouseX * 0.3; (rot = "red").
-How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. First the program calculates rot and blau from the position of the mouse. In each of the 21 rounds the loop draws four lines: from the top and bottom in one color, from the left and right in the other. Then a yellow dot is drawn where the mouse is.
-Important tips: Before you move the mouse, mouseX and mouseY are 0 - then all lines point to the top left corner. In line(0, x, ...) x is really the height at the left edge: the same number can be x or y. 0.3 makes sure the color only goes up to 240 at 800 pixels.
-`,
-  "6.3.3": `
-Tools: In this task we use functions, a loop, variables, lines, the mouse and a keyboard event.
-Usage: The step from 0 to 1 is let t = i / anzahl;. A point from the top left corner to the mouse: let links = mouseX * t; and let oben = mouseY * t;. A point from the mouse to the top right corner: let rechts2 = mouseX + (800 - mouseX) * t; and let oben2 = mouseY - mouseY * t;. The line between them: line(links, oben, rechts2, oben2);.
-How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The loop runs anzahl + 1 times. In every round it calculates eight numbers from t: four points on the way from the corners to the mouse and four on the way from the mouse to the next corner. Then it draws four lines, two in one color and two in the opposite color. With every key press keyPressed() runs: m and w change anzahl, f picks new colors.
-Important tips: No line is bent - the curve only appears because of the way the straight lines lie on top of each other. At t = 0 the first point is in the corner, at t = 1 it is at the mouse. 255 - rot gives the opposite color. anzahl stays between 5 and 60 so that there are not too few or too many threads.
-`,
-  "6.4.1": `
 Tools: In this task we use functions, a loop, variables, conditions with || and outlines.
 Usage: You calculate the size with let groesse = 360 - i * 36;. All circles have the same center: ellipse(x, y, groesse, groesse);. The color comes from let gruen = i * 25;.
 How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The program moves x and y and lets the target bounce off the edges. Then the loop draws 10 circles from big to small around x and y, each one a bit more yellow than the one before. Because every smaller circle lies on top of the bigger one, you see rings.
 Important tips: What is drawn later lies on top. That is why the biggest circle has to come first. The biggest circle has a radius of 180 - that is why the target already bounces at 180 and 620. The dark outline from stroke() visibly separates the rings.
 `,
-  "6.4.2": `
+  "6.3.2": `
 Tools: In this task we use functions, a loop, variables, nested conditions, the remainder operator % and the mouse.
 Usage: You check holding the button with if (mouseIsPressed && abstand < 90) { abstand = abstand + 3; }. The size: let groesse = (10 - i) * abstand;. The moving color: let rot = (zeit * 8 + i * 25) % 255;.
 How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The target flies like in level 1. When the mouse is pressed, abstand grows up to 90, otherwise it shrinks back to 36. In the loop every ring gets its size from i and abstand. While the mouse is pressed, an if with i % 2 colors the rings alternately in two moving colors, otherwise red and white.
 Important tips: mouseIsPressed is true as long as the button is down - unlike mousePressed(), which only runs once per click. Because abstand grows and shrinks in small steps, the rings move apart and together smoothly. An if inside an if is allowed: first the mouse is checked, then even or odd.
 `,
-  "6.4.3": `
+  "6.3.3": `
 Tools: In this task we use functions, a loop, variables, conditions, the mouse and a keyboard event.
 Usage: The growing: wachsen = wachsen + tempo; and if (wachsen > 140) { wachsen = wachsen - 140; }. The size: let groesse = 700 - i * 70 + wachsen;. The center of every ring: let x = 400 + (mouseX - 400) * (1 - groesse / 800);.
 How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The program sets tempo to 2, or to 7 while the mouse is pressed, and lets wachsen grow by tempo. The loop draws 11 rings, alternating between colored and white. Every ring calculates from its size how far it slides towards the mouse. At the end the hint text with a dark outline is drawn. The space bar picks a new color in keyPressed().
 Important tips: 140 is exactly two ring widths: at the jump every ring lies where a ring with the same color was before. 1 - groesse / 800 is almost 1 for small rings - they sit almost at the mouse. For big rings it is almost 0 - they stay in the middle.
+`,
+  "6.4.1": `
+Tools: In this task we use functions, a loop, variables, conditions with || and lines.
+Usage: You draw a line with line(x1, y1, x2, y2);. In the fan only the start moves: line(startX, 760, x, 40); with let x = i * 40;. You move the start with startX = startX + tempo; and turn it around at the edge: tempo = -tempo;.
+How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The program moves startX and turns the direction around when startX is smaller than 100 or bigger than 700. Then the loop runs 21 times: it calculates the end x and the color from i and draws a line from startX at the bottom to the top.
+Important tips: Lines get their color with stroke(), not with fill(). You need 21 lines so that the last one ends exactly at x = 800: 20 * 40 = 800. startX is used in all lines - that is why they all move together.
+`,
+  "6.4.2": `
+Tools: In this task we use functions, a loop, variables, lines and the mouse.
+Usage: The end of every line is the mouse: line(x, 0, mouseX, mouseY); for the top, line(0, x, mouseX, mouseY); for the left. The color from the mouse: let rot = mouseX * 0.3; (rot = "red").
+How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. First the program calculates rot and blau from the position of the mouse. In each of the 21 rounds the loop draws four lines: from the top and bottom in one color, from the left and right in the other. Then a yellow dot is drawn where the mouse is.
+Important tips: Before you move the mouse, mouseX and mouseY are 0 - then all lines point to the top left corner. In line(0, x, ...) x is really the height at the left edge: the same number can be x or y. 0.3 makes sure the color only goes up to 240 at 800 pixels.
+`,
+  "6.4.3": `
+Tools: In this task we use functions, a loop, variables, lines, the mouse and a keyboard event.
+Usage: The step from 0 to 1 is let t = i / anzahl;. A point from the top left corner to the mouse: let links = mouseX * t; and let oben = mouseY * t;. A point from the mouse to the top right corner: let rechts2 = mouseX + (800 - mouseX) * t; and let oben2 = mouseY - mouseY * t;. The line between them: line(links, oben, rechts2, oben2);.
+How it works together: At the start, setup() creates an 800 × 800 pixel canvas once. After that, draw() is repeated over and over. The loop runs anzahl + 1 times. In every round it calculates eight numbers from t: four points on the way from the corners to the mouse and four on the way from the mouse to the next corner. Then it draws four lines, two in one color and two in the opposite color. With every key press keyPressed() runs: m and w change anzahl, f picks new colors.
+Important tips: No line is bent - the curve only appears because of the way the straight lines lie on top of each other. At t = 0 the first point is in the corner, at t = 1 it is at the mouse. 255 - rot gives the opposite color. anzahl stays between 5 and 60 so that there are not too few or too many threads.
 `,
   "6.5.1": `
 Tools: In this task we use functions, two nested loops, variables, text and the mouse.
