@@ -421,4 +421,13 @@ const TRANSLATIONS_EN = {
   "Takt": "Beat",
   "Bunte Felder": "Colorful fields",
   "Licht folgt": "Light follows",
+  // Modul 7 (ueberarbeitet)
+  "Neue Labyrinthe": "New mazes",
+  "Tanzfläche im Takt": "Dance floor on the beat",
+  "Pult": "Desk",
+  "Disco-Pult": "Disco desk",
+  "Fadenkunst": "String art",
+  "Tanzen": "Dance",
+  "Netz tanzt": "Net dances",
+  "Leuchtendes Netz": "Glowing net",
 };
