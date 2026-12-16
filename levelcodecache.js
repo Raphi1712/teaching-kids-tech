@@ -783,8 +783,8 @@
   Thema:          1 - Knöpfe: Formwahl
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Drei Knöpfe, drei eigene Funktionen: Jede setzt die Variable form auf einen Text, z. B. form = "rechteck", und würfelt eine neue Farbe. In draw() entscheidet eine Kette aus if, else if und else, welche Form an der Maus gezeichnet wird.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Wähle mit den Knöpfen eine Form und bewege die Maus.
+  Lernziel:       Drei Knöpfe, drei eigene Funktionen: Jede setzt die Variable form auf einen Text, z. B. form = "rechteck", und würfelt eine neue Farbe. In draw() entscheidet eine Kette aus if, else if und else, welche Form gezeichnet wird. Ein Klick auf die Zeichenfläche ruft mousePressed() auf und setzt formX und formY auf die Maus - aber nur, wenn mouseY > 100 ist, damit ein Klick auf einen Knopf die Form nicht verschiebt.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Wähle mit den Knöpfen eine Form und klicke auf die Zeichenfläche.
   Benoetiges Vorwissen: Level m5t1_1 (createButton, mousePressed), Modul 3 (else if)
   =============================================
  
@@ -819,7 +819,7 @@
   Thema:          2 - Regler: Farbmischer
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Drei Regler von 0 bis 255 liefern rot, gruen und blau. fill(rot, gruen, blau) mischt daraus die Farbe des großen Kreises. Neben jedem Regler zeigt text() die Zahl und ein kleiner Kreis den einzelnen Farbanteil.
+  Lernziel:       Drei Regler von 0 bis 255 liefern rot, gruen und blau. fill(rot, gruen, blau) mischt daraus die Farbe des großen Kreises. Neben jedem Regler steht sein Name, und ein kleiner Kreis zeigt den einzelnen Farbanteil.
   Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mische Gelb, Lila und Weiß.
   Benoetiges Vorwissen: Level m5t2_1 (createSlider, value), Modul 1 (RGB-Farben)
   =============================================
@@ -840,36 +840,36 @@
   "m5t3_1": ` 
   =============================================
   Modul:          5
-  Thema:          3 - Zeit: Blinklicht
+  Thema:          3 - Neue Elemente: Farbwähler
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       frameCount zählt die Bilder seit dem Start: etwa 60 pro Sekunde. % ist der Rest beim Teilen: frameCount % 60 läuft immer wieder von 0 bis 59. Mit if (frameCount % 60 < 30) ist das Licht eine halbe Sekunde an und eine halbe Sekunde aus.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Beobachte die Zahlen oben und die beiden Lichter.
-  Benoetiges Vorwissen: Modul 3 (if, else)
+  Lernziel:       createColorPicker("#ff8800") erstellt einen Farbwähler mit Orange als Startfarbe. farbwaehler.color() liefert die gewählte Farbe, damit malt fill() den Fisch. Der Fisch schwimmt hin und her: richtung ist 1 oder -1 und dreht auch Schwanz und Auge um. Bei gedrückter Maus schwimmt er auf die Höhe der Maus.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Wähle eine Farbe für den Fisch und klicke ins Wasser.
+  Benoetiges Vorwissen: Thema 1 und 2 (Knöpfe, Regler), Modul 3 (mouseIsPressed)
   =============================================
  
 `,
   "m5t3_2": ` 
   =============================================
   Modul:          5
-  Thema:          3 - Zeit: Ampel
+  Thema:          3 - Neue Elemente: Schalter
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       zeit = frameCount % 300 zählt von 0 bis 299 und beginnt dann neu. Eine Kette aus else if teilt die Zeit auf: unter 120 rot, dann gelb, dann grün und wieder gelb. Das Auto fährt bei Grün - oder wenn es nicht direkt vor der Haltelinie steht (||).
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Beobachte, wann das Auto anhält.
-  Benoetiges Vorwissen: Level m5t3_1 (frameCount, %), Modul 3 (else if, ||)
+  Lernziel:       createCheckbox("Spuren", false) erstellt einen Schalter mit Kästchen, am Anfang ohne Haken. schalterSpuren.checked() ist true, wenn der Haken gesetzt ist. Ohne Haken malt draw() jedes Bild den Hintergrund, mit Haken nicht - der Kreis zieht eine Spur. Der zweite Schalter Bunt gibt dem Kreis jedes Bild eine Zufallsfarbe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Setze und entferne die Haken bei Spuren und Bunt.
+  Benoetiges Vorwissen: Level m5t3_1 (Farbwähler), Modul 4 (Fliegende Kreise, ||)
   =============================================
  
 `,
   "m5t3_3": ` 
   =============================================
   Modul:          5
-  Thema:          3 - Zeit: Countdown
+  Thema:          3 - Neue Elemente: Auswahlliste
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Alle 60 Bilder, also jede Sekunde, wird zahl um 1 kleiner: if (frameCount % 60 == 0 && zahl > 0). Bei 0 startet die Rakete und die Flamme flackert. Die Sterne blinken mit frameCount % 40. Der Knopf Neustart setzt zahl und raketeY zurück.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Warte bis 0 und klicke dann auf Neustart.
-  Benoetiges Vorwissen: Level m5t3_1, m5t3_2 (frameCount, %), Thema 1 (Knöpfe)
+  Lernziel:       createSelect() erstellt eine Auswahlliste, auswahl.option("Zittern") fügt eine Zeile hinzu. auswahl.value() ist der Text der gewählten Zeile - eine Kette aus if, else if und else wählt damit die Bewegung: abprallen, zittern oder zur Maus fliegen. Der Farbwähler aus Level 1 färbt den Kreis.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Probiere alle drei Bewegungen aus und ändere die Farbe.
+  Benoetiges Vorwissen: Level m5t3_1, m5t3_2 (Farbwähler, Schalter), Modul 3 (else if)
   =============================================
  
 `,
@@ -888,12 +888,12 @@
   "m5t4_2": ` 
   =============================================
   Modul:          5
-  Thema:          4 - Mal-Werkstatt: Farbknöpfe
+  Thema:          4 - Mal-Werkstatt: Stempel
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Die Knöpfe Rot, Gelb und Blau setzen rot, gruen und blau, Zufall würfelt eine Farbe. Der Knopf Loeschen ruft loeschen() auf: background() malt alles zu und das Bild ist wieder leer. Die Leiste oben zeigt den Pinsel in der aktuellen Farbe und Größe.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Male ein Bild in mehreren Farben und lösche es danach.
-  Benoetiges Vorwissen: Level m5t4_1 (Pinsel), Thema 1 (Knöpfe)
+  Lernziel:       Drei Knöpfe wählen den Stempel: Blume, Haus oder Ballon. Ein Klick unter der Leiste ruft mousePressed() auf und setzt einen Stempel an die Maus, jedes Mal in einer neuen Zufallsfarbe. Der Regler stellt die Größe g ein - alle Teile des Stempels rechnen mit g, z. B. ellipse(mouseX - g / 4, mouseY, g / 2, g / 2). Weil background() nur in setup() steht, bleiben alle Stempel liegen.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Wähle einen Stempel, stelle die Größe ein und klicke auf die Zeichenfläche.
+  Benoetiges Vorwissen: Level m5t4_1 (Pinsel), Thema 1 (Knöpfe), Modul 3 (mousePressed())
   =============================================
  
 `,
@@ -903,9 +903,9 @@
   Thema:          4 - Mal-Werkstatt: Spiegel-Malen
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Jeder Punkt wird zweimal gemalt: bei mouseX und bei 800 - mouseX - so weit vom rechten Rand weg wie die Maus vom linken. Der Knopf Vierfach an/aus schaltet zwei weitere Spiegelbilder unten dazu (920 - mouseY). Die Farbe wechselt mit der Zeit, weil frameCount % 255 immer wieder von 0 bis 254 läuft.
+  Lernziel:       Jeder Punkt wird zweimal gemalt: bei mouseX und bei 800 - mouseX - so weit vom rechten Rand weg wie die Maus vom linken. Der Knopf Vierfach an/aus schaltet zwei weitere Spiegelbilder unten dazu (920 - mouseY). Die Farbe wechselt mit der Zeit: farbe zählt bei jedem Bild um 1 hoch und springt nach 255 wieder auf 0.
   Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Male auf einer Seite und schalte Vierfach an.
-  Benoetiges Vorwissen: Level m5t4_1, m5t4_2 (Pinsel, Loeschen), Thema 3 (frameCount, %)
+  Benoetiges Vorwissen: Level m5t4_1, m5t4_2 (Pinsel, Stempel), Thema 1 (Knöpfe)
   =============================================
  
 `,
@@ -915,9 +915,9 @@
   Thema:          5 - Party-Maschine (Boss-Vorstufe 1)
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       Zwei Kreise fliegen durchs Bild: x1 = x1 + richtungX1 * tempo. Die Richtung bestimmt, wohin der Kreis fliegt, der Regler bestimmt tempo. Am Rand zeigt die Richtung wieder ins Bild, z. B. if (x1 > 740) { richtungX1 = -1; }. Bei tempo 0 steht alles still.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Schiebe den Regler ganz nach links und ganz nach rechts.
-  Benoetiges Vorwissen: Thema 2 (Regler), Modul 4 (Fliegende Kreise)
+  Lernziel:       Zwei Regler, zwei Richtungen: reglerX liefert speedX, reglerY liefert speedY. Der Ball bewegt sich mit x = x + richtungX * speedX und prallt an den Rändern ab. Weil draw() keinen Hintergrund malt, bleibt seine bunte Spur liegen - so siehst du genau, was jeder Regler macht. Der Knopf Neu malt alles zu und setzt den Ball in die Mitte.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Stelle einen Regler auf 0 und beobachte die Spur. Klicke dann auf Neu und probiere andere Werte.
+  Benoetiges Vorwissen: Thema 2 (Regler), Thema 4 (Malen ohne Hintergrund), Modul 4 (Fliegende Kreise)
   =============================================
  
 `,
@@ -927,9 +927,9 @@
   Thema:          5 - Party-Maschine (Boss-Vorstufe 2)
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Der Knopf Party schaltet party um: Ist sie true, wird sie false, sonst true (if und else). Im Party-Modus bekommen die Kreise jedes Bild neue Zufallsfarben, der Hintergrund alle 20 Bilder (frameCount % 20 == 0).
+  Lernziel:       Der Knopf Party schaltet party um: Ist sie true, wird sie false, sonst true (if und else). Im Party-Modus bekommen die Kreise jedes Bild neue Zufallsfarben. Für den Hintergrund zählt zaehler die Bilder: Ist zaehler größer als 20, gibt es eine neue Farbe und zaehler beginnt wieder bei 0.
   Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Schalte die Party an und aus und ändere das Tempo.
-  Benoetiges Vorwissen: Level m5t5_1 (Kreise mit Regler), Thema 3 (frameCount, %)
+  Benoetiges Vorwissen: Level m5t5_1 (Bewegung mit Richtung und Tempo), Thema 1 (Knöpfe)
   =============================================
  
 `,
@@ -960,12 +960,12 @@
   "m6t1_2": ` 
   =============================================
   Modul:          6
-  Thema:          1 - Kreisreihe: wachsende Kreise
+  Thema:          1 - Kreisreihe: Wettrennen
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Mit i kannst du in jeder Rechnung arbeiten: groesse = 20 + i * 6 macht jeden Kreis 6 Pixel größer als den davor, y = 600 - i * 45 schiebt ihn ein Stück nach oben. So entsteht eine Treppe aus Kreisen.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Probiere danach andere Zahlen statt 6 und 45 aus.
-  Benoetiges Vorwissen: Level m6t1_1 (for-Schleife)
+  Lernziel:       Zehn Kreise fahren ein Rennen. zeit = zeit + 1 zählt bei jedem Bild eins hoch. tempo = 1 + i * 0.5 gibt jedem Kreis ein eigenes Tempo: Kreis 0 fährt langsam, Kreis 9 schnell. Neu ist %, der Rest beim Teilen: (zeit * tempo) % 900 wächst bis kurz vor 900 und fängt dann wieder bei 0 an - so kommt jeder Kreis links wieder herein.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Welcher Kreis ist am schnellsten? Ändere danach die 0.5 in tempo = 1 + i * 0.5.
+  Benoetiges Vorwissen: Level m6t1_1 (for-Schleife, Rechnen mit i)
   =============================================
  
 `,
@@ -975,152 +975,152 @@
   Thema:          1 - Kreisreihe: Lauflicht
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Farbverlauf: blau = 30 + i * 25 macht die Kreise von links nach rechts heller. aktiv = int(frameCount / 10) % 10 zählt alle 10 Bilder eins weiter und beginnt nach 9 wieder bei 0. Ein if in der Schleife prüft i == aktiv - nur dieser Kreis wird groß und gelb.
+  Lernziel:       Farbverlauf: blau = 30 + i * 25 macht die Kreise von links nach rechts heller. aktiv = int(zeit / 10) % 10 zählt alle 10 Bilder eins weiter und beginnt nach 9 wieder bei 0. Ein if in der Schleife prüft i == aktiv - nur dieser Kreis wird groß und gelb.
   Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mach das Lauflicht danach schneller oder langsamer.
-  Benoetiges Vorwissen: Level m6t1_1, m6t1_2 (Schleife, Rechnen mit i), frameCount und %
+  Benoetiges Vorwissen: Level m6t1_1, m6t1_2 (Schleife, zeit, %)
   =============================================
  
 `,
   "m6t2_1": ` 
   =============================================
   Modul:          6
-  Thema:          2 - Zielscheibe: Ringe
+  Thema:          2 - Linien-Kunst: Fächer
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       Die Schleife zeichnet 10 Kreise übereinander in die Mitte. groesse = 700 - i * 70 macht jeden Kreis 70 Pixel kleiner. Der größte Kreis muss zuerst kommen, sonst verdeckt er alle kleinen. gruen = i * 25 färbt die Ringe von Rot nach Gelb.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Was passiert, wenn du groesse = 70 + i * 70 schreibst?
-  Benoetiges Vorwissen: Thema 1 (for-Schleife, Rechnen mit i)
+  Lernziel:       line(x1, y1, x2, y2) zeichnet eine Linie von Punkt 1 nach Punkt 2. Alle 21 Linien enden oben bei x = i * 40, also bei 0, 40, 80, ... 800. Sie starten alle unten bei startX - und startX fährt hin und her wie ein Ball, der an den Rändern abprallt. So schwingt der ganze Fächer.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach das Tempo und die Farben.
+  Benoetiges Vorwissen: Thema 1 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen mit ||)
   =============================================
  
 `,
   "m6t2_2": ` 
   =============================================
   Modul:          6
-  Thema:          2 - Zielscheibe: Muster
+  Thema:          2 - Linien-Kunst: zur Maus
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       i % 2 ist der Rest beim Teilen durch 2: 0 bei geraden Zahlen (0, 2, 4, ...), 1 bei ungeraden. Mit if (i % 2 == 0) bekommen die geraden Ringe die Farbe, die ungeraden werden weiß. Ein Mausklick wählt mit random() eine neue Farbe.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Klicke mehrmals in das Bild.
-  Benoetiges Vorwissen: Level m6t2_1 (Ringe), Modul 3 (mousePressed)
+  Lernziel:       Statt eines festen Punkts benutzt jede Linie mouseX und mouseY als Ende. In einem Durchgang der Schleife werden zwei Linien gezeichnet: eine vom oberen Rand und eine vom unteren Rand. Bewegst du die Maus, drehen sich alle 42 Linien mit.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus über das Bild.
+  Benoetiges Vorwissen: Level m6t2_1 (Fächer), Modul 3 (mouseX, mouseY)
   =============================================
  
 `,
   "m6t2_3": ` 
   =============================================
   Modul:          6
-  Thema:          2 - Zielscheibe: pulsierende Ringe
+  Thema:          2 - Linien-Kunst: Fadenbild
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       wachsen = frameCount * 2 % 140 zählt von 0 bis 138 und springt dann wieder auf 0. Jeder Ring wird um wachsen größer: groesse = 700 - i * 70 + wachsen. Nach 140 Pixeln ist jeder Ring so groß wie der Ring zwei Plätze weiter außen - darum sieht man den Sprung nicht, und die Ringe wandern endlos nach außen.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Klicke für eine neue Farbe. Was passiert, wenn du % 140 in % 70 änderst?
-  Benoetiges Vorwissen: Level m6t2_1, m6t2_2 (Ringe, Muster), frameCount und %
+  Lernziel:       Ein Fadenbild aus geraden Linien, das du mit der Maus biegst. t = i / anzahl wächst in kleinen Schritten von 0 bis 1. Damit wandert ein Punkt von jeder Ecke zur Maus (links = mouseX * t) und ein zweiter Punkt von der Maus zur nächsten Ecke. Jede Linie verbindet zwei solche Punkte - zusammen bilden die geraden Linien vier Kurven. m und w ändern anzahl, f wählt neue Farben.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Biege die Kurven mit der Maus und drücke m, w und f.
+  Benoetiges Vorwissen: Level m6t2_1, m6t2_2 (Linien mit i), Modul 4 (keyPressed, key)
   =============================================
  
 `,
   "m6t3_1": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Sternenhimmel: hundert Sterne
+  Thema:          3 - Zielscheibe: fliegende Ringe
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       Die Schleife läuft 100 Mal und setzt jeden Stern mit random() an eine zufällige Stelle. Weil draw() immer wieder läuft, würden die Sterne ständig springen. randomSeed(42) am Anfang von draw() sorgt dafür, dass random() bei jedem Bild dieselben Zahlen liefert - so bleiben die Sterne stehen. groesse = 3 + i % 4 * 2 ergibt vier Sterngrößen.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Lösche danach randomSeed(42) und schau, was passiert. Probiere auch eine andere Zahl als 42.
-  Benoetiges Vorwissen: Thema 1 und 2 (for-Schleife, %), Modul 2 (random)
+  Lernziel:       Die Schleife zeichnet 10 Kreise übereinander: groesse = 360 - i * 36 macht jeden Kreis 36 Pixel kleiner. Der größte Kreis muss zuerst kommen, sonst verdeckt er alle kleinen. gruen = i * 25 färbt die Ringe von Rot nach Gelb. Alle Kreise haben die Mitte x, y - darum fliegt die ganze Zielscheibe mit und prallt an den Rändern ab.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Was passiert, wenn du groesse = 36 + i * 36 schreibst?
+  Benoetiges Vorwissen: Thema 1 und 2 (for-Schleife, Rechnen mit i), Modul 2 und 3 (abprallen)
   =============================================
  
 `,
   "m6t3_2": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Sternenhimmel: Funkeln
+  Thema:          3 - Zielscheibe: Maus gedrückt
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Jeder Stern bekommt eine zufällige Größe (random(2, 6)). Zufälliges Funkeln geht nicht, weil randomSeed() bei jedem Bild dieselben Zahlen liefert. Darum rechnet funkeln = (frameCount + i * 7) % 60: Durch i * 7 ist der Wert bei jedem Stern anders. Ist funkeln kleiner als 8, wird der Stern kurz groß und gelb - so funkeln die Sterne nacheinander.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach die 7 und die 60 und beobachte das Funkeln.
-  Benoetiges Vorwissen: Level m6t3_1 (randomSeed)
+  Lernziel:       mouseIsPressed ist wahr, solange eine Maustaste gedrückt ist. Dann wird abstand größer und die Ringe rücken auseinander, beim Loslassen wieder zusammen. i % 2 ist 0 bei geraden i und 1 bei ungeraden - so wechseln sich zwei Farben ab. Beim Drücken wandern die Farben durch die Ringe, weil zeit und i in die Farbe eingerechnet werden.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Halte die Maustaste gedrückt und lass wieder los.
+  Benoetiges Vorwissen: Level m6t3_1 (Ringe), Thema 1 (zeit, %)
   =============================================
  
 `,
   "m6t3_3": ` 
   =============================================
   Modul:          6
-  Thema:          3 - Sternenhimmel: Raketenflug
+  Thema:          3 - Zielscheibe: Tunnel
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Die Rakete aus Modul 4 fliegt durch den Sternenhimmel. tempo = 1 + i % 3 gibt jedem Stern das Tempo 1, 2 oder 3. y = (random(0, 800) + frameCount * tempo) % 800 lässt die Sterne nach unten ziehen, und % 800 bringt sie unten raus wieder oben rein. Schnelle Sterne sind größer - so wirken sie näher.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Fliege mit den Pfeiltasten durch die Sterne.
-  Benoetiges Vorwissen: Level m6t3_1, m6t3_2, Modul 4 (Rakete, keyIsDown)
+  Lernziel:       Die Ringe wandern nach außen: wachsen wird bei jedem Bild um tempo größer und springt nach 140 wieder zurück. 140 sind genau zwei Ringe, darum sieht man den Sprung nicht. Kleine Ringe rutschen zur Maus, große bleiben in der Mitte - so schaust du in einen Tunnel. Mit gedrückter Maus wird tempo größer, die Leertaste wählt eine neue Farbe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus, halte sie gedrückt und drücke die Leertaste.
+  Benoetiges Vorwissen: Level m6t3_1, m6t3_2 (Ringe, mouseIsPressed)
   =============================================
  
 `,
   "m6t4_1": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Linien-Kunst: Fächer
+  Thema:          4 - Muster in Bewegung: Kette
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       line(x1, y1, x2, y2) zeichnet eine Linie von Punkt 1 nach Punkt 2. Alle 21 Linien starten unten in der Mitte bei x = 400 und y = 760. Ihr Ende liegt oben bei x = i * 40, also bei 0, 40, 80, ... 800. Der Farbverlauf kommt von rot = 255 - i * 12 und blau = i * 12.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Lass danach alle Linien oben links in der Ecke starten.
-  Benoetiges Vorwissen: Thema 1 (for-Schleife, Rechnen mit i), Modul 1 (line, stroke)
+  Lernziel:       Eine Kette aus Kreisen rutscht nach links: x = i * 80 + verschiebung, und verschiebung wird bei jedem Bild kleiner. Ist sie kleiner als -80, springt sie um genau einen Abstand (80) zurück. Weil alle Kreise gleich aussehen, merkt man den Sprung nicht - die Kette läuft endlos.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mach die Kette danach schneller.
+  Benoetiges Vorwissen: Thema 1 (for-Schleife, Rechnen mit i)
   =============================================
  
 `,
   "m6t4_2": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Linien-Kunst: zur Maus
+  Thema:          4 - Muster in Bewegung: zwei Richtungen
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Statt eines festen Punkts benutzt jede Linie mouseX und mouseY als Ende. In einem Durchgang der Schleife werden zwei Linien gezeichnet: eine vom oberen Rand und eine vom unteren Rand. Bewegst du die Maus, drehen sich alle 42 Linien mit.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus über das Bild.
-  Benoetiges Vorwissen: Level m6t4_1 (Fächer), Modul 3 (mouseX, mouseY)
+  Lernziel:       Jede Kette hat ihre eigene Variable: kette1X wird kleiner (nach links), kette2X wird größer (nach rechts). Mit i % 2 wechseln sich in jeder Kette zwei Farben ab. Darum springen die Ketten jetzt um zwei Abstände (160) zurück - sonst würden die Farben beim Sprung tauschen.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Füge danach eine dritte Kette hinzu.
+  Benoetiges Vorwissen: Level m6t4_1 (Kette), Thema 3 (i % 2)
   =============================================
  
 `,
   "m6t4_3": ` 
   =============================================
   Modul:          6
-  Thema:          4 - Linien-Kunst: Fadenbild
+  Thema:          4 - Muster in Bewegung: Steuerung
   Level:          3
   Boss-Level:     Nein
-  Lernziel:       Bei einem Fadenbild verbindet jede gerade Linie einen Punkt auf einem Rand mit einem Punkt auf dem nächsten Rand: line(0, a, a, 800) geht vom linken zum unteren Rand. Wächst a, rutscht ein Ende nach unten und das andere nach rechts - zusammen ergeben die geraden Linien eine Kurve. Vier solche Linien pro Durchgang füllen alle vier Ecken. rot = (i * 12 + frameCount * 2) % 255 lässt die Farben wandern.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Nimm danach 41 Linien mit 20 Pixeln Abstand statt 21 Linien mit 40 Pixeln.
-  Benoetiges Vorwissen: Level m6t4_1, m6t4_2 (Linien mit i), frameCount und %
+  Lernziel:       Die Maus steuert die Ketten: tempo = (mouseX - 400) / 40 ist links von der Mitte negativ und rechts positiv. Kette 1 fährt mit tempo, Kette 2 andersherum. mouseY bestimmt, wie weit die Ketten auseinander sind. dist() misst für jeden Kreis den Abstand zur Maus: Nahe Kreise werden größer wie unter einer Lupe. Ein Klick wählt neue Farben.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Fahre mit der Maus über das Bild und klicke.
+  Benoetiges Vorwissen: Level m6t4_1, m6t4_2 (Ketten), Modul 3 (dist, mousePressed)
   =============================================
  
 `,
   "m6t5_1": ` 
   =============================================
   Modul:          6
-  Thema:          5 - Stadt bei Nacht (Boss-Vorstufe 1)
+  Thema:          5 - Gitter (Boss-Vorstufe 1)
   Level:          1
   Boss-Level:     Nein
-  Lernziel:       Die Schleife baut 8 Häuser nebeneinander: x = 5 + i * 100. Jedes Haus bekommt mit random() eine eigene Höhe und Farbe. Damit die Häuser nicht bei jedem Bild springen, steht randomSeed(7) vor der Schleife. Die Fenster werden von x und y aus berechnet, darum sitzen sie in jedem Haus oben.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Probiere andere Zahlen in randomSeed() aus - jede Zahl baut eine andere Stadt.
-  Benoetiges Vorwissen: Thema 1 (Rechnen mit i), Thema 3 (randomSeed)
+  Lernziel:       Neu: eine Schleife in einer Schleife. Die äußere Schleife geht mit x von Spalte zu Spalte. Für jeden Schritt von x läuft die innere Schleife einmal ganz durch und zeichnet mit y alle Kreise dieser Spalte von oben nach unten. So entstehen 9 mal 9 = 81 Kreise. Die Farbe kommt aus x und y, die Größe aus mouseX.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus nach links und rechts. Ändere danach die 80 in beiden Schleifen.
+  Benoetiges Vorwissen: Thema 1 bis 4 (for-Schleifen)
   =============================================
  
 `,
   "m6t5_2": ` 
   =============================================
   Modul:          6
-  Thema:          5 - Stadt bei Nacht (Boss-Vorstufe 2)
+  Thema:          5 - Gitter (Boss-Vorstufe 2)
   Level:          2
   Boss-Level:     Nein
-  Lernziel:       Eine zweite Schleife zeichnet 80 Sterne, dazu kommt ein Mond: Ein Kreis in Himmelfarbe macht aus dem gelben Kreis eine Sichel. Weil die Sterne auch random() benutzen, steht vor den Häusern noch einmal randomSeed(7) - so sieht die Stadt aus wie in Level 1. licht = int(frameCount / 60) zählt jede Sekunde eins weiter, und if ((i + licht) % 3 == 0) schaltet in jedem dritten Haus das Licht aus.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Warte ein paar Sekunden und schau auf die Fenster.
-  Benoetiges Vorwissen: Level m6t5_1 (Häuserreihe), Thema 3 (Sterne)
+  Lernziel:       Ein Ringgitter: x und y laufen in 30er-Schritten bis 830, die Ringe sind aber 50 Pixel groß - darum überlappen sie und bilden ein Muster. Jeder Ring bekommt bei jedem Bild drei neue Zufallszahlen als Farbe. background() steht nur in setup(), und die vierte Zahl in stroke() macht die Farbe halb durchsichtig: Die Farben mischen sich, und das Bild flimmert ruhig.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach die 30 und die 50 und schau, wie sich das Muster verändert.
+  Benoetiges Vorwissen: Level m6t5_1 (Schleife in Schleife), Modul 2 (random)
   =============================================
  
 `,
   "m6t5_3": ` 
   =============================================
   Modul:          6
-  Thema:          5 - Stadt bei Nacht
+  Thema:          5 - Gitter
   Level:          3 - BOSS-LEVEL
   Boss-Level:     JA
-  Lernziel:       Alles aus Modul 6: Der Regler (createSlider) bestimmt mit hell die Himmelsfarbe. Ist hell kleiner als 120, ist es Nacht: Sterne, Mond, Licht in den Fenstern und Scheinwerfer. Sonst scheint die Sonne. Vier Autos fahren ohne eigene Variablen: x = (frameCount * 3 + i * 250) % 1000 - 100 berechnet die Position aus i und frameCount. Gerade i fahren unten nach rechts, ungerade i oben nach links.
-  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Schiebe den Regler zwischen Tag und Nacht hin und her.
+  Lernziel:       Alles aus Modul 6: Zwei Schleifen bauen das Ringgitter. Für jeden Ring misst dist(x, y, mouseX, mouseY) den Abstand zur Maus. Nahe Ringe werden größer, und die Farbe hängt vom Abstand ab: nah rot, weit weg blau. Ein Klick schaltet glitzer an und aus - dann bekommen die Ringe nahe der Maus bei jedem Bild Zufallsfarben. Die Tasten 1, 2 und 3 ändern raster, den Abstand der Ringe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Bewege die Maus über das Gitter, klicke und drücke 1, 2 und 3.
   Benoetiges Vorwissen: Alles aus Modul 6
   =============================================
  
@@ -1560,8 +1560,8 @@ Prior knowledge: Everything from modules 1 to 4 (variables, random(), mousePress
 Topic: 1 - Buttons: choosing a shape
 Level: 2
 Boss level: No
-Learning goal: Three buttons, three functions of your own: each one sets the variable form ("shape") to a text, for example form = "rechteck" ("rectangle"), and picks a new color. In draw() a chain of if, else if and else decides which shape is drawn at the mouse.
-Task: Recreate what you see in the preview. Choose a shape with the buttons and move the mouse.
+Learning goal: Three buttons, three functions of your own: each one sets the variable form ("shape") to a text, for example form = "rechteck" ("rectangle"), and picks a new color. In draw() a chain of if, else if and else decides which shape is drawn. A click on the canvas calls mousePressed() and sets formX and formY to the mouse - but only if mouseY > 100, so that a click on a button does not move the shape.
+Task: Recreate what you see in the preview. Choose a shape with the buttons and click on the canvas.
 Prior knowledge: Level m5t1_1 (createButton, mousePressed), module 3 (else if)`,
   "m5t1_3": `Module: 5
 Topic: 1 - Buttons: moods
@@ -1581,7 +1581,7 @@ Prior knowledge: Topic 1 (createButton, position)`,
 Topic: 2 - Sliders: color mixer
 Level: 2
 Boss level: No
-Learning goal: Three sliders from 0 to 255 give rot, gruen and blau ("red", "green", "blue"). fill(rot, gruen, blau) mixes the color of the big circle from them. Next to each slider, text() shows the number and a small circle shows that single part of the color.
+Learning goal: Three sliders from 0 to 255 give rot, gruen and blau ("red", "green", "blue"). fill(rot, gruen, blau) mixes the color of the big circle from them. Next to each slider its name is shown, and a small circle shows that single part of the color.
 Task: Recreate what you see in the preview. Mix yellow, purple and white.
 Prior knowledge: Level m5t2_1 (createSlider, value), module 1 (RGB colors)`,
   "m5t2_3": `Module: 5
@@ -1592,26 +1592,26 @@ Learning goal: Two sliders set tempo and flamme ("speed", "flame"), the Start bu
 Task: Recreate what you see in the preview. Set the sliders and click Start. Also change the sliders during the flight.
 Prior knowledge: Levels m5t2_1, m5t2_2 (sliders), module 4 (rocket launch, true / false)`,
   "m5t3_1": `Module: 5
-Topic: 3 - Time: blinking light
+Topic: 3 - New elements: color picker
 Level: 1
 Boss level: No
-Learning goal: frameCount counts the frames since the start: about 60 per second. % is the remainder of a division: frameCount % 60 runs from 0 to 59 again and again. With if (frameCount % 60 < 30) the light is on for half a second and off for half a second.
-Task: Recreate what you see in the preview. Watch the numbers at the top and the two lights.
-Prior knowledge: Module 3 (if, else)`,
+Learning goal: createColorPicker("#ff8800") creates a color picker with orange as the start color. farbwaehler.color() gives the chosen color, and fill() paints the fish with it (farbwaehler = "color picker"). The fish swims back and forth: richtung ("direction") is 1 or -1 and also turns the tail and the eye around. While the mouse is pressed, it swims to the height of the mouse.
+Task: Recreate what you see in the preview. Choose a color for the fish and click into the water.
+Prior knowledge: Topics 1 and 2 (buttons, sliders), module 3 (mouseIsPressed)`,
   "m5t3_2": `Module: 5
-Topic: 3 - Time: traffic light
+Topic: 3 - New elements: checkboxes
 Level: 2
 Boss level: No
-Learning goal: zeit = frameCount % 300 (zeit = "time") counts from 0 to 299 and then starts again. A chain of else if splits up the time: below 120 red, then yellow, then green and yellow again. The car drives on green - or when it is not right in front of the stop line (||).
-Task: Recreate what you see in the preview. Watch when the car stops.
-Prior knowledge: Level m5t3_1 (frameCount, %), module 3 (else if, ||)`,
+Learning goal: createCheckbox("Spuren", false) creates a checkbox ("Spuren" = "trails"), without a tick at the start. schalterSpuren.checked() is true when the box is ticked. Without a tick, draw() paints the background in every frame, with a tick it does not - the circle leaves a trail. The second checkbox Bunt ("colorful") gives the circle a random color in every frame.
+Task: Recreate what you see in the preview. Tick and untick Spuren and Bunt.
+Prior knowledge: Level m5t3_1 (color picker), module 4 (flying circles, ||)`,
   "m5t3_3": `Module: 5
-Topic: 3 - Time: countdown
+Topic: 3 - New elements: dropdown list
 Level: 3
 Boss level: No
-Learning goal: Every 60 frames, so every second, zahl ("number") gets 1 smaller: if (frameCount % 60 == 0 && zahl > 0). At 0 the rocket launches and the flame flickers. The stars blink with frameCount % 40. The Neustart button ("restart") resets zahl and raketeY.
-Task: Recreate what you see in the preview. Wait until 0 and then click Neustart.
-Prior knowledge: Levels m5t3_1, m5t3_2 (frameCount, %), topic 1 (buttons)`,
+Learning goal: createSelect() creates a dropdown list, auswahl.option("Zittern") adds a line ("Zittern" = "shaking"). auswahl.value() is the text of the chosen line - a chain of if, else if and else uses it to choose the movement: bouncing, shaking or flying to the mouse. The color picker from level 1 colors the circle.
+Task: Recreate what you see in the preview. Try out all three movements and change the color.
+Prior knowledge: Levels m5t3_1, m5t3_2 (color picker, checkboxes), module 3 (else if)`,
   "m5t4_1": `Module: 5
 Topic: 4 - Paint workshop: brush
 Level: 1
@@ -1620,33 +1620,33 @@ Learning goal: background() is only in setup(), so everything you paint stays on
 Task: Recreate what you see in the preview. Paint while holding the mouse button and change the brush size.
 Prior knowledge: Topic 2 (sliders), module 3 (mouseIsPressed), module 4 (painting with keys)`,
   "m5t4_2": `Module: 5
-Topic: 4 - Paint workshop: color buttons
+Topic: 4 - Paint workshop: stamps
 Level: 2
 Boss level: No
-Learning goal: The buttons Rot, Gelb and Blau ("red", "yellow", "blue") set rot, gruen and blau, Zufall ("random") picks a random color. The Loeschen button ("clear") calls loeschen(): background() paints over everything and the picture is empty again. The bar at the top shows the brush in the current color and size.
-Task: Recreate what you see in the preview. Paint a picture in several colors and then clear it.
-Prior knowledge: Level m5t4_1 (brush), topic 1 (buttons)`,
+Learning goal: Three buttons choose the stamp: Blume, Haus or Ballon ("flower", "house", "balloon"). A click below the bar calls mousePressed() and sets a stamp at the mouse, each time in a new random color. The slider sets the size g - all parts of the stamp are calculated with g, for example ellipse(mouseX - g / 4, mouseY, g / 2, g / 2). Because background() is only in setup(), all stamps stay on the canvas.
+Task: Recreate what you see in the preview. Choose a stamp, set the size and click on the canvas.
+Prior knowledge: Level m5t4_1 (brush), topic 1 (buttons), module 3 (mousePressed())`,
   "m5t4_3": `Module: 5
 Topic: 4 - Paint workshop: mirror painting
 Level: 3
 Boss level: No
-Learning goal: Every dot is painted twice: at mouseX and at 800 - mouseX - as far from the right edge as the mouse is from the left one. The button Vierfach an/aus ("four times on/off") adds two more mirror images at the bottom (920 - mouseY). The color changes over time because frameCount % 255 runs from 0 to 254 again and again.
+Learning goal: Every dot is painted twice: at mouseX and at 800 - mouseX - as far from the right edge as the mouse is from the left one. The button Vierfach an/aus ("four times on/off") adds two more mirror images at the bottom (920 - mouseY). The color changes over time: farbe ("color") counts up by 1 in every frame and jumps back to 0 after 255.
 Task: Recreate what you see in the preview. Paint on one side and turn on Vierfach.
-Prior knowledge: Levels m5t4_1, m5t4_2 (brush, clearing), topic 3 (frameCount, %)`,
+Prior knowledge: Levels m5t4_1, m5t4_2 (brush, stamps), topic 1 (buttons)`,
   "m5t5_1": `Module: 5
 Topic: 5 - Party machine (boss warm-up 1)
 Level: 1
 Boss level: No
-Learning goal: Two circles fly across the canvas: x1 = x1 + richtungX1 * tempo. The direction, richtung, decides where the circle flies, the slider decides tempo ("speed"). At the edge, the direction points back into the canvas, for example if (x1 > 740) { richtungX1 = -1; }. At tempo 0 everything stands still.
-Task: Recreate what you see in the preview. Move the slider all the way to the left and all the way to the right.
-Prior knowledge: Topic 2 (sliders), module 4 (flying circles)`,
+Learning goal: Two sliders, two directions: reglerX gives speedX, reglerY gives speedY. The ball moves with x = x + richtungX * speedX and bounces off the edges. Because draw() paints no background, its colorful trail stays on the canvas - so you see exactly what each slider does. The Neu button ("new") paints over everything and puts the ball back in the middle.
+Task: Recreate what you see in the preview. Set one slider to 0 and watch the trail. Then click Neu and try other values.
+Prior knowledge: Topic 2 (sliders), topic 4 (painting without a background), module 4 (flying circles)`,
   "m5t5_2": `Module: 5
 Topic: 5 - Party machine (boss warm-up 2)
 Level: 2
 Boss level: No
-Learning goal: The Party button switches party: if it is true, it becomes false, otherwise true (if and else). In party mode the circles get new random colors in every frame, the background every 20 frames (frameCount % 20 == 0).
+Learning goal: The Party button switches party: if it is true, it becomes false, otherwise true (if and else). In party mode the circles get new random colors in every frame. For the background, zaehler ("counter") counts the frames: when zaehler is bigger than 20, there is a new color and zaehler starts at 0 again.
 Task: Recreate what you see in the preview. Turn the party on and off and change the speed.
-Prior knowledge: Level m5t5_1 (circles with slider), topic 3 (frameCount, %)`,
+Prior knowledge: Level m5t5_1 (movement with direction and speed), topic 1 (buttons)`,
   "m5t5_3": `Module: 5
 Topic: 5 - Party machine
 Level: 3 - BOSS LEVEL
@@ -1662,101 +1662,101 @@ Learning goal: A for loop repeats code. for (let i = 0; i < 10; i = i + 1) { ...
 Task: Recreate what you see in the preview. Then change the 10 in i < 10 and the 80 in x = 40 + i * 80.
 Prior knowledge: Everything from modules 1 to 5 (variables, ellipse, text)`,
   "m6t1_2": `Module: 6
-Topic: 1 - Row of circles: growing circles
+Topic: 1 - Row of circles: race
 Level: 2
 Boss level: No
-Learning goal: You can use i in any calculation: groesse = 20 + i * 6 (groesse = "size") makes every circle 6 pixels bigger than the one before, and y = 600 - i * 45 moves it up a bit. This creates a staircase of circles.
-Task: Recreate what you see in the preview. Then try other numbers instead of 6 and 45.
-Prior knowledge: Level m6t1_1 (for loop)`,
+Learning goal: Ten circles run a race. zeit = zeit + 1 (zeit = "time") counts up by one in every frame. tempo = 1 + i * 0.5 (tempo = "speed") gives every circle its own speed: circle 0 is slow, circle 9 is fast. New is %, the remainder of a division: (zeit * tempo) % 900 grows to just below 900 and then starts at 0 again - so every circle comes back in on the left.
+Task: Recreate what you see in the preview. Which circle is the fastest? Then change the 0.5 in tempo = 1 + i * 0.5.
+Prior knowledge: Level m6t1_1 (for loop, calculating with i)`,
   "m6t1_3": `Module: 6
 Topic: 1 - Row of circles: running light
 Level: 3
 Boss level: No
-Learning goal: Color gradient: blau = 30 + i * 25 (blau = "blue") makes the circles lighter from left to right. aktiv = int(frameCount / 10) % 10 (aktiv = "active") counts up by one every 10 frames and starts at 0 again after 9. An if inside the loop checks i == aktiv - only this circle becomes big and yellow.
+Learning goal: Color gradient: blau = 30 + i * 25 (blau = "blue") makes the circles lighter from left to right. aktiv = int(zeit / 10) % 10 (aktiv = "active") counts up by one every 10 frames and starts at 0 again after 9. An if inside the loop checks i == aktiv - only this circle becomes big and yellow.
 Task: Recreate what you see in the preview. Then make the running light faster or slower.
-Prior knowledge: Levels m6t1_1, m6t1_2 (loop, calculating with i), frameCount and %`,
+Prior knowledge: Levels m6t1_1, m6t1_2 (loop, zeit, %)`,
   "m6t2_1": `Module: 6
-Topic: 2 - Target: rings
+Topic: 2 - Line art: fan
 Level: 1
 Boss level: No
-Learning goal: The loop draws 10 circles on top of each other in the middle. groesse = 700 - i * 70 makes every circle 70 pixels smaller. The biggest circle has to come first, otherwise it covers all the small ones. gruen = i * 25 (gruen = "green") colors the rings from red to yellow.
-Task: Recreate what you see in the preview. What happens if you write groesse = 70 + i * 70?
-Prior knowledge: Topic 1 (for loop, calculating with i)`,
+Learning goal: line(x1, y1, x2, y2) draws a line from point 1 to point 2. All 21 lines end at the top at x = i * 40, so at 0, 40, 80, ... 800. They all start at the bottom at startX - and startX moves back and forth like a ball that bounces off the edges. That is how the whole fan swings.
+Task: Recreate what you see in the preview. Then change the speed and the colors.
+Prior knowledge: Topic 1 (for loop, calculating with i), modules 2 and 3 (bouncing with ||)`,
   "m6t2_2": `Module: 6
-Topic: 2 - Target: pattern
-Level: 2
-Boss level: No
-Learning goal: i % 2 is the remainder when dividing by 2: 0 for even numbers (0, 2, 4, ...), 1 for odd ones. With if (i % 2 == 0) the even rings get the color and the odd ones become white. A mouse click picks a new color with random().
-Task: Recreate what you see in the preview. Click into the picture several times.
-Prior knowledge: Level m6t2_1 (rings), module 3 (mousePressed)`,
-  "m6t2_3": `Module: 6
-Topic: 2 - Target: pulsing rings
-Level: 3
-Boss level: No
-Learning goal: wachsen = frameCount * 2 % 140 (wachsen = "grow") counts from 0 to 138 and then jumps back to 0. Every ring gets bigger by wachsen: groesse = 700 - i * 70 + wachsen. After 140 pixels every ring is as big as the ring two places further out - that is why you do not see the jump, and the rings move outwards forever.
-Task: Recreate what you see in the preview. Click for a new color. What happens if you change % 140 to % 70?
-Prior knowledge: Levels m6t2_1, m6t2_2 (rings, pattern), frameCount and %`,
-  "m6t3_1": `Module: 6
-Topic: 3 - Starry sky: a hundred stars
-Level: 1
-Boss level: No
-Learning goal: The loop runs 100 times and puts every star at a random place with random(). Because draw() runs again and again, the stars would jump all the time. randomSeed(42) at the beginning of draw() makes random() give the same numbers in every frame - so the stars stay where they are. groesse = 3 + i % 4 * 2 gives four star sizes.
-Task: Recreate what you see in the preview. Then delete randomSeed(42) and see what happens. Also try a different number than 42.
-Prior knowledge: Topics 1 and 2 (for loop, %), module 2 (random)`,
-  "m6t3_2": `Module: 6
-Topic: 3 - Starry sky: twinkling
-Level: 2
-Boss level: No
-Learning goal: Every star gets a random size (random(2, 6)). Random twinkling does not work, because randomSeed() gives the same numbers in every frame. That is why funkeln = (frameCount + i * 7) % 60 (funkeln = "twinkle") is calculated: because of i * 7 the value is different for every star. If funkeln is smaller than 8, the star becomes big and yellow for a moment - so the stars twinkle one after the other.
-Task: Recreate what you see in the preview. Then change the 7 and the 60 and watch the twinkling.
-Prior knowledge: Level m6t3_1 (randomSeed)`,
-  "m6t3_3": `Module: 6
-Topic: 3 - Starry sky: rocket flight
-Level: 3
-Boss level: No
-Learning goal: The rocket from module 4 flies through the starry sky. tempo = 1 + i % 3 (tempo = "speed") gives every star the speed 1, 2 or 3. y = (random(0, 800) + frameCount * tempo) % 800 makes the stars move down, and % 800 brings them back in at the top when they leave the bottom. Fast stars are bigger - so they look closer.
-Task: Recreate what you see in the preview. Fly through the stars with the arrow keys.
-Prior knowledge: Levels m6t3_1, m6t3_2, module 4 (rocket, keyIsDown)`,
-  "m6t4_1": `Module: 6
-Topic: 4 - Line art: fan
-Level: 1
-Boss level: No
-Learning goal: line(x1, y1, x2, y2) draws a line from point 1 to point 2. All 21 lines start at the bottom in the middle at x = 400 and y = 760. Their end is at the top at x = i * 40, so at 0, 40, 80, ... 800. The color gradient comes from rot = 255 - i * 12 and blau = i * 12 (rot = "red", blau = "blue").
-Task: Recreate what you see in the preview. Then let all lines start in the top left corner.
-Prior knowledge: Topic 1 (for loop, calculating with i), module 1 (line, stroke)`,
-  "m6t4_2": `Module: 6
-Topic: 4 - Line art: to the mouse
+Topic: 2 - Line art: to the mouse
 Level: 2
 Boss level: No
 Learning goal: Instead of a fixed point, every line uses mouseX and mouseY as its end. In one round of the loop two lines are drawn: one from the top edge and one from the bottom edge. When you move the mouse, all 42 lines turn with it.
 Task: Recreate what you see in the preview. Move the mouse over the picture.
-Prior knowledge: Level m6t4_1 (fan), module 3 (mouseX, mouseY)`,
-  "m6t4_3": `Module: 6
-Topic: 4 - Line art: string art
+Prior knowledge: Level m6t2_1 (fan), module 3 (mouseX, mouseY)`,
+  "m6t2_3": `Module: 6
+Topic: 2 - Line art: string art
 Level: 3
 Boss level: No
-Learning goal: In string art every straight line connects a point on one edge with a point on the next edge: line(0, a, a, 800) goes from the left edge to the bottom edge. When a grows, one end slides down and the other one slides right - together the straight lines form a curve. Four such lines per round fill all four corners. rot = (i * 12 + frameCount * 2) % 255 makes the colors move.
-Task: Recreate what you see in the preview. Then use 41 lines 20 pixels apart instead of 21 lines 40 pixels apart.
-Prior knowledge: Levels m6t4_1, m6t4_2 (lines with i), frameCount and %`,
-  "m6t5_1": `Module: 6
-Topic: 5 - City at night (boss warm-up 1)
+Learning goal: String art made of straight lines that you bend with the mouse. t = i / anzahl (anzahl = "number") grows in small steps from 0 to 1. With it, one point moves from every corner to the mouse (links = mouseX * t, links = "left") and a second point moves from the mouse to the next corner. Every line connects two of these points - together the straight lines form four curves. m and w change anzahl, f picks new colors.
+Task: Recreate what you see in the preview. Bend the curves with the mouse and press m, w and f.
+Prior knowledge: Levels m6t2_1, m6t2_2 (lines with i), module 4 (keyPressed, key)`,
+  "m6t3_1": `Module: 6
+Topic: 3 - Target: flying rings
 Level: 1
 Boss level: No
-Learning goal: The loop builds 8 houses next to each other: x = 5 + i * 100. Every house gets its own height and color with random(). So that the houses do not jump in every frame, randomSeed(7) comes before the loop. The windows are calculated from x and y, so they sit at the top of every house.
-Task: Recreate what you see in the preview. Try other numbers in randomSeed() - every number builds a different city.
-Prior knowledge: Topic 1 (calculating with i), topic 3 (randomSeed)`,
-  "m6t5_2": `Module: 6
-Topic: 5 - City at night (boss warm-up 2)
+Learning goal: The loop draws 10 circles on top of each other: groesse = 360 - i * 36 (groesse = "size") makes every circle 36 pixels smaller. The biggest circle has to come first, otherwise it covers all the small ones. gruen = i * 25 (gruen = "green") colors the rings from red to yellow. All circles have the center x, y - that is why the whole target flies along and bounces off the edges.
+Task: Recreate what you see in the preview. What happens if you write groesse = 36 + i * 36?
+Prior knowledge: Topics 1 and 2 (for loop, calculating with i), modules 2 and 3 (bouncing)`,
+  "m6t3_2": `Module: 6
+Topic: 3 - Target: mouse pressed
 Level: 2
 Boss level: No
-Learning goal: A second loop draws 80 stars, and a moon is added: a circle in the sky color turns the yellow circle into a crescent. Because the stars also use random(), randomSeed(7) comes once more before the houses - so the city looks like in level 1. licht = int(frameCount / 60) (licht = "light") counts up by one every second, and if ((i + licht) % 3 == 0) switches off the light in every third house.
-Task: Recreate what you see in the preview. Wait a few seconds and watch the windows.
-Prior knowledge: Level m6t5_1 (row of houses), topic 3 (stars)`,
+Learning goal: mouseIsPressed is true as long as a mouse button is held down. Then abstand ("distance") gets bigger and the rings move apart, and when you let go they move together again. i % 2 is 0 for even i and 1 for odd i - so two colors take turns. While you press, the colors move through the rings, because zeit and i are part of the color calculation.
+Task: Recreate what you see in the preview. Hold the mouse button down and let go again.
+Prior knowledge: Level m6t3_1 (rings), topic 1 (zeit, %)`,
+  "m6t3_3": `Module: 6
+Topic: 3 - Target: tunnel
+Level: 3
+Boss level: No
+Learning goal: The rings move outwards: wachsen ("grow") gets bigger by tempo in every frame and jumps back after 140. 140 is exactly two rings, so you do not see the jump. Small rings slide towards the mouse, big ones stay in the middle - so you look into a tunnel. With the mouse pressed tempo gets bigger, and the space bar picks a new color.
+Task: Recreate what you see in the preview. Move the mouse, hold it down and press the space bar.
+Prior knowledge: Levels m6t3_1, m6t3_2 (rings, mouseIsPressed)`,
+  "m6t4_1": `Module: 6
+Topic: 4 - Moving patterns: chain
+Level: 1
+Boss level: No
+Learning goal: A chain of circles slides to the left: x = i * 80 + verschiebung (verschiebung = "shift"), and verschiebung gets smaller in every frame. When it is smaller than -80, it jumps back by exactly one gap (80). Because all circles look the same, you do not notice the jump - the chain runs forever.
+Task: Recreate what you see in the preview. Then make the chain faster.
+Prior knowledge: Topic 1 (for loop, calculating with i)`,
+  "m6t4_2": `Module: 6
+Topic: 4 - Moving patterns: two directions
+Level: 2
+Boss level: No
+Learning goal: Every chain has its own variable: kette1X ("chain 1 x") gets smaller (to the left), kette2X gets bigger (to the right). With i % 2 two colors take turns in every chain. That is why the chains now jump back by two gaps (160) - otherwise the colors would swap at the jump.
+Task: Recreate what you see in the preview. Then add a third chain.
+Prior knowledge: Level m6t4_1 (chain), topic 3 (i % 2)`,
+  "m6t4_3": `Module: 6
+Topic: 4 - Moving patterns: control
+Level: 3
+Boss level: No
+Learning goal: The mouse controls the chains: tempo = (mouseX - 400) / 40 is negative left of the middle and positive on the right. Chain 1 moves with tempo, chain 2 the other way. mouseY decides how far apart the chains are. dist() measures the distance to the mouse for every circle: circles close to it get bigger, like under a magnifying glass. A click picks new colors.
+Task: Recreate what you see in the preview. Move the mouse over the picture and click.
+Prior knowledge: Levels m6t4_1, m6t4_2 (chains), module 3 (dist, mousePressed)`,
+  "m6t5_1": `Module: 6
+Topic: 5 - Grid (boss warm-up 1)
+Level: 1
+Boss level: No
+Learning goal: New: a loop inside a loop. The outer loop goes from column to column with x. For every step of x the inner loop runs all the way through and draws all circles of this column from top to bottom with y. That makes 9 times 9 = 81 circles. The color comes from x and y, the size from mouseX.
+Task: Recreate what you see in the preview. Move the mouse left and right. Then change the 80 in both loops.
+Prior knowledge: Topics 1 to 4 (for loops)`,
+  "m6t5_2": `Module: 6
+Topic: 5 - Grid (boss warm-up 2)
+Level: 2
+Boss level: No
+Learning goal: A grid of rings: x and y go up to 830 in steps of 30, but the rings are 50 pixels big - so they overlap and form a pattern. Every ring gets three new random numbers as its color in every frame. background() is only in setup(), and the fourth number in stroke() makes the color half transparent: the colors mix, and the picture flickers calmly.
+Task: Recreate what you see in the preview. Then change the 30 and the 50 and watch how the pattern changes.
+Prior knowledge: Level m6t5_1 (loop inside a loop), module 2 (random)`,
   "m6t5_3": `Module: 6
-Topic: 5 - City at night
+Topic: 5 - Grid
 Level: 3 - BOSS LEVEL
 Boss level: YES
-Learning goal: Everything from module 6: the slider (createSlider) sets the sky color with hell ("bright"). If hell is smaller than 120, it is night: stars, moon, lights in the windows and headlights. Otherwise the sun is shining. Four cars drive without their own variables: x = (frameCount * 3 + i * 250) % 1000 - 100 calculates the position from i and frameCount. Even i drive right on the lower lane, odd i drive left on the upper lane.
-Task: Recreate what you see in the preview. Move the slider back and forth between day and night.
+Learning goal: Everything from module 6: two loops build the grid of rings. For every ring dist(x, y, mouseX, mouseY) measures the distance to the mouse. Close rings get bigger, and the color depends on the distance: red when close, blue when far away. A click turns glitzer ("sparkle") on and off - then the rings near the mouse get random colors in every frame. The keys 1, 2 and 3 change raster ("grid"), the distance between the rings.
+Task: Recreate what you see in the preview. Move the mouse over the grid, click and press 1, 2 and 3.
 Prior knowledge: Everything from module 6`
 };
