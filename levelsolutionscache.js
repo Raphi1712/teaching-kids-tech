@@ -3528,5 +3528,644 @@ function keyPressed() {
     raster = 50;
   }
 }
+`,
+  // === MODUL 7 ===
+  "m7t1_1": `let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(0);
+  zeit = zeit + 2;
+  stroke(10, 10, 30);
+  strokeWeight(2);
+  for (let x = 0; x < 800; x = x + 80) {
+    for (let y = 0; y < 800; y = y + 80) {
+      // Farbe aus der Position: rechts mehr rot, unten mehr blau
+      let rot = 30 + x * 0.3;
+      let gruen = 60;
+      let blau = 30 + y * 0.3;
+      // Erstes Dreieck: die Haelfte oben links in der Kachel
+      fill(rot, gruen, blau);
+      triangle(x, y, x + 80, y, x, y + 80);
+      // Zweites Dreieck: sein Gruen zaehlt mit zeit hoch und springt bei 255 zurueck
+      let gruen2 = (zeit + x + y) % 255;
+      fill(rot, gruen2, blau);
+      triangle(x + 80, y, x + 80, y + 80, x, y + 80);
+    }
+  }
+}
+`,
+  "m7t1_2": `let muster = 1;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(15, 15, 35);
+  // Gleicher Startwert = gleiche Zufallszahlen in jedem Bild: das Labyrinth bleibt still
+  randomSeed(muster);
+  strokeWeight(8);
+  for (let x = 0; x < 800; x = x + 40) {
+    for (let y = 0; y < 800; y = y + 40) {
+      // Farbe aus der Position: links oben gruen, rechts unten pink
+      let rot = 50 + x * 0.25;
+      let gruen = 230 - y * 0.25;
+      let blau = 200;
+      stroke(rot, gruen, blau);
+      // Muenzwurf: halbe Chance fuer jede Diagonale
+      if (random(0, 1) < 0.5) {
+        line(x, y, x + 40, y + 40);
+      } else {
+        line(x + 40, y, x, y + 40);
+      }
+    }
+  }
+  // Dunkler Rand um die Schrift: so bleibt sie lesbar
+  stroke(15, 15, 35);
+  strokeWeight(5);
+  fill(255);
+  textSize(24);
+  text("Klick: neues Labyrinth", 20, 40);
+}
+function mousePressed() {
+  // Neuer Startwert = neue Zufallszahlen = neues Labyrinth
+  muster = random(0, 1000);
+}
+`,
+  "m7t1_3": `let muster = 1;
+let groesse = 40;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(15, 15, 35);
+  randomSeed(muster);
+  for (let x = 0; x < 800; x = x + groesse) {
+    for (let y = 0; y < 800; y = y + groesse) {
+      // Jede Kachel bekommt eine Zufallszahl zwischen 0 und 1
+      let richtung = random(0, 1);
+      // Farbe aus der Position
+      let rot = 50 + x * 0.25;
+      let gruen = 230 - y * 0.25;
+      let blau = 200;
+      strokeWeight(groesse / 5);
+      // Kacheln nah an der Maus drehen ihre Diagonale um und leuchten
+      let mitteX = x + groesse / 2;
+      let mitteY = y + groesse / 2;
+      if (dist(mitteX, mitteY, mouseX, mouseY) < 120) {
+        richtung = 1 - richtung;
+        rot = 255;
+        gruen = 240;
+        blau = 100;
+        strokeWeight(groesse / 3);
+      }
+      stroke(rot, gruen, blau);
+      if (richtung < 0.5) {
+        line(x, y, x + groesse, y + groesse);
+      } else {
+        line(x + groesse, y, x, y + groesse);
+      }
+    }
+  }
+  stroke(15, 15, 35);
+  strokeWeight(5);
+  fill(255);
+  textSize(24);
+  text("Maus: umbauen    Klick: neues Labyrinth    1 / 2 / 3: Groesse", 20, 40);
+}
+function mousePressed() {
+  muster = random(0, 1000);
+}
+function keyPressed() {
+  if (key == "1") {
+    groesse = 40;
+  } else if (key == "2") {
+    groesse = 80;
+  } else if (key == "3") {
+    groesse = 100;
+  }
+}
+`,
+  "m7t2_1": `let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 30);
+  zeit = zeit + 3;
+  strokeWeight(2);
+  // Aeussere Schleife: jeder Punkt oben
+  for (let obenX = 0; obenX <= 800; obenX = obenX + 80) {
+    // Innere Schleife: jeder Punkt unten - so wird jeder mit jedem verbunden
+    for (let untenX = 0; untenX <= 800; untenX = untenX + 80) {
+      // Farbe aus beiden Punkten: oben bestimmt rot, unten bestimmt blau
+      let rot = obenX * 0.3;
+      let blau = untenX * 0.3;
+      // Ein Lichtstreifen wandert mit zeit durch das Netz
+      let gruen = (zeit + obenX + untenX) % 255;
+      // Die vierte Zahl macht die Faeden etwas durchsichtig
+      stroke(rot, gruen, blau, 180);
+      line(obenX, 100, untenX, 700);
+    }
+  }
+}
+`,
+  "m7t2_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 30);
+  strokeWeight(2);
+  for (let obenX = 0; obenX <= 800; obenX = obenX + 80) {
+    for (let untenX = 0; untenX <= 800; untenX = untenX + 80) {
+      // Die untere Reihe haengt an der Maus: halb so breit, mit der Maus in der Mitte
+      let punktX = mouseX + (untenX - 400) * 0.5;
+      // Sie bleibt immer unter y = 300, damit das Netz nie ganz flach wird
+      let punktY = 300 + mouseY / 2;
+      let rot = obenX * 0.3;
+      let gruen = 120;
+      let blau = untenX * 0.3;
+      stroke(rot, gruen, blau, 180);
+      line(obenX, 100, punktX, punktY);
+    }
+  }
+  noStroke();
+  fill(255);
+  textSize(24);
+  text("Maus bewegen: das Netz biegt sich", 20, 40);
+}
+`,
+  "m7t2_3": `let anzahl = 10;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(5, 5, 20);
+  let abstand = 800 / anzahl;
+  for (let obenX = 0; obenX < 801; obenX = obenX + abstand) {
+    for (let untenX = 0; untenX < 801; untenX = untenX + abstand) {
+      // t: wie weit die Maus von oben (0) nach unten (1) im Netz ist
+      let t = (mouseY - 100) / 600;
+      // Wo der Faden auf der Hoehe der Maus vorbeilaeuft
+      let fadenX = obenX + (untenX - obenX) * t;
+      // Dunkle Faeden als Grundfarbe
+      let rot = 40;
+      let gruen = 40;
+      let blau = 90;
+      strokeWeight(1);
+      // Laeuft der Faden nah an der Maus vorbei, leuchtet er hell und dick
+      if (dist(fadenX, mouseY, mouseX, mouseY) < 30) {
+        rot = 255;
+        gruen = obenX * 0.3;
+        blau = untenX * 0.3;
+        strokeWeight(3);
+      }
+      stroke(rot, gruen, blau);
+      line(obenX, 100, untenX, 700);
+    }
+  }
+  noStroke();
+  fill(255);
+  textSize(24);
+  text("Maus bewegen    m / w: mehr / weniger Punkte", 20, 40);
+}
+function keyPressed() {
+  if (key == "m" && anzahl < 30) {
+    anzahl = anzahl + 2;
+  } else if (key == "w" && anzahl > 4) {
+    anzahl = anzahl - 2;
+  }
+}
+`,
+  "m7t3_1": `let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 50);
+  zeit = zeit + 2;
+  noStroke();
+  for (let i = 0; i < 20; i = i + 1) {
+    // Jeder Kreis ist etwas weiter: hoehe zaehlt von 0 bis 99 und springt auf 0
+    let hoehe = (zeit + i * 10) % 100;
+    // Ueber 50 zaehlt hoehe rueckwaerts: 0 ... 50 ... 0 - hoch und runter
+    if (hoehe > 50) {
+      hoehe = 100 - hoehe;
+    }
+    let x = 20 + i * 40;
+    let y = 560 - hoehe * 6;
+    // Schatten am Boden: je hoeher der Kreis, desto kleiner
+    fill(60, 60, 110);
+    ellipse(x, 590, 34 - hoehe / 3, 10);
+    // Farbverlauf von links nach rechts
+    let rot = 255 - i * 10;
+    let gruen = 80 + i * 8;
+    let blau = 200;
+    fill(rot, gruen, blau);
+    ellipse(x, y, 34, 34);
+  }
+}
+`,
+  "m7t3_2": `let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 50);
+  zeit = zeit + 2;
+  noStroke();
+  for (let i = 0; i < 20; i = i + 1) {
+    // Die gleiche Welle wie vorher: 0 ... 50 ... 0
+    let hoehe = (zeit + i * 5) % 100;
+    if (hoehe > 50) {
+      hoehe = 100 - hoehe;
+    }
+    // Die Welle steuert alles: Hoehe, Groesse und Farbe
+    let y = 550 - hoehe * 5;
+    let groesse = 20 + hoehe;
+    let rot = 255 - hoehe * 4;
+    let gruen = hoehe * 5;
+    let blau = 120 + hoehe * 2;
+    fill(rot, gruen, blau);
+    ellipse(20 + i * 40, y, groesse, groesse);
+  }
+}
+`,
+  "m7t3_3": `let zeit = 0;
+let ringe = false;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 30);
+  // Maus weiter rechts = schnellere Wellen
+  let tempo = 1 + mouseX / 100;
+  zeit = zeit + tempo;
+  noStroke();
+  for (let x = 20; x < 800; x = x + 40) {
+    for (let y = 20; y < 800; y = y + 40) {
+      // Versatz x + y: Kreise auf einer Schraege sind gleich weit - die Welle laeuft schraeg
+      let versatz = (x + y) / 4;
+      // Klick: Versatz ist der Abstand zur Maus - die Wellen werden Ringe
+      if (ringe) {
+        versatz = dist(x, y, mouseX, mouseY) / 4;
+      }
+      let welle = (zeit + versatz) % 100;
+      if (welle > 50) {
+        welle = 100 - welle;
+      }
+      // Die Welle steuert Groesse und Farbe
+      let groesse = 6 + welle * 0.75;
+      let rot = welle * 5;
+      let gruen = 255 - welle * 4;
+      let blau = 255;
+      fill(rot, gruen, blau);
+      ellipse(x, y, groesse, groesse);
+    }
+  }
+  stroke(10, 10, 30);
+  strokeWeight(5);
+  fill(255);
+  textSize(24);
+  text("Maus links / rechts: Tempo    Klick: Ringe", 20, 40);
+}
+function mousePressed() {
+  if (ringe) {
+    ringe = false;
+  } else {
+    ringe = true;
+  }
+}
+`,
+  "m7t4_1": `let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(20, 20, 40);
+  zeit = zeit + 1;
+  // puls zaehlt von 0 bis 30 hoch und wieder herunter
+  let puls = zeit % 60;
+  if (puls > 30) {
+    puls = 60 - puls;
+  }
+  noStroke();
+  rectMode(CENTER);
+  for (let x = 40; x < 800; x = x + 80) {
+    for (let y = 40; y < 800; y = y + 80) {
+      // Farbverlauf: je weiter unten, desto heller
+      let hell = y / 8;
+      // Erst fragen: links oder rechts? Dann: oben oder unten?
+      if (x < 400) {
+        if (y < 400) {
+          // Oben links: rote Kreise
+          fill(200 + hell, 40, 80);
+          ellipse(x, y, 30 + puls, 30 + puls);
+        } else {
+          // Unten links: gelbe Quadrate, sie werden kleiner, wenn die Kreise wachsen
+          fill(150 + hell, 120 + hell, 20);
+          rect(x, y, 60 - puls, 60 - puls);
+        }
+      } else {
+        if (y < 400) {
+          // Oben rechts: blaue Dreiecke
+          fill(40, 120 + hell, 255);
+          triangle(x, y - 10 - puls, x - 30, y + 25, x + 30, y + 25);
+        } else {
+          // Unten rechts: gruene Kreuze aus zwei Linien
+          stroke(40, 100 + hell, 90);
+          strokeWeight(8);
+          line(x - 10 - puls / 2, y - 10 - puls / 2, x + 10 + puls / 2, y + 10 + puls / 2);
+          line(x + 10 + puls / 2, y - 10 - puls / 2, x - 10 - puls / 2, y + 10 + puls / 2);
+          noStroke();
+        }
+      }
+    }
+  }
+}
+`,
+  "m7t4_2": `function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 30);
+  noStroke();
+  for (let x = 20; x < 800; x = x + 40) {
+    for (let y = 20; y < 800; y = y + 40) {
+      let abstand = dist(x, y, mouseX, mouseY);
+      // Farbverlauf: links blau, rechts lila
+      let rot = 60 + x / 5;
+      let gruen = 60;
+      let blau = 200;
+      let groesse = 8;
+      if (abstand < 100) {
+        // Innerer Ring: gross und hell
+        groesse = 38;
+        rot = 255;
+        gruen = 240;
+        blau = 120;
+        // Maus gedrueckt: im inneren Ring funkelt es bunt
+        if (mouseIsPressed) {
+          rot = random(100, 255);
+          gruen = random(100, 255);
+          blau = random(100, 255);
+        }
+      } else if (abstand < 200) {
+        // Aeusserer Ring: mittelgross und etwas heller
+        groesse = 22;
+        rot = rot + 60;
+        gruen = 140;
+        blau = 255;
+      }
+      fill(rot, gruen, blau);
+      ellipse(x, y, groesse, groesse);
+    }
+  }
+  // Dunkler Rand um die Schrift: so bleibt sie lesbar
+  stroke(10, 10, 30);
+  strokeWeight(5);
+  fill(255);
+  textSize(24);
+  text("Maus bewegen    Maus druecken: Funkeln", 20, 40);
+}
+`,
+  "m7t4_3": `let muster = 1;
+let rot1 = 240;
+let gruen1 = 60;
+let blau1 = 120;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(15, 15, 35);
+  noStroke();
+  rectMode(CENTER);
+  for (let x = 20; x < 800; x = x + 40) {
+    for (let y = 20; y < 800; y = y + 40) {
+      // Welches Feld bekommt die zweite Farbe? Das haengt vom Muster ab
+      let anders = false;
+      if (muster == 1) {
+        // Streifen: jede zweite Spalte
+        if (x % 80 == 20) {
+          anders = true;
+        }
+      } else if (muster == 2) {
+        // Schachbrett: x + y wechselt von Feld zu Feld
+        if ((x + y) % 80 == 0) {
+          anders = true;
+        }
+      } else {
+        // Ringe: der Abstand zur Mitte entscheidet
+        let mitte = dist(x, y, 400, 400);
+        if (int(mitte / 80) % 2 == 0) {
+          anders = true;
+        }
+      }
+      let rot = rot1;
+      let gruen = gruen1;
+      let blau = blau1;
+      // Die zweite Farbe ist die Gegenfarbe: so sieht man das Muster immer
+      if (anders) {
+        rot = 255 - rot1;
+        gruen = 255 - gruen1;
+        blau = 255 - blau1;
+      }
+      // Maus-Zonen: nah = gross und hell, mittel = mittelgross, weit weg = klein
+      let abstand = dist(x, y, mouseX, mouseY);
+      let groesse = 22;
+      if (abstand < 100) {
+        groesse = 38;
+        rot = rot + 90;
+        gruen = gruen + 90;
+        blau = blau + 90;
+      } else if (abstand < 200) {
+        groesse = 30;
+      }
+      fill(rot, gruen, blau);
+      rect(x, y, groesse, groesse, 6);
+    }
+  }
+  // Dunkler Rand um die Schrift: so bleibt sie lesbar
+  stroke(15, 15, 35);
+  strokeWeight(5);
+  fill(255);
+  textSize(24);
+  text("1 / 2 / 3: Muster    Klick: neue Farben    Maus bewegen", 20, 40);
+}
+function mousePressed() {
+  rot1 = random(0, 255);
+  gruen1 = random(0, 255);
+  blau1 = random(0, 255);
+}
+function keyPressed() {
+  if (key == "1") {
+    muster = 1;
+  } else if (key == "2") {
+    muster = 2;
+  } else if (key == "3") {
+    muster = 3;
+  }
+}
+`,
+  "m7t5_1": `let zeit = 0;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 20);
+  zeit = zeit + 1;
+  // takt springt alle 20 Bilder eins weiter: 0, 1, 2, ...
+  let takt = int(zeit / 20);
+  // Gleicher takt = gleiche Zufallszahlen: so bleiben die Farben bis zum naechsten Takt
+  randomSeed(takt);
+  // Bei jedem neuen Takt sind die Felder gross und schrumpfen dann ein bisschen
+  let groesse = 76 - (zeit % 20) / 2;
+  noStroke();
+  rectMode(CENTER);
+  for (let x = 40; x < 800; x = x + 80) {
+    for (let y = 40; y < 800; y = y + 80) {
+      let rot = random(0, 255);
+      let gruen = random(0, 255);
+      let blau = random(0, 255);
+      fill(rot, gruen, blau);
+      rect(x, y, groesse, groesse, 8);
+    }
+  }
+}
+`,
+  "m7t5_2": `let zeit = 0;
+let radius = 200;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 20);
+  zeit = zeit + 1;
+  // Neue Zufallsfarben nur alle 20 Bilder
+  let takt = int(zeit / 20);
+  randomSeed(takt);
+  let groesse = 76 - (zeit % 20) / 2;
+  noStroke();
+  rectMode(CENTER);
+  for (let x = 40; x < 800; x = x + 80) {
+    for (let y = 40; y < 800; y = y + 80) {
+      let rot = random(0, 255);
+      let gruen = random(0, 255);
+      let blau = random(0, 255);
+      let abstand = dist(x, y, mouseX, mouseY);
+      if (abstand < radius) {
+        // Im Lichtkegel: heller
+        rot = rot + 60;
+        gruen = gruen + 60;
+        blau = blau + 60;
+      } else {
+        // Ausserhalb: nur ein Viertel der Farbe, also dunkel
+        rot = rot * 0.25;
+        gruen = gruen * 0.25;
+        blau = blau * 0.25;
+      }
+      fill(rot, gruen, blau);
+      rect(x, y, groesse, groesse, 8);
+    }
+  }
+  // Weicher Lichtfleck: zwei durchsichtige Kreise uebereinander
+  fill(255, 255, 200, 25);
+  ellipse(mouseX, mouseY, radius * 2, radius * 2);
+  ellipse(mouseX, mouseY, radius, radius);
+  // Dunkler Rand um die Schrift: so bleibt sie lesbar
+  stroke(10, 10, 20);
+  strokeWeight(5);
+  fill(255);
+  textSize(24);
+  text("Maus bewegen: Licht", 20, 40);
+}
+`,
+  "m7t5_3": `let zeit = 0;
+let radius = 200;
+let schema = "b";
+let blitz = 0;
+let tempo = 20;
+function setup() {
+  createCanvas(800, 800);
+}
+function draw() {
+  background(10, 10, 20);
+  zeit = zeit + 1;
+  // Neue Zufallsfarben nur alle tempo Bilder
+  let takt = int(zeit / tempo);
+  randomSeed(takt);
+  let groesse = 76 - (zeit % tempo) / 2;
+  noStroke();
+  rectMode(CENTER);
+  for (let x = 40; x < 800; x = x + 80) {
+    for (let y = 40; y < 800; y = y + 80) {
+      // Das Farbschema entscheidet, aus welchem Bereich die Zufallsfarben kommen
+      let rot = 0;
+      let gruen = 0;
+      let blau = 0;
+      if (schema == "w") {
+        // Warm: viel Rot, etwas Gruen, kaum Blau
+        rot = random(200, 255);
+        gruen = random(40, 180);
+        blau = random(0, 60);
+      } else if (schema == "k") {
+        // Kalt: kaum Rot, viel Blau
+        rot = random(0, 80);
+        gruen = random(80, 220);
+        blau = random(180, 255);
+      } else {
+        // Bunt: alles ist erlaubt
+        rot = random(0, 255);
+        gruen = random(0, 255);
+        blau = random(0, 255);
+      }
+      let abstand = dist(x, y, mouseX, mouseY);
+      if (abstand < radius) {
+        // Im Lichtkegel: heller
+        rot = rot + 60;
+        gruen = gruen + 60;
+        blau = blau + 60;
+      } else {
+        // Ausserhalb: dunkel
+        rot = rot * 0.25;
+        gruen = gruen * 0.25;
+        blau = blau * 0.25;
+      }
+      fill(rot, gruen, blau);
+      rect(x, y, groesse, groesse, 8);
+    }
+  }
+  // Weicher Lichtfleck: zwei durchsichtige Kreise uebereinander
+  fill(255, 255, 200, 25);
+  ellipse(mouseX, mouseY, radius * 2, radius * 2);
+  ellipse(mouseX, mouseY, radius, radius);
+  // Blitz: weisse Flaeche, die jedes Bild etwas durchsichtiger wird
+  if (blitz > 0) {
+    fill(255, 255, 255, blitz);
+    rect(400, 400, 800, 800);
+    blitz = blitz - 10;
+  }
+  // Dunkle Leiste hinter der Schrift
+  fill(0, 0, 0, 170);
+  rect(400, 32, 800, 64);
+  fill(255);
+  textSize(22);
+  text("Maus: Licht   w / k / b: Farben   Leertaste: Blitz   Klick: Tempo", 16, 40);
+}
+function keyPressed() {
+  if (key == "w" || key == "k" || key == "b") {
+    schema = key;
+  } else if (key == " ") {
+    blitz = 255;
+  }
+}
+function mousePressed() {
+  // Klick: zwischen langsamem und schnellem Takt wechseln
+  if (tempo == 20) {
+    tempo = 10;
+  } else {
+    tempo = 20;
+  }
+}
 `
 };

@@ -1124,6 +1124,186 @@
   Benoetiges Vorwissen: Alles aus Modul 6
   =============================================
  
+`,
+  "m7t1_1": ` 
+  =============================================
+  Modul:          7
+  Thema:          1 - Kacheln: Dreiecke
+  Level:          1
+  Boss-Level:     Nein
+  Lernziel:       Ein Bild aus vielen 80 × 80 Kacheln. Zwei Schleifen ineinander gehen alle Positionen durch: x von links nach rechts, y von oben nach unten. Jede Kachel besteht aus zwei Dreiecken, triangle(x, y, x + 80, y, x, y + 80) ist die Hälfte oben links. Die Farbe kommt aus der Position (rot = 30 + x * 0.3, blau = 30 + y * 0.3) - so entsteht ein Farbverlauf über das ganze Bild. Beim zweiten Dreieck zählt gruen2 = (zeit + x + y) % 255 mit, dadurch wandert ein grüner Streifen schräg durchs Bild.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Mach die Kacheln 40 × 40 groß - denk daran, jede 80 zu ändern.
+  Benoetiges Vorwissen: Modul 6 (for-Schleife, Schleife in Schleife, zeit und %)
+  =============================================
+ 
+`,
+  "m7t1_2": ` 
+  =============================================
+  Modul:          7
+  Thema:          1 - Kacheln: Labyrinth
+  Level:          2
+  Boss-Level:     Nein
+  Lernziel:       In jeder Kachel liegt zufällig eine von zwei Diagonalen: if (random(0, 1) < 0.5) zeichnet die eine, sonst kommt die andere. Zusammen sieht das aus wie ein Labyrinth. Damit das Bild nicht flackert, steht randomSeed(muster) am Anfang von draw(): Mit dem gleichen Startwert liefert random() in jedem Bild die gleichen Zahlen. Ein Klick setzt muster = random(0, 1000) - das gibt ein neues Labyrinth.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Probiere < 0.8 statt < 0.5 - wie verändert sich das Labyrinth?
+  Benoetiges Vorwissen: Level m7t1_1 (Kacheln), Modul 3 (mousePressed)
+  =============================================
+ 
+`,
+  "m7t1_3": ` 
+  =============================================
+  Modul:          7
+  Thema:          1 - Kacheln: lebendiges Labyrinth
+  Level:          3
+  Boss-Level:     Nein
+  Lernziel:       Das Labyrinth wird lebendig. Jede Kachel bekommt zuerst eine Zufallszahl richtung = random(0, 1). Liegt die Mitte der Kachel nah an der Maus (dist(mitteX, mitteY, mouseX, mouseY) < 120), dreht richtung = 1 - richtung die Diagonale um, und die Linie leuchtet gelb. So baut die Maus das Labyrinth beim Darüberfahren um. Die Tasten 1, 2 und 3 setzen groesse auf 40, 80 oder 100, ein Klick macht ein neues Labyrinth.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere 120 auf 250 - wie viel vom Labyrinth baut die Maus jetzt um?
+  Benoetiges Vorwissen: Level m7t1_1, m7t1_2 (Kacheln, Labyrinth), Modul 3 (dist), Modul 4 (keyPressed, key)
+  =============================================
+ 
+`,
+  "m7t2_1": ` 
+  =============================================
+  Modul:          7
+  Thema:          2 - Fadenkunst 2: Fadennetz
+  Level:          1
+  Boss-Level:     Nein
+  Lernziel:       Fadenkunst mit zwei Schleifen: Die äußere Schleife geht jeden Punkt oben durch (obenX), die innere jeden Punkt unten (untenX). line(obenX, 100, untenX, 700) verbindet so jeden Punkt oben mit jedem Punkt unten - 11 × 11 = 121 Fäden. Wo sich die Fäden kreuzen, entstehen Rauten. Die Farbe kommt aus beiden Punkten, und gruen = (zeit + obenX + untenX) % 255 lässt einen Lichtstreifen durch das Netz wandern. Die vierte Zahl in stroke(rot, gruen, blau, 180) macht die Fäden leicht durchsichtig.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere den Schritt der inneren Schleife von 80 auf 40 - was passiert mit dem Netz?
+  Benoetiges Vorwissen: Modul 6 (Schleife in Schleife, Linien-Kunst, zeit und %)
+  =============================================
+ 
+`,
+  "m7t2_2": ` 
+  =============================================
+  Modul:          7
+  Thema:          2 - Fadenkunst 2: Netz biegen
+  Level:          2
+  Boss-Level:     Nein
+  Lernziel:       Die untere Punktreihe hängt jetzt an der Maus. punktX = mouseX + (untenX - 400) * 0.5 verteilt die Punkte halb so breit wie oben, mit der Maus in der Mitte. punktY = 300 + mouseY / 2 schiebt die Reihe mit der Maus hoch und runter, aber nie über y = 300. Weil alle 121 Fäden an dieser Reihe hängen, biegt und verdreht sich das ganze Netz, wenn du die Maus bewegst.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere 0.5 auf 1.5 - wie breit wird die untere Reihe?
+  Benoetiges Vorwissen: Level m7t2_1 (Fadennetz), Modul 3 (mouseX, mouseY)
+  =============================================
+ 
+`,
+  "m7t2_3": ` 
+  =============================================
+  Modul:          7
+  Thema:          2 - Fadenkunst 2: leuchtendes Netz
+  Level:          3
+  Boss-Level:     Nein
+  Lernziel:       Fäden, die nah an der Maus vorbeilaufen, leuchten. t = (mouseY - 100) / 600 sagt, wie weit die Maus von der oberen Reihe (0) zur unteren Reihe (1) ist. fadenX = obenX + (untenX - obenX) * t ist die Stelle, an der der Faden auf der Höhe der Maus vorbeiläuft. Ist dist(fadenX, mouseY, mouseX, mouseY) < 30, wird der Faden hell und dick, alle anderen bleiben dunkel. m und w ändern anzahl, die Zahl der Punkte pro Reihe, denn abstand = 800 / anzahl.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Fahre mit der Maus durch das Netz und drücke m und w. Probiere dann < 80 statt < 30.
+  Benoetiges Vorwissen: Level m7t2_1, m7t2_2 (Fadennetz), Level m6t4_3 (t von 0 bis 1, keyPressed)
+  =============================================
+ 
+`,
+  "m7t3_1": ` 
+  =============================================
+  Modul:          7
+  Thema:          3 - Wellen ohne sin: hüpfende Reihe
+  Level:          1
+  Boss-Level:     Nein
+  Lernziel:       20 Kreise hüpfen nacheinander - ganz ohne sin. hoehe = (zeit + i * 10) % 100 zählt von 0 bis 99 und springt dann auf 0 zurück. if (hoehe > 50) { hoehe = 100 - hoehe; } dreht die zweite Hälfte um: Aus 60 wird 40, aus 90 wird 10. So zählt hoehe bis 50 hoch und wieder runter. i * 10 sorgt dafür, dass jeder Kreis etwas weiter ist als sein Nachbar - so entsteht eine Welle.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere i * 10 auf i * 3 - wie sieht die Welle jetzt aus?
+  Benoetiges Vorwissen: Modul 6 (for-Schleife, zeit und %)
+  =============================================
+ 
+`,
+  "m7t3_2": ` 
+  =============================================
+  Modul:          7
+  Thema:          3 - Wellen ohne sin: Farbwelle
+  Level:          2
+  Boss-Level:     Nein
+  Lernziel:       Die gleiche Welle steuert jetzt nicht nur die Höhe, sondern auch Größe und Farbe: groesse = 20 + hoehe, rot = 255 - hoehe * 4, gruen = hoehe * 5. Oben sind die Kreise groß und türkis, unten klein und pink. Mit i * 5 statt i * 10 ist der Unterschied zwischen Nachbarn kleiner, darum passt genau eine Welle in die Reihe.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Tausche die Rechnungen von rot und gruen - welche Farbe haben jetzt die großen Kreise?
+  Benoetiges Vorwissen: Level m7t3_1 (Welle mit %)
+  =============================================
+ 
+`,
+  "m7t3_3": ` 
+  =============================================
+  Modul:          7
+  Thema:          3 - Wellen ohne sin: Wellen-Gitter
+  Level:          3
+  Boss-Level:     Nein
+  Lernziel:       Eine Welle für das ganze Gitter. Zwei Schleifen setzen 20 × 20 Kreise. versatz = (x + y) / 4 ist auf jeder schrägen Linie von links unten nach rechts oben gleich, darum laufen die Wellen schräg durch das Bild. welle = (zeit + versatz) % 100 mit dem Umdrehen über 50 steuert Größe und Farbe. tempo = 1 + mouseX / 100 macht die Wellen schneller, je weiter rechts die Maus ist. Ein Klick schaltet ringe um: Dann ist versatz = dist(x, y, mouseX, mouseY) / 4, und die Wellen laufen als Ringe zur Maus.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere (x + y) / 4 in x / 4 - wie laufen die Wellen jetzt?
+  Benoetiges Vorwissen: Level m7t3_1, m7t3_2 (Welle), Modul 6 (Schleife in Schleife), Modul 3 (dist, mousePressed)
+  =============================================
+ 
+`,
+  "m7t4_1": ` 
+  =============================================
+  Modul:          7
+  Thema:          4 - Muster mit if: vier Viertel
+  Level:          1
+  Boss-Level:     Nein
+  Lernziel:       Ein Raster, in dem jedes Viertel anders aussieht. Neu ist das verschachtelte if: Zuerst fragt if (x < 400), ob das Feld links liegt, und darin fragt if (y < 400), ob es oben liegt. So landet jedes Feld in genau einem von vier Zweigen und bekommt dort seine eigene Form und Farbe. Der Zähler zeit lässt mit puls = zeit % 60 alle Formen pulsieren.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Tausche danach die Formen von zwei Vierteln aus.
+  Benoetiges Vorwissen: Modul 6 (Schleife in Schleife, zeit und %), Modul 2 und 3 (if, else)
+  =============================================
+ 
+`,
+  "m7t4_2": ` 
+  =============================================
+  Modul:          7
+  Thema:          4 - Muster mit if: Maus-Zonen
+  Level:          2
+  Boss-Level:     Nein
+  Lernziel:       Rund um die Maus entstehen Ringe. dist(x, y, mouseX, mouseY) misst für jeden Punkt den Abstand zur Maus. Mit if (abstand < 100) ... else if (abstand < 200) ... werden Punkte im inneren Ring groß und gelb, im äußeren Ring mittelgroß und heller, alle anderen bleiben kleine Punkte. Im inneren Ring steckt noch ein if: Bei gedrückter Maus (if (mouseIsPressed)) funkeln die Punkte in Zufallsfarben.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Füge danach einen dritten Ring hinzu, zum Beispiel mit else if (abstand < 300).
+  Benoetiges Vorwissen: Level m7t4_1 (verschachteltes if), Modul 6 (Schleife in Schleife, dist zur Maus)
+  =============================================
+ 
+`,
+  "m7t4_3": ` 
+  =============================================
+  Modul:          7
+  Thema:          4 - Muster mit if: Musterwechsel
+  Level:          3
+  Boss-Level:     Nein
+  Lernziel:       Mit den Tasten 1, 2 und 3 wechselst du zwischen Streifen (x % 80 == 20), Schachbrett ((x + y) % 80 == 0) und Ringen um die Mitte (int(mitte / 80) % 2 == 0). Ein verschachteltes if entscheidet erst, welches Muster gilt, und dann, ob das Feld die zweite Farbe bekommt - das merkt sich die Variable anders (true oder false). Die Maus-Zonen aus dem letzten Level wirken in jedem Muster, und ein Klick würfelt neue Farben.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Erfinde danach ein viertes Muster für die Taste 4, zum Beispiel waagrechte Streifen mit y.
+  Benoetiges Vorwissen: Level m7t4_1, m7t4_2 (verschachteltes if, Maus-Zonen), Modul 3 (mousePressed), Modul 4 (keyPressed)
+  =============================================
+ 
+`,
+  "m7t5_1": ` 
+  =============================================
+  Modul:          7
+  Thema:          5 - Disco-Tanzfläche (Boss-Vorstufe 1)
+  Level:          1
+  Boss-Level:     Nein
+  Lernziel:       Eine Tanzfläche aus 100 Feldern, die im Takt die Farben wechselt. takt = int(zeit / 20) springt nur alle 20 Bilder eins weiter. randomSeed(takt) sorgt dafür, dass random() bei gleichem takt immer dieselben Zahlen liefert - so bleiben die Farben bis zum nächsten Takt stehen, obwohl draw() sie jedes Bild neu zeichnet. Mit groesse = 76 - (zeit % 20) / 2 springen die Felder bei jedem Takt groß auf und schrumpfen dann.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach die 20 bei takt und groesse, damit die Tanzfläche schneller oder langsamer wird.
+  Benoetiges Vorwissen: Modul 6 (Schleife in Schleife, zeit und %), Modul 2 (random)
+  =============================================
+ 
+`,
+  "m7t5_2": ` 
+  =============================================
+  Modul:          7
+  Thema:          5 - Disco-Tanzfläche (Boss-Vorstufe 2)
+  Level:          2
+  Boss-Level:     Nein
+  Lernziel:       Ein Lichtkegel folgt der Maus über die Tanzfläche. Für jedes Feld misst dist(x, y, mouseX, mouseY) den Abstand zur Maus. if (abstand < radius) macht das Feld mit rot = rot + 60 heller, sonst wird es mit rot = rot * 0.25 auf ein Viertel abgedunkelt. Zwei durchsichtige Kreise mit fill(255, 255, 200, 25) zeichnen darüber einen weichen Lichtfleck.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Ändere danach radius und den Faktor 0.25 und schau, wie sich das Licht verändert.
+  Benoetiges Vorwissen: Level m7t5_1 (Takt mit randomSeed), Level m7t4_2 (Maus-Zonen mit dist)
+  =============================================
+ 
+`,
+  "m7t5_3": ` 
+  =============================================
+  Modul:          7
+  Thema:          5 - Disco-Tanzfläche
+  Level:          3 - BOSS-LEVEL
+  Boss-Level:     JA
+  Lernziel:       Dein Disco-Pult: Tanzfläche und Lichtkegel bekommen Regler. Mit w, k und b wählst du das Farbschema - ein if mit else if entscheidet in der Schleife, aus welchem Bereich die Zufallsfarben kommen, zum Beispiel rot = random(200, 255) für warm. Die Leertaste setzt blitz = 255, und eine weiße Fläche wird dann mit blitz = blitz - 10 jedes Bild durchsichtiger. Ein Klick wechselt tempo zwischen 20 und 10 Bildern pro Takt.
+  Arbeitsauftrag:  Rekreire, was du in der Vorschau siehst. Erfinde danach ein eigenes Farbschema für eine neue Taste, zum Beispiel g für grün.
+  Benoetiges Vorwissen: Alles aus Modul 7
+  =============================================
+ 
 `
 };
 
@@ -1758,5 +1938,110 @@ Level: 3 - BOSS LEVEL
 Boss level: YES
 Learning goal: Everything from module 6: two loops build the grid of rings. For every ring dist(x, y, mouseX, mouseY) measures the distance to the mouse. Close rings get bigger, and the color depends on the distance: red when close, blue when far away. A click turns glitzer ("sparkle") on and off - then the rings near the mouse get random colors in every frame. The keys 1, 2 and 3 change raster ("grid"), the distance between the rings.
 Task: Recreate what you see in the preview. Move the mouse over the grid, click and press 1, 2 and 3.
-Prior knowledge: Everything from module 6`
+Prior knowledge: Everything from module 6`,
+  "m7t1_1": `Module: 7
+Topic: 1 - Tiles: triangles
+Level: 1
+Boss level: No
+Learning goal: A picture made of many 80 × 80 tiles. Two loops inside each other go through all positions: x from left to right, y from top to bottom. Every tile consists of two triangles, triangle(x, y, x + 80, y, x, y + 80) is the top left half. The color comes from the position (rot = 30 + x * 0.3, blau = 30 + y * 0.3, rot = "red", blau = "blue") - this creates a color gradient over the whole picture. In the second triangle gruen2 = (zeit + x + y) % 255 (gruen = "green", zeit = "time") keeps counting, so a green stripe moves diagonally through the picture.
+Task: Recreate what you see in the preview. Make the tiles 40 × 40 - remember to change every 80.
+Prior knowledge: Module 6 (for loop, loop inside a loop, zeit and %)`,
+  "m7t1_2": `Module: 7
+Topic: 1 - Tiles: maze
+Level: 2
+Boss level: No
+Learning goal: Every tile randomly gets one of two diagonals: if (random(0, 1) < 0.5) draws one of them, otherwise the other one is drawn. Together this looks like a maze. To keep the picture from flickering, randomSeed(muster) (muster = "pattern") is at the start of draw(): with the same starting value random() gives the same numbers in every frame. A click sets muster = random(0, 1000) - that makes a new maze.
+Task: Recreate what you see in the preview. Try < 0.8 instead of < 0.5 - how does the maze change?
+Prior knowledge: Level m7t1_1 (tiles), module 3 (mousePressed)`,
+  "m7t1_3": `Module: 7
+Topic: 1 - Tiles: living maze
+Level: 3
+Boss level: No
+Learning goal: The maze comes alive. First every tile gets a random number richtung = random(0, 1) (richtung = "direction"). If the middle of the tile is close to the mouse (dist(mitteX, mitteY, mouseX, mouseY) < 120, mitte = "middle"), richtung = 1 - richtung flips the diagonal, and the line glows yellow. So the mouse rebuilds the maze while it moves over it. The keys 1, 2 and 3 set groesse ("size") to 40, 80 or 100, a click makes a new maze.
+Task: Recreate what you see in the preview. Change 120 to 250 - how much of the maze does the mouse rebuild now?
+Prior knowledge: Levels m7t1_1, m7t1_2 (tiles, maze), module 3 (dist), module 4 (keyPressed, key)`,
+  "m7t2_1": `Module: 7
+Topic: 2 - String art 2: thread net
+Level: 1
+Boss level: No
+Learning goal: String art with two loops: the outer loop goes through every point at the top (obenX, oben = "top"), the inner loop through every point at the bottom (untenX, unten = "bottom"). line(obenX, 100, untenX, 700) connects every point at the top with every point at the bottom - 11 × 11 = 121 threads. Where the threads cross, diamond shapes appear. The color comes from both points, and gruen = (zeit + obenX + untenX) % 255 (zeit = "time") lets a stripe of light move through the net. The fourth number in stroke(rot, gruen, blau, 180) makes the threads slightly see-through.
+Task: Recreate what you see in the preview. Change the step of the inner loop from 80 to 40 - what happens to the net?
+Prior knowledge: Module 6 (loop inside a loop, line art, zeit and %)`,
+  "m7t2_2": `Module: 7
+Topic: 2 - String art 2: bend the net
+Level: 2
+Boss level: No
+Learning goal: The bottom row of points now hangs on the mouse. punktX = mouseX + (untenX - 400) * 0.5 (punkt = "point") spreads the points half as wide as at the top, with the mouse in the middle. punktY = 300 + mouseY / 2 moves the row up and down with the mouse, but never above y = 300. Because all 121 threads hang on this row, the whole net bends and twists when you move the mouse.
+Task: Recreate what you see in the preview. Change 0.5 to 1.5 - how wide does the bottom row get?
+Prior knowledge: Level m7t2_1 (thread net), module 3 (mouseX, mouseY)`,
+  "m7t2_3": `Module: 7
+Topic: 2 - String art 2: glowing net
+Level: 3
+Boss level: No
+Learning goal: Threads that pass close to the mouse glow. t = (mouseY - 100) / 600 tells how far the mouse is from the top row (0) to the bottom row (1). fadenX = obenX + (untenX - obenX) * t (faden = "thread") is the spot where the thread passes at the height of the mouse. If dist(fadenX, mouseY, mouseX, mouseY) < 30, the thread becomes bright and thick, all others stay dark. m and w change anzahl ("number"), the number of points per row, because abstand = 800 / anzahl (abstand = "distance").
+Task: Recreate what you see in the preview. Move the mouse through the net and press m and w. Then try < 80 instead of < 30.
+Prior knowledge: Levels m7t2_1, m7t2_2 (thread net), level m6t4_3 (t from 0 to 1, keyPressed)`,
+  "m7t3_1": `Module: 7
+Topic: 3 - Waves without sin: hopping row
+Level: 1
+Boss level: No
+Learning goal: 20 circles hop one after another - without sin. hoehe = (zeit + i * 10) % 100 (hoehe = "height", zeit = "time") counts from 0 to 99 and then jumps back to 0. if (hoehe > 50) { hoehe = 100 - hoehe; } turns the second half around: 60 becomes 40, 90 becomes 10. So hoehe counts up to 50 and back down again. i * 10 makes every circle a bit further along than its neighbor - this creates a wave.
+Task: Recreate what you see in the preview. Change i * 10 to i * 3 - what does the wave look like now?
+Prior knowledge: Module 6 (for loop, zeit and %)`,
+  "m7t3_2": `Module: 7
+Topic: 3 - Waves without sin: color wave
+Level: 2
+Boss level: No
+Learning goal: The same wave now controls not only the height but also size and color: groesse = 20 + hoehe (groesse = "size"), rot = 255 - hoehe * 4, gruen = hoehe * 5 (rot = "red", gruen = "green"). At the top the circles are big and turquoise, at the bottom small and pink. With i * 5 instead of i * 10 the difference between neighbors is smaller, so exactly one wave fits into the row.
+Task: Recreate what you see in the preview. Swap the calculations of rot and gruen - what color are the big circles now?
+Prior knowledge: Level m7t3_1 (wave with %)`,
+  "m7t3_3": `Module: 7
+Topic: 3 - Waves without sin: wave grid
+Level: 3
+Boss level: No
+Learning goal: One wave for the whole grid. Two loops place 20 × 20 circles. versatz = (x + y) / 4 (versatz = "offset") is the same on every diagonal line from bottom left to top right, so the waves run diagonally through the picture. welle = (zeit + versatz) % 100 (welle = "wave") with the turnaround above 50 controls size and color. tempo = 1 + mouseX / 100 makes the waves faster the further right the mouse is. A click switches ringe ("rings"): then versatz = dist(x, y, mouseX, mouseY) / 4, and the waves run as rings towards the mouse.
+Task: Recreate what you see in the preview. Change (x + y) / 4 to x / 4 - how do the waves run now?
+Prior knowledge: Levels m7t3_1, m7t3_2 (wave), module 6 (loop inside a loop), module 3 (dist, mousePressed)`,
+  "m7t4_1": `Module: 7
+Topic: 4 - Patterns with if: four quarters
+Level: 1
+Boss level: No
+Learning goal: A grid in which every quarter looks different. New is the nested if: first if (x < 400) asks whether the field is on the left, and inside it if (y < 400) asks whether it is at the top. That way every field ends up in exactly one of four branches and gets its own shape and color there. The counter zeit (= "time") makes all shapes pulse with puls = zeit % 60 (puls = "pulse").
+Task: Recreate what you see in the preview. Then swap the shapes of two quarters.
+Prior knowledge: Module 6 (loop in a loop, zeit and %), modules 2 and 3 (if, else)`,
+  "m7t4_2": `Module: 7
+Topic: 4 - Patterns with if: mouse zones
+Level: 2
+Boss level: No
+Learning goal: Rings appear around the mouse. dist(x, y, mouseX, mouseY) measures the distance from every dot to the mouse. With if (abstand < 100) ... else if (abstand < 200) ... (abstand = "distance"), dots in the inner ring become big and yellow, dots in the outer ring medium-sized and brighter, and all others stay small. Inside the inner ring there is one more if: while the mouse is pressed (if (mouseIsPressed)), the dots sparkle in random colors.
+Task: Recreate what you see in the preview. Then add a third ring, for example with else if (abstand < 300).
+Prior knowledge: Level m7t4_1 (nested if), module 6 (loop in a loop, dist to the mouse)`,
+  "m7t4_3": `Module: 7
+Topic: 4 - Patterns with if: pattern switch
+Level: 3
+Boss level: No
+Learning goal: With the keys 1, 2 and 3 you switch between stripes (x % 80 == 20), a chessboard ((x + y) % 80 == 0) and rings around the middle (int(mitte / 80) % 2 == 0, mitte = "middle"). A nested if first decides which pattern (muster) is active and then whether the field gets the second color - the variable anders (= "different", true or false) remembers that. The mouse zones from the last level work in every pattern, and a click rolls new colors.
+Task: Recreate what you see in the preview. Then invent a fourth pattern for the key 4, for example horizontal stripes with y.
+Prior knowledge: Levels m7t4_1, m7t4_2 (nested if, mouse zones), module 3 (mousePressed), module 4 (keyPressed)`,
+  "m7t5_1": `Module: 7
+Topic: 5 - Disco dance floor (boss step 1)
+Level: 1
+Boss level: No
+Learning goal: A dance floor of 100 fields that changes its colors to the beat. takt = int(zeit / 20) (takt = "beat", zeit = "time") only moves on by one every 20 frames. randomSeed(takt) makes random() return the same numbers as long as takt stays the same - so the colors stay until the next beat, even though draw() paints them again every frame. With groesse = 76 - (zeit % 20) / 2 (groesse = "size") the fields jump big on every beat and then shrink.
+Task: Recreate what you see in the preview. Then change the 20 in takt and groesse to make the dance floor faster or slower.
+Prior knowledge: Module 6 (loop in a loop, zeit and %), module 2 (random)`,
+  "m7t5_2": `Module: 7
+Topic: 5 - Disco dance floor (boss step 2)
+Level: 2
+Boss level: No
+Learning goal: A spotlight follows the mouse across the dance floor. For every field dist(x, y, mouseX, mouseY) measures the distance to the mouse. if (abstand < radius) (abstand = "distance") makes the field brighter with rot = rot + 60, otherwise rot = rot * 0.25 dims it to a quarter. Two see-through circles with fill(255, 255, 200, 25) draw a soft light spot on top.
+Task: Recreate what you see in the preview. Then change radius and the factor 0.25 and watch how the light changes.
+Prior knowledge: Level m7t5_1 (beat with randomSeed), level m7t4_2 (mouse zones with dist)`,
+  "m7t5_3": `Module: 7
+Topic: 5 - Disco dance floor
+Level: 3 - BOSS LEVEL
+Boss level: YES
+Learning goal: Your disco control desk: the dance floor and the spotlight get controls. With w, k and b you choose the color scheme (schema) - an if with else if decides inside the loop which range the random colors come from, for example rot = random(200, 255) for warm (w = warm, k = kalt = "cold", b = bunt = "colorful"). The space bar sets blitz = 255 (blitz = "flash"), and a white area then gets more see-through every frame with blitz = blitz - 10. A click switches tempo (= "speed") between 20 and 10 frames per beat.
+Task: Recreate what you see in the preview. Then invent your own color scheme for a new key, for example g for green.
+Prior knowledge: Everything from module 7`
 };
